@@ -45,6 +45,8 @@ export interface Step1Data {
     decision: MatchResult["decision"];
     retryCount: number;
   };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  kraResponse?: any;
 }
 
 // ==========================
