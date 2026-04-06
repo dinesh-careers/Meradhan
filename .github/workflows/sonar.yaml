@@ -15,7 +15,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0   # full repo for Sonar
 
       # Setup Node.js
       - name: Setup Node.js
@@ -25,20 +25,15 @@ jobs:
 
       # Install dependencies
       - name: Install dependencies
-        working-directory: MeraDhan
-        run: |
-          npm ci || npm install
+        run: npm ci || npm install
 
       # Run tests (optional)
       - name: Run tests
-        working-directory: MeraDhan
         run: npm run test --if-present
 
       # SonarQube Scan
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
-        with:
-          projectBaseDir: MeraDhan
         env:
           SONAR_HOST_URL: "http://13.201.103.233"
           SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
@@ -49,3 +44,4 @@ jobs:
         timeout-minutes: 5
         env:
           SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
+          
