@@ -15,7 +15,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full repo for Sonar
+          fetch-depth: 0   # required for SonarQube history
 
       # Setup Node.js
       - name: Setup Node.js
@@ -25,15 +25,24 @@ jobs:
 
       # Install dependencies
       - name: Install dependencies
-        run: npm ci || npm install
+        working-directory: ./  # <-- set this to the folder containing package.json
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       # Run tests (optional)
       - name: Run tests
+        working-directory: ./   # same folder as package.json
         run: npm run test --if-present
 
       # SonarQube Scan
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
+        with:
+          projectBaseDir: ./    # folder containing your Node project
         env:
           SONAR_HOST_URL: "http://13.201.103.233"
           SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
@@ -44,4 +53,3 @@ jobs:
         timeout-minutes: 5
         env:
           SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
-          
