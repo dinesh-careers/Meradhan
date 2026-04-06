@@ -11,22 +11,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout the repository
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Needed for SonarQube to see full history
+          fetch-depth: 0
 
-      # SonarQube Scan
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
         env:
           SONAR_HOST_URL: "http://13.201.103.233"
-          SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
+          SONAR_TOKEN: "YOUR_NEW_TOKEN_HERE"
+        with:
+          args: >
+            -Dsonar.projectKey=MeraDhan
+            -Dsonar.projectName=MeraDhan
 
-      # Quality Gate (fail if bad code)
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
         timeout-minutes: 5
         env:
-          SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
+          SONAR_TOKEN: "YOUR_NEW_TOKEN_HERE"
