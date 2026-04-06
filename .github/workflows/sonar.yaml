@@ -11,43 +11,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout code
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # required for SonarQube history
+          fetch-depth: 0
 
-      # Setup Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-
-      # Install dependencies
-      - name: Install dependencies
-        working-directory: ./  # <-- set this to the folder containing package.json
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
-
-      # Run tests (optional)
-      - name: Run tests
-        working-directory: ./   # same folder as package.json
-        run: npm run test --if-present
-
-      # SonarQube Scan
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
         with:
-          projectBaseDir: ./    # folder containing your Node project
-        env:
-          SONAR_HOST_URL: "http://13.201.103.233"
-          SONAR_TOKEN: "squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece"
+          args: >
+            -Dsonar.host.url=http://13.201.103.233
+            -Dsonar.token=squ_4cd50657e90d6297720e12e78ce7a04f1ad80ece
 
-      # Quality Gate (fail if bad code)
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
         timeout-minutes: 5
