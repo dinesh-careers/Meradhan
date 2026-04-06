@@ -16,6 +16,7 @@ export const generateMetadata = async () => {
 };
 
 export default async function HomePage() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let bonds: any[] = [];
   try {
     const apiCaller = new apiGateway.bondsApi.BondsApi(apiServerCaller);
