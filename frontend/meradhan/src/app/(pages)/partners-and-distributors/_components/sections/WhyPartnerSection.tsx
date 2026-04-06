@@ -18,7 +18,7 @@ const WhyPartnerSection = () => {
         {benefits.map((benefit, index) => (
           <li key={index} className="flex items-start gap-3">
             <span className="text-primary mt-1">✓</span>
-            <span className="text-gray-700 leading-relaxed">{benefit}</span>
+            <span className="text-muted-foreground leading-relaxed">{benefit}</span>
           </li>
         ))}
       </ul>

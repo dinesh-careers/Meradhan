@@ -34,7 +34,7 @@ function IdentityValidationPreviewSign() {
             alt="PAN Card"
             width={1140}
             height={597}
-            className="bg-gray-50 border border-gray-200 rounded-2xl w-80 object-cover"
+            className="bg-muted border border-border rounded-2xl w-80 object-cover"
           />
           <div className="flex flex-col gap-2">
             <p

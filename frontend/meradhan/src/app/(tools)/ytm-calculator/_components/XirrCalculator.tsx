@@ -178,7 +178,7 @@ function XirrCalculator({
                 <Label className="font-normal">Face (Par) Value</Label>
                 <div className="relative">
                   <Input
-                    className={` bg-white py-5 ps-9 border-0 font-medium  text-[1rem]  appearance-none ${!faceValue ||
+                    className={` bg-background py-5 ps-9 border-0 font-medium  text-[1rem]  appearance-none ${!faceValue ||
                       isNaN(Number(faceValue)) ||
                       (Number(faceValue) <= 0
                         ? "border-red-300 focus:border-red-500"
@@ -201,7 +201,7 @@ function XirrCalculator({
                 <Label className="font-normal">Clean (Current) Price</Label>
                 <div className="relative">
                   <Input
-                    className={` bg-white py-5 ps-9 border-0 font-medium text-[1rem] appearance-none ${!cleanPrice ||
+                    className={` bg-background py-5 ps-9 border-0 font-medium text-[1rem] appearance-none ${!cleanPrice ||
                       isNaN(Number(cleanPrice)) ||
                       Number(cleanPrice) <= 0
                       ? "border-red-300 focus:border-red-500"
@@ -225,7 +225,7 @@ function XirrCalculator({
 
                 <div className="relative">
                   <Input
-                    className={` bg-white py-5 pe-12 border-0 font-medium text-[1rem]  appearance-none ${!annualCouponRate ||
+                    className={` bg-background py-5 pe-12 border-0 font-medium text-[1rem]  appearance-none ${!annualCouponRate ||
                       isNaN(Number(annualCouponRate)) ||
                       Number(annualCouponRate) <= 0
                       ? "border-red-300 focus:border-red-500"
@@ -256,7 +256,7 @@ function XirrCalculator({
                     setCouponFrequency(e as keyof typeof cFrequencyMap)
                   }
                 >
-                  <SelectTrigger className="bg-white py-5 border-0 w-full font-medium text-[1rem]">
+                  <SelectTrigger aria-label="Coupon Frequency" className="bg-background py-5 border-0 w-full font-medium text-[1rem]">
                     <SelectValue placeholder="Select frequency" />
                   </SelectTrigger>
                   <SelectContent>
@@ -279,7 +279,7 @@ function XirrCalculator({
                     setDayCount(e as keyof typeof dayCountMap)
                   }
                 >
-                  <SelectTrigger className="bg-white py-5 border-0 w-full font-medium text-[1rem]">
+                  <SelectTrigger aria-label="Day Count Convention" className="bg-background py-5 border-0 w-full font-medium text-[1rem]">
                     <SelectValue placeholder="Select day count" />
                   </SelectTrigger>
                   <SelectContent>
@@ -349,7 +349,7 @@ function XirrCalculator({
                     updateSettlementByOffset(offset);
                   }}
                 >
-                  <SelectTrigger className="bg-white py-5 border-0 w-full font-medium text-[1rem]">
+                  <SelectTrigger aria-label="Settlement Date" className="bg-background py-5 border-0 w-full font-medium text-[1rem]">
                     <SelectValue placeholder="Select settlement term" />
                   </SelectTrigger>
                   <SelectContent>
@@ -368,7 +368,7 @@ function XirrCalculator({
               </div>
             </div>
             {showChart ? (
-              <div className="lg:col-span-2 bg-white rounded-md">
+              <div className="lg:col-span-2 bg-background rounded-md">
                 <FlowChart
                   xirrData={flowData}
                   ytm={result.approximateYtm}
@@ -376,7 +376,7 @@ function XirrCalculator({
                 />
               </div>
             ) : (
-              <div className=" bg-white rounded-md p-5 py-10 flex justify-center items-center flex-col">
+              <div className=" bg-background rounded-md p-5 py-10 flex justify-center items-center flex-col">
                 <h3 className="md:text-4xl text-3xl text-center">
                   YTM:{" "}
                   {isNaN(Number(result.approximateYtm)) ? (

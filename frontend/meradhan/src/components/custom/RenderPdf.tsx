@@ -32,7 +32,7 @@ const RenderPdf: React.FC<RenderPdfProps> = ({
   return (
     <div
       className={cn(
-        `d-flex flex-column align-items-center bg-light border border-gray-200 rounded-3 overflow-hidden`,
+        `d-flex flex-column align-items-center bg-light border border-border rounded-3 overflow-hidden`,
         className
       )}
       style={{ width: width || "100%", height: height || "200px" }}

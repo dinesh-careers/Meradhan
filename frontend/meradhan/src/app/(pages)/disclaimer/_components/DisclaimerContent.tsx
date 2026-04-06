@@ -2,10 +2,10 @@ import React from "react";
 
 const DisclaimerContent = () => {
   return (
-    <section className="flex justify-center w-full bg-white">
+    <section className="flex justify-center w-full bg-background">
       <div className="container">
-        <div className="py-12 px-5  text-gray-800 leading-relaxed space-y-6">
-          <p className="font-semibold text-lg text-gray-900">
+        <div className="py-12 px-5  text-foreground leading-relaxed space-y-6">
+          <p className="font-semibold text-lg text-foreground">
             Welcome to the website of BondNest Capital India Securities Private
             Limited.
           </p>

@@ -12,7 +12,7 @@ interface OngoingDealListProps {
 
 export function OngoingDealList({ bond }: OngoingDealListProps) {
   return (
-    <div className="flex flex-col gap-5 py-6 last:pb-2 border-gray-200 border-t w-ful">
+    <div className="flex flex-col gap-5 py-6 last:pb-2 border-border border-t w-ful">
       <div className="flex lg:flex-row flex-col lg:justify-between lg:items-end gap-3">
         <div className="flex flex-col gap-2 w-full">
           <p className="font-bold text-primary">{bond.isin}</p>

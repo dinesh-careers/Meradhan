@@ -22,12 +22,12 @@ function DhanGptPopup() {
         <div className="flex justify-start items-center gap-3">
           <Image
             src="/logo/dhangpt-border.svg"
-            alt="MeraDhan-GPT Illustration"
+            alt="Meradhan"
             width={100}
             height={100}
             className="w-8"
           />
-          <p className="text-primary font-semibold">MeraDhan-GPT</p>
+          <p className="text-primary font-semibold">DhanGPT</p>
           <p className="text-xs text-primary">{time}</p>
         </div>
       );
@@ -51,9 +51,9 @@ function DhanGptPopup() {
           !open && "hidden"
         )}
       >
-        <div className="bg-white md:w-[80%] w-full max-w-[1400px] md:h-[85%] h-screen md:rounded-lg overflow-hidden flex flex-col shadow-lg ">
+        <div className="bg-background md:w-[80%] w-full max-w-[1400px] md:h-[85%] h-screen md:rounded-lg overflow-hidden flex flex-col shadow-lg ">
           <div className="bg-primary p-3 text-white font-bold text-lg md:px-8 px-8 flex justify-between items-center ">
-            <p>Chat with MeraDhan-GPT</p>
+            <p>Chat with DhanGPT</p>
             <button
               className="text-2xl font-bold leading-none bg-red-500 w-9 h-9 rounded-full flex justify-center items-center cursor-pointer"
               onClick={() => setOpen(false)}
@@ -66,12 +66,12 @@ function DhanGptPopup() {
             <div className="w-full h-full flex justify-center items-center flex-col gap-2">
               <Image
                 src="/logo/dhangpt-border.svg"
-                alt="MeraDhan-GPT Illustration"
+                alt="Meradhan"
                 width={300}
                 height={300}
                 className="w-28"
               />
-              <p className="quicksand-medium text-2xl text-center text-gray-800">
+              <p className="quicksand-medium text-2xl text-center text-foreground">
                 Hi there! I’m DhanGPT, your bond investing assistant.
               </p>
             </div>
@@ -91,7 +91,7 @@ function DhanGptPopup() {
                   {loading &&
                   0 === message.response.length &&
                   message.person === "BOT" ? (
-                    <div className="animate-pulse text-lg ">Thinking...</div>
+                    <div className="animate-pulse text-lg" role="status" aria-live="polite">Thinking...</div>
                   ) : null}
                   <div
                     className="article text-lg"
@@ -157,15 +157,17 @@ function DhanGptPopup() {
         </div>
       </div>
 
-      <Image
-        onClick={() => setOpen(true)}
-        src="/logo/dhangpt-border.svg"
-        alt="MeraDhan-GPT Illustration"
-        width={100}
-        height={100}
-        id="dhanGpt-popup-trigger"
-        className="w-20 fixed md:bottom-8 bottom-4 md:right-8 right-3 cursor-pointer z-40 "
-      />
+      <aside aria-label="DhanGPT Assistant">
+        <Image
+          onClick={() => setOpen(true)}
+          src="/logo/dhangpt-border.svg"
+          alt="Meradhan"
+          width={100}
+          height={100}
+          id="dhanGpt-popup-trigger"
+          className="w-16 fixed md:bottom-8 bottom-4 md:right-8 right-3 cursor-pointer z-40 "
+        />
+      </aside>
     </>
   );
 }

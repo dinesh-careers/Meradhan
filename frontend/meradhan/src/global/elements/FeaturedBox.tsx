@@ -35,10 +35,10 @@ const FeaturedBox = (featured: FeaturedBoxProps) => {;
         </Link>
 
         <div className="flex justify-between items-center mt-4">
-          <span className="inline-block bg-[#7fabd2] px-3 py-1 rounded-md font-medium text-white text-xs">
+          <span className="inline-block bg-primary px-3 py-1 rounded-md font-medium text-white text-xs">
             {featured.category}
           </span>
-          <span className="text-gray-500 text-sm">{featured.date}</span>
+          <span className="text-muted-foreground text-sm">{featured.date}</span>
         </div>
 
         <Link href={`/news/${featured.slug}`}>
@@ -46,7 +46,7 @@ const FeaturedBox = (featured: FeaturedBoxProps) => {;
             {featured.title}
           </h2>
         </Link>
-        <p className="mt-1 text-gray-600">{featured.excerpt}</p>
+        <p className="mt-1 text-muted-foreground">{featured.excerpt}</p>
 
         <div className="flex justify-between items-center mt-4">
           <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ const FeaturedBox = (featured: FeaturedBoxProps) => {;
               {featured.author.name}
             </span>
           </div>
-          <div className="flex items-center gap-4 text-gray-500">
+          <div className="flex items-center gap-4 text-muted-foreground">
             <span className="flex items-center gap-1 text-sm">
               <Eye className="w-4 h-4" /> {featured.views}
             </span>

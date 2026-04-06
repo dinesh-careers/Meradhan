@@ -2,7 +2,7 @@ import React from "react";
 
 const TermsContent = () => {
   return (
-    <section className="flex justify-center w-full bg-white">
+    <section className="flex justify-center w-full bg-background">
       <div className="container py-12 px-5   leading-relaxed space-y-6 text-[14px]">
        <div className="py-12 px-5   leading-relaxed space-y-6 text-[14px]">
          <p className=" text-lg ">

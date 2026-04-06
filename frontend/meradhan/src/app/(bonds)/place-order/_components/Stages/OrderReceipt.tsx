@@ -1,17 +1,9 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  BondDetailsResponse,
-  BondOrderPricingData,
-  CustomerByIdPayload,
-} from "@root/apiGateway";
-import apiGateway from "@root/apiGateway";
-import { apiClientCaller } from "@/core/connection/apiClientCaller";
-import { useToast } from "@/hooks/use-toast";
+import { BondDetailsResponse, CustomerByIdPayload } from "@root/apiGateway";
 import Link from "next/link";
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { IoMdArrowDropright } from "react-icons/io";
 import { useRazorpay } from "../../_hooks/useRazorpay";
 import { useOrderState } from "../../store/useOrderState";
@@ -28,17 +20,13 @@ function OrderReceipt({
   bond,
   customer,
   orderId,
-  orderPricing,
 }: {
   bond: BondDetailsResponse;
   customer: CustomerByIdPayload;
   orderId: string;
-  orderPricing: BondOrderPricingData | null;
 }) {
-  const { quantity, setStep } = useOrderState();
-  const { toast } = useToast();
-  const [isPlacing, setIsPlacing] = useState(false);
-  const { makePayment, cancelPayment, isLoading, meradhanOrderNumber } = useRazorpay();
+  const { quantity } = useOrderState();
+  const { makePayment, cancelPayment, isLoading } = useRazorpay();
   const [checkTaC, setCheckTaC] = useState(false);
   const [checkOrderCerTaC, setCheckOrderCerTaC] = useState(false);
   const {
@@ -47,52 +35,21 @@ function OrderReceipt({
     trackButtonClick,
   } = useOrderActivityTracking();
 
-  const orderApi = new apiGateway.meradhan.customerOrderApi(apiClientCaller);
-  const { data: pgModeResponse } = useQuery({
-    queryKey: ["paymentGatewayMode"],
-    queryFn: () => orderApi.getPaymentGatewayMode(),
-  });
-  const isPaymentMode =
-    pgModeResponse?.responseData.paymentGatewayMode === "PAYMENT";
-
-  const validateBeforeSubmit = (): boolean => {
-    if (!orderPricing) {
-      toast({
-        title: "Pricing unavailable",
-        description:
-          "Order pricing could not be loaded. Please go back and try again.",
-        variant: "destructive",
-      });
-      return false;
-    }
-    const yieldVal = Number(bond.buyYield ?? bond.yield);
-    if (!Number.isFinite(yieldVal) || yieldVal < 1) {
-      toast({
-        title: "Invalid yield",
-        description:
-          "Indicative yield must be available to place this order.",
-        variant: "destructive",
-      });
-      return false;
-    }
-    return true;
-  };
-
   return (
     <div className="container">
       <h1 className="title">Order Receipt (Draft)</h1>
       <p className="mt-5">
-        Order Number: <span className="text-primary">{`XXXXXXXX`}</span>
+        Order Number: <span className="text-primary">{orderId}</span>
       </p>
       <div className="flex mt-3">
         <div className="flex items-center md:justify-start justify-between w-full gap-4">
-          {/* <div className="border-2 items-center flex justify-center bg-white min-h-16 px-4 py-5.5  rounded-md border-gray-200">
+          <div className="border-2 items-center flex justify-center bg-background min-h-16 px-4 py-5.5  rounded-md border-border">
             <img
               src="https://media.licdn.com/dms/image/v2/D5616AQHCSw6TFvHuWg/profile-displaybackgroundimage-shrink_200_800/profile-displaybackgroundimage-shrink_200_800/0/1712728211011?e=2147483647&v=beta&t=U-lbDGIHBKOPGjuB5Om5qHUUJc_RqyTypV4PW_dq6dM"
               alt="logo"
               className="w-24 rounded-md "
             />
-          </div> */}
+          </div>
           <div className="md:block hidden">
             <BondInfoData bondData={bond} />
           </div>
@@ -114,7 +71,7 @@ function OrderReceipt({
             }}
           />{" "}
           &nbsp; I have read, understood, and agree to all the{" "}
-          <Link href="/terms-of-use" target="_blank" className="text-primary mx-1   ">
+          <Link href="/terms-of-use" className="text-primary mx-1   ">
             Terms and Conditions
           </Link>
           .
@@ -148,113 +105,42 @@ function OrderReceipt({
         height={500}
         className="rounded-md overflow-hidden mt-8"
       />
-      <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
-        {!isPaymentMode && (
-          <Button
-            className="md:w-auto w-full"
-            variant="default"
-            disabled={
-              !(checkTaC && checkOrderCerTaC) ||
-              !orderPricing ||
-              isPlacing
-            }
-            onClick={async () => {
-              if (!validateBeforeSubmit()) return;
-              if (!(checkTaC && checkOrderCerTaC)) return;
-              const yieldVal = Number(bond.buyYield ?? bond.yield);
-              trackButtonClick(orderId, "PLACE_ORDER", {
-                step: 2,
-                isin: bond.isin,
-                quantity,
+      <div className="flex justify-center items-center gap-4 mt-10">
+        <Button
+          className="md:w-auto w-full"
+          variant="default"
+          disabled={!(checkTaC && checkOrderCerTaC)}
+          onClick={() => {
+            trackButtonClick(orderId, "PROCEED_TO_PAY", {
+              step: 2,
+              isin: bond.isin,
+              quantity,
+              bondName: bond.bondName,
+            });
+            trackPaymentAttempt(orderId, {
+              isin: bond.isin,
+              quantity,
+              bondName: bond.bondName,
+            });
+            makePayment({
+              isin: bond.isin,
+              bondData: {
                 bondName: bond.bondName,
-              });
-              setIsPlacing(true);
-              try {
-                const bondsApi = new apiGateway.bondsApi.BondsApi(apiClientCaller);
-                await bondsApi.placeOrder({
-                  customerProfileId: customer.id,
-                  bondName: bond.bondName,
-                  isin: bond.isin,
-                  couponRate: orderPricing!.couponRate,
-                  yield: yieldVal,
-                  faceValue: orderPricing!.faceValue,
-                  quantity,
-                  settlementAmount: orderPricing!.settlementAmount,
-                  dealDate: orderPricing!.dealDate,
-                  settlementType: orderPricing!.settlementOrder,
-                  requestDate: new Date().toISOString(),
-                });
-                setStep(3);
-              } catch (err: unknown) {
-                const message =
-                  err &&
-                    typeof err === "object" &&
-                    "response" in err &&
-                    (err as { response?: { data?: { message?: string } } })
-                      .response?.data?.message
-                    ? String(
-                      (err as { response: { data: { message?: string } } })
-                        .response.data.message
-                    )
-                    : err instanceof Error
-                      ? err.message
-                      : "Could not place order. Please try again.";
-                toast({
-                  title: "Could not place order",
-                  description: message,
-                  variant: "destructive",
-                });
-              } finally {
-                setIsPlacing(false);
-              }
-            }}
-          >
-            {isPlacing ? "Placing…" : "Place Order"}{" "}
-            <IoMdArrowDropright />
-          </Button>
-        )}
-        {isPaymentMode && (
-          <Button
-            className="md:w-auto w-full"
-            variant="default"
-            disabled={
-              !(checkTaC && checkOrderCerTaC) ||
-              !orderPricing ||
-              isLoading
-            }
-            onClick={() => {
-              if (!validateBeforeSubmit()) return;
-              if (!(checkTaC && checkOrderCerTaC)) return;
-              trackButtonClick(orderId, "PROCEED_TO_PAY", {
-                step: 2,
-                isin: bond.isin,
-                quantity,
-                bondName: bond.bondName,
-              });
-              trackPaymentAttempt(orderId, {
-                isin: bond.isin,
-                quantity,
-                bondName: bond.bondName,
-              });
-              makePayment({
-                isin: bond.isin,
-                bondData: {
-                  bondName: bond.bondName,
-                },
-                quantity: quantity,
-                session: {
-                  firstName: customer.firstName,
-                  lastName: customer.lastName,
-                  emailAddress: customer.emailAddress,
-                  contact: customer.phoneNo,
-                },
-                orderId: orderId,
-              });
-            }}
-          >
-            Proceed to Pay <IoMdArrowDropright />
-          </Button>
-        )}
+              },
+              quantity: quantity,
+
+              session: {
+                firstName: customer.firstName,
+                lastName: customer.lastName,
+                emailAddress: customer.emailAddress,
+                contact: customer.phoneNo,
+              },
+              orderId: orderId,
+            });
+          }}
+        >
+          Proceed to Pay <IoMdArrowDropright />
+        </Button>
         <Button
           className="md:w-auto w-full"
           variant="outline"
@@ -262,44 +148,21 @@ function OrderReceipt({
             trackButtonClick(orderId, "CANCEL_ORDER", {
               step: 2,
             });
-            cancelPayment(meradhanOrderNumber ?? orderId);
+            cancelPayment(orderId);
           }}
         >
           Cancel Order <IoMdArrowDropright />
         </Button>
       </div>
 
-      {isPlacing && (
-        <div
-          className="fixed inset-0 z-60 flex h-full w-full items-center justify-center bg-black/40 backdrop-blur-sm"
-          aria-busy="true"
-          aria-live="polite"
-        >
-          <div className="mx-4 w-full max-w-md rounded-md bg-white p-10 shadow-lg">
-            <Image
-              src="/images/icons/loader.svg"
-              width={80}
-              height={14}
-              alt=""
-              className="mx-auto mb-4 w-20"
-            />
-            <h2 className="text-md mb-2 text-center font-semibold">
-              Submitting your order…
-            </h2>
-            <p className="text-center text-sm text-muted-foreground">
-              Please wait — do not refresh this page.
-            </p>
-          </div>
-        </div>
-      )}
       {isLoading && (
         <div className="fixed top-0 right-0 bg-black/20 backdrop-blur-xs z-50 flex justify-center items-center w-full h-full">
-          <div className="bg-white rounded-md p-10 shadow-lg w-full max-w-md mx-4">
+          <div className="bg-background rounded-md p-10 shadow-lg w-full max-w-md mx-4">
             <Image
               src={`/images/icons/loader.svg`}
               width={80}
               height={14}
-              alt=""
+              alt="Meradhan"
               className="w-20 mx-auto mb-4"
             />
             <h2 className="text-md font-semibold mb-4 text-center">

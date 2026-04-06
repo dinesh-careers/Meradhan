@@ -319,7 +319,7 @@ function IdentityValidationAadharInfo() {
                 alt="PAN Card"
                 width={840}
                 height={397}
-                className="bg-gray-50 rounded-2xl w-48 object-cover aspect-3/4"
+                className="bg-muted rounded-2xl w-48 object-cover aspect-3/4"
               />
             </div>
             <div className="col-span-3">
@@ -332,7 +332,7 @@ function IdentityValidationAadharInfo() {
             </div>
           </div>
         </div>
-        <div className="gap-5 grid md:grid-cols-3 md:mt-10 py-5 border-gray-200 md:border-t md:border-b">
+        <div className="gap-5 grid md:grid-cols-3 md:mt-10 py-5 border-border md:border-t md:border-b">
           <DataInfoLabel title="City or District">
             <p className="font-medium">
               {
@@ -364,7 +364,6 @@ function IdentityValidationAadharInfo() {
               <Link
                 href="/docs/self_declaration_in_name_mismatch.pdf"
                 target="_blank"
-                download
               >
                 <Button
                   variant="defaultLight"

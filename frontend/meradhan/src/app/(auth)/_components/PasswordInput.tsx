@@ -13,7 +13,7 @@ function PasswordInput({
     <div className="relative">
       <Input
         className={cn(
-          "peer bg-muted py-5 ps-12 pe-12 border-none placeholder:text-[#7fabd2]",
+          "peer bg-muted py-5 ps-12 pe-12 border-none placeholder:text-muted-foreground",
           !showPrefix && "ps-4",
           className
         )}
@@ -31,7 +31,7 @@ function PasswordInput({
         )}
       </div>
       {showPrefix && (
-        <div className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 ps-4 text-[#7fabd2] pointer-events-none start-0">
+        <div className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 ps-4 text-muted-foreground pointer-events-none start-0">
           <FaLock size={16} aria-hidden="true" />
         </div>
       )}

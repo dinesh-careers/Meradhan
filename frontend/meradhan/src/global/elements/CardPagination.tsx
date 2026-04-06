@@ -47,7 +47,7 @@ function CardPagination({
   const renderPage = (p: number | "ellipsis", index: number) => {
     if (p === "ellipsis") {
       return (
-        <span key={`ellipsis-${index}`} className="px-3 py-1 text-gray-500">
+        <span key={`ellipsis-${index}`} className="px-3 py-1 text-muted-foreground">
           …
         </span>
       );
@@ -64,8 +64,8 @@ function CardPagination({
         className={clsx(
           "px-2 py-2 min-w-8 font-medium text-sm text-center transition-colors",
           isActive
-            ? "bg-blue-900 text-white"
-            : "bg-gray-100 hover:bg-blue-100 text-blue-900"
+            ? "bg-primary text-white"
+            : "bg-muted hover:bg-accent text-primary"
         )}
       >
         {p}
@@ -76,7 +76,7 @@ function CardPagination({
   const pages = getPageNumbers();
 
   return (
-    <div className="w-full rounded-md bg-white overflow-hidden">
+    <div className="w-full rounded-md bg-background overflow-hidden">
       <div className="flex justify-center items-center">
         {/* First */}
         <button
@@ -85,8 +85,8 @@ function CardPagination({
           className={clsx(
             "px-2 py-2 min-w-8 font-medium text-sm text-center transition-colors ",
             page === 1
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-white hover:bg-blue-100 text-blue-900"
+              ? "bg-muted text-muted-foreground cursor-not-allowed"
+              : "bg-background hover:bg-accent text-primary"
           )}
         >
           «
@@ -99,8 +99,8 @@ function CardPagination({
           className={clsx(
             "px-2 py-2 min-w-8 font-medium text-sm text-center transition-colors",
             page === 1
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-gray-100 hover:bg-blue-100 text-blue-900"
+              ? "bg-muted text-muted-foreground cursor-not-allowed"
+              : "bg-muted hover:bg-accent text-primary"
           )}
         >
           ‹
@@ -116,8 +116,8 @@ function CardPagination({
           className={clsx(
             "px-2 py-2 min-w-8 font-medium text-sm text-center transition-colors",
             page === totalPages
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-gray-100 hover:bg-blue-100 text-blue-900"
+              ? "bg-muted text-muted-foreground cursor-not-allowed"
+              : "bg-muted hover:bg-accent text-primary"
           )}
         >
           ›
@@ -130,8 +130,8 @@ function CardPagination({
           className={clsx(
             "px-2 py-2 min-w-8 font-medium text-sm text-center transition-colors",
             page === totalPages
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-gray-100 hover:bg-blue-100 text-blue-900"
+              ? "bg-muted text-muted-foreground cursor-not-allowed"
+              : "bg-muted hover:bg-accent text-primary"
           )}
         >
           »

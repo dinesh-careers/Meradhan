@@ -149,7 +149,7 @@ input[type="range"]::-moz-range-thumb {
 /* Popup box */
 .swal2-popup {
   border-radius: 16px !important;
-  background: #ffffff !important;
+  background: var(--popover) !important;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
 }
 
@@ -157,8 +157,7 @@ input[type="range"]::-moz-range-thumb {
 .swal2-title {
   font-size: 20px !important;
   font-weight: 600 !important;
-  color: #1e293b !important;
-  /* slate-800 */
+  color: var(--popover-foreground) !important;
 }
 
 .swal2-image {
@@ -169,8 +168,7 @@ input[type="range"]::-moz-range-thumb {
 /* Message text */
 .swal2-html-container {
   font-size: 14px !important;
-  color: #475569 !important;
-  /* slate-600 */
+  color: var(--muted-foreground) !important;
 }
 
 /* Buttons wrapper */
@@ -180,9 +178,8 @@ input[type="range"]::-moz-range-thumb {
 
 /* Confirm button */
 .swal2-confirm {
-  background: #dc2626 !important;
-  /* red-600 */
-  color: #fff !important;
+  background: var(--destructive) !important;
+  color: var(--primary-foreground) !important;
   border-radius: 8px !important;
   padding: 10px 20px !important;
   font-weight: 600 !important;
@@ -190,26 +187,24 @@ input[type="range"]::-moz-range-thumb {
 
 /* Cancel button */
 .swal2-cancel {
-  background: #e2e8f0 !important;
-  /* slate-200 */
-  color: #1e293b !important;
-  /* slate-800 */
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
   border-radius: 8px !important;
   padding: 10px 20px !important;
   font-weight: 600 !important;
 }
 
-/* .swal2-icon-show {
+.swal2-icon-show {
   width: 50px !important;
   height: 50px !important;
-} */
+}
 
 .rpv-toolbar {
   font-size: 12px !important;
 }
 
 .rdrCalendarWrapper {
-  background-color: #f5f5f5 !important;
+  background-color: var(--muted) !important;
   padding: 10px;
   padding-top: 0 !important;
   border-radius: 16px;
@@ -219,7 +214,7 @@ input[type="range"]::-moz-range-thumb {
   font-family: Poppins;
   font-weight: 500;
   font-size: 12px;
-  color: #1f1f1f !important;
+  color: var(--foreground) !important;
 }
 .rdrCalendarWrapper .rdrDays {
   padding: 0 !important;
@@ -227,15 +222,15 @@ input[type="range"]::-moz-range-thumb {
 }
 .rdrCalendarWrapper .rdrNextPrevButton,
 .rdrCalendarWrapper .rdrNextButton {
-  background-color: #fff !important;
-  color: #002c59 !important;
+  background-color: var(--background) !important;
+  color: var(--primary) !important;
   border-radius: 6px !important;
   box-shadow: 0px 1px 1px 0px #000e33 0d;
 }
 button.rdrDay {
-  color: #002c59 !important;
+  color: var(--primary) !important;
   border-radius: 6px !important;
-  background-color: #fff !important;
+  background-color: var(--background) !important;
   width: calc(89% / 7) !important;
   box-shadow: 0px 1px 1px 0px #000e33 0d;
   font-size: 12px;
@@ -244,12 +239,12 @@ button.rdrDay {
 .rdrInRange,
 .rdrStartEdge,
 .rdrEndEdge {
-  background-color: #002c59 !important;
+  background-color: var(--primary) !important;
 }
 
 .MuiFormControl-root {
   padding: 1px !important;
-  border: 1px solid #dfdfdf !important;
+  border: 1px solid var(--border) !important;
   border-radius: 10px !important;
   font-size: 12px !important;
   padding-left: 12px !important;

@@ -23,13 +23,13 @@ export default function DatePickerWithEdit() {
         offset={4}
       >
         <PopoverContent
-          className="bg-white shadow-sm p-0 border border-gray-100 w-auto overflow-hidden"
+          className="bg-background shadow-sm p-0 border border-border w-auto overflow-hidden"
           align="end"
         >
           <Calendar
             mode="single"
             captionLayout="dropdown"
-            className="bg-white"
+            className="bg-background"
             initialFocus
           />
         </PopoverContent>

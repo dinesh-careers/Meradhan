@@ -62,6 +62,7 @@ function TabView({
       >
         {[{ Slug: "all", Title: "ALL" }, ...categories].map((tab) => (
           <button
+            type="button"
             key={tab.Slug}
             ref={(el) => {
               tabRefs.current[tab.Slug] = el;
@@ -72,7 +73,7 @@ function TabView({
                 transition-colors 
                 ${
                   activeTab === tab.Slug
-                    ? "bg-[#02264A] text-white border-[#02264A]"
+                    ? "bg-primary text-white border-primary"
                     : "border-gray-300 hover:text-[#02264A]"
                 }
               `}
@@ -85,17 +86,18 @@ function TabView({
       {/* View mode toggle (Desktop only) */}
       <div className="hidden md:flex items-center gap-2">
         <button
+          type="button"
           onClick={() => setViewMode("list")}
           className="flex items-center gap-2 px-3 py-2 rounded-md transition-colors cursor-pointer"
         >
           <BiListUl
             className={`text-lg ${
-              viewMode === "list" ? "text-[#002c59]" : "text-gray-500"
+              viewMode === "list" ? "text-[#002c59]" : "text-muted-foreground"
             }`}
           />
           <span
             className={`text-sm font-medium ${
-              viewMode === "list" ? "text-[#002c59]" : "text-gray-500"
+              viewMode === "list" ? "text-[#002c59]" : "text-muted-foreground"
             }`}
           >
             LIST
@@ -103,17 +105,18 @@ function TabView({
         </button>
 
         <button
+          type="button"
           onClick={() => setViewMode("grid")}
           className="flex items-center gap-2 px-3 py-2 rounded-md transition-colors cursor-pointer"
         >
           <BiGridAlt
             className={`text-lg ${
-              viewMode === "grid" ? "text-[#002c59]" : "text-gray-500"
+              viewMode === "grid" ? "text-[#002c59]" : "text-muted-foreground"
             }`}
           />
           <span
             className={`text-sm font-medium ${
-              viewMode === "grid" ? "text-[#002c59]" : "text-gray-500"
+              viewMode === "grid" ? "text-[#002c59]" : "text-muted-foreground"
             }`}
           >
             GRID

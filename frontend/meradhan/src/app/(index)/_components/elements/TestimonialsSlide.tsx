@@ -41,9 +41,9 @@ export const CustomArrow: React.FC<ArrowProps & { side: "LEFT" | "RIGHT" }> = ({
       aria-label="Next Slide"
     >
       {side == "LEFT" ? (
-        <FaChevronLeft size={18} className="text-gray-400" />
+        <FaChevronLeft size={18} className="text-muted-foreground" />
       ) : (
-        <FaChevronRight size={18} className="text-gray-400" />
+        <FaChevronRight size={18} className="text-muted-foreground" />
       )}
     </button>
   );
@@ -60,7 +60,10 @@ const TestimonialsSlide = () => {
         showDots={false}
         autoPlay
         infinite
+        pauseOnHover
         partialVisible={false}
+        aria-label="Customer testimonials carousel"
+        aria-roledescription="carousel"
       >
         <Testimonial />
         <Testimonial />
@@ -83,7 +86,7 @@ function Testimonial() {
           alt="person"
           width={300}
           height={300}
-          className="top-0 left-0 absolute bg-gray-50 mt-6 ml-5 rounded-xl w-44 h-44 object-cover"
+          className="top-0 left-0 absolute bg-muted mt-6 ml-5 rounded-xl w-44 h-44 object-cover"
         />
       </div>
       <div className="flex flex-col gap-3">
@@ -93,7 +96,7 @@ function Testimonial() {
           I feel more in control of my financial future.
         </p>
         <div className="flex items-center gap-5">
-          <p className="font-semibold text-gray-600">Deepak Joshi, Jaipur </p>
+          <p className="font-semibold text-muted-foreground">Deepak Joshi, Jaipur </p>
           <StarRating value={5} size={16} />
         </div>
       </div>

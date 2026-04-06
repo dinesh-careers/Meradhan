@@ -54,11 +54,11 @@ async function BondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed Perpetual{" "}
                   <span className="font-semibold text-secondary">Bonds</span> in
                   India
-                </h4>
+                </h1>
               </>
             ),
             desc: "Perpetual bonds provide steady coupon income without a maturity date. Browse the complete list of listed perpetual bonds available in India.",

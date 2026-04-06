@@ -70,11 +70,13 @@ function BondsView({
         {options.showBondsByCategory && <BondsByCategories />}
         {options.showUpcomingBonds && <UpcomingBonds />}
         {bondFilterManager.applyFilterMutation.isPending ? (
-          <div className="flex justify-center items-center h-96 container">
+          <div className="flex justify-center items-center h-96 container" role="status" aria-live="polite" aria-busy="true">
             <LoaderCircle
               className="text-primary animate-spin animate"
               size={50}
+              aria-hidden="true"
             />
+            <span className="sr-only">Loading bonds...</span>
           </div>
         ) : (
           <RenderBondView
@@ -119,7 +121,7 @@ function RenderBondView({
   pathname: string;
   isFiltered?: boolean;
 }) {
-  if (bondsListData.data.length == 0)
+  if (!bondsListData?.data || bondsListData.data.length == 0)
     return (
       <NotBondsFound
         onReset={() => {
@@ -133,9 +135,9 @@ function RenderBondView({
     <div className={cn("container", options.showBondsByCategory && "mt-14 ")}>
       <div className="flex justify-between items-center">
         {isFiltered ? (
-          <h4 className="text-xl">
+          <h2 className="text-xl">
             Showing bonds based on selected filters or search
-          </h4>
+          </h2>
         ) : (
           options.page.title
         )}
@@ -192,10 +194,10 @@ function RenderBondView({
 function NotBondsFound({ onReset, hideBorder }: { onReset: () => void, hideBorder: boolean }) {
   return (
     <div className="mt-14 container">
-      <div className={cn("flex flex-col justify-center items-center gap-5 pt-14 border-gray-300 border-t text-center", hideBorder && "border-t-0 pt-0")}>
+      <div className={cn("flex flex-col justify-center items-center gap-5 pt-14 border-border border-t text-center", hideBorder && "border-t-0 pt-0")}>
         <Image
           src="/static/sad-emoji.svg"
-          alt="No Data"
+          alt="Meradhan"
           width={100}
           height={100}
           className="w-18 h-18"

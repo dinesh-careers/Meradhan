@@ -17,13 +17,13 @@ export default function Error({
   // Only render in development mode
   if (process.env.NODE_ENV != "development") {
     return (
-      <div className="flex flex-col justify-center items-center gap-3 px-4 min-h-screen">
+      <main id="main-content" role="main" className="flex flex-col justify-center items-center gap-3 px-4 min-h-screen">
         {/* Error Image */}
         <Image
           width={100}
           height={100}
           src="/under-maintenance.svg" // replace with your image path
-          alt="Error"
+          alt="Meradhan"
           className="mb-6 w-40 h-auto"
         />
 
@@ -32,13 +32,14 @@ export default function Error({
           Site is Under Maintenance
         </h1>
         {/* Description */}
-        <p className="mb-6 max-w-96 text-gray-600 text-center">
+        <p className="mb-6 max-w-96 text-muted-foreground text-center">
           We&apos;ll be back soon!
         </p>
 
         {/* Buttons */}
         <div className="flex gap-4">
           <button
+            type="button"
             onClick={() => reset()}
             className="px-4 py-2 font-semibold cursor-pointer"
           >
@@ -48,7 +49,7 @@ export default function Error({
             Go Home
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -60,23 +61,23 @@ export default function Error({
   };
 
   return (
-    <div className="flex flex-col justify-center items-center bg-gray-100 px-4 min-h-screen">
+    <main id="main-content" role="main" className="flex flex-col justify-center items-center bg-muted px-4 min-h-screen">
       <div className="max-w-xl text-center">
         {/* Error Title */}
-        <div className="font-semibold text-gray-800 text-3xl">
+        <h1 className="font-semibold text-foreground text-3xl">
           Opp`s. {error.name}
-        </div>
+        </h1>
 
         {/* Description */}
-        <div className="mt-3 text-gray-600 text-base">
+        <div className="mt-3 text-muted-foreground text-base">
           We’re sorry, but an unexpected error has occurred. Please try again or
           return to the home page.
         </div>
 
         {/* Error Details */}
-        <div className="shadow-gray-800 mt-5 border border-gray-50 text-gray-800 text-xs text-left">
+        <div className="shadow-gray-800 mt-5 border border-border text-foreground text-xs text-left">
           {/* Error Message Card */}
-          <div className="relative bg-white/70 p-2">
+          <div className="relative bg-background/70 p-2">
             <div className="mb-2 font-semibold text-red-700 text-sm">
               Error Message:
             </div>
@@ -84,13 +85,14 @@ export default function Error({
               {error?.message || "Unknown error occurred."}
             </div>
             <button
+              type="button"
               onClick={() =>
                 copyText(
                   error?.message || "Unknown error occurred.",
                   setCopiedMessage,
                 )
               }
-              className="top-1 right-1 absolute bg-gray-100 hover:bg-gray-800 px-2 py-1 text-xs transition"
+              className="top-1 right-1 absolute bg-muted hover:bg-foreground px-2 py-1 text-xs transition"
             >
               {copiedMessage ? "Copied!" : "Copy"}
             </button>
@@ -100,6 +102,7 @@ export default function Error({
           <div className="relative bg-gray-900 p-2 max-h-72 overflow-auto font-mono text-[11px] text-green-300 whitespace-pre-wrap">
             {error.stack}
             <button
+              type="button"
               onClick={() => copyText(error.stack || "", setCopiedStack)}
               className="top-1 right-1 absolute bg-gray-700 hover:bg-gray-800 px-2 py-1 text-xs transition"
             >
@@ -111,16 +114,17 @@ export default function Error({
         {/* Buttons */}
         <div className="flex justify-center gap-2 mt-6">
           <button
+            type="button"
             onClick={() => reset()}
-            className="bg-gray-800 px-5 py-2 text-white cursor-pointer"
+            className="bg-foreground px-5 py-2 text-background cursor-pointer"
           >
             Try Again
           </button>
-          <Link href="/" className="bg-gray-600 px-5 py-2 text-white">
+          <Link href="/" className="bg-muted-foreground px-5 py-2 text-background">
             Go Home
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

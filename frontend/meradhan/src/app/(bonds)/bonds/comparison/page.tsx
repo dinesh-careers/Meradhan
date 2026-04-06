@@ -60,7 +60,7 @@ async function page({
   }) => (
     <div
       className={`w-full flex items-center h-full ${
-        noBorder ? "" : "border-t border-gray-200"
+        noBorder ? "" : "border-t border-border"
       }`}
     >
       <div className="p-3 w-2/12">
@@ -108,11 +108,11 @@ async function page({
         </div>
         <div className="mb-10 overflow-x-auto">
           <div className="w-full min-w-[1200px]">
-            <div className="bg-white border-gray-200 border-t overflow-hidden">
+            <div className="bg-background border-border border-t overflow-hidden">
               {/* Issuer */}
               <div className="flex w-full h-full">
                 <div className="p-3 w-2/12">
-                  <p className="font-medium text-gray-700">Issuer</p>
+                  <p className="font-medium text-muted-foreground">Issuer</p>
                 </div>
                 {bondsData.map((bond, i) => (
                   <div

@@ -102,7 +102,7 @@ function VerifyOtpPopUp({
       }}
     >
       <DialogContent className="p-0">
-        <DialogHeader className="p-4 px-5 border-gray-200 border-b">
+        <DialogHeader className="p-4 px-5 border-border border-b">
           <p className="font-medium text-lg">{content.title}</p>
         </DialogHeader>
         <div className="flex flex-col gap-3.5 px-5">
@@ -126,7 +126,7 @@ function VerifyOtpPopUp({
           </div>
         </div>
         {currentStep != "support" ? (
-          <DialogFooter className="p-5 border-gray-200 border-t">
+          <DialogFooter className="p-5 border-border border-t">
             {!showCaptcha ? (
               <Button
                 className="w-full"
@@ -170,7 +170,7 @@ function VerifyOtpPopUp({
             )}
           </DialogFooter>
         ) : (
-          <DialogFooter className="p-5 border-gray-200 border-t">
+          <DialogFooter className="p-5 border-border border-t">
             <Button
               className="w-full"
               onClick={() => router.push("/contact-us")}

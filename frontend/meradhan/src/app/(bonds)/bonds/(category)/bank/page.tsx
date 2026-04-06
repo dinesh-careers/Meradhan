@@ -52,10 +52,10 @@ async function BankBondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed Bank{" "}
                   <span className="font-semibold text-secondary">Bonds</span>
-                </h4>
+                </h1>
               </>
             ),
             desc: "Explore a comprehensive list of bonds available in MeraDhan’s database.",

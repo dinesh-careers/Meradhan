@@ -8,7 +8,7 @@ import HomeHeroSection from "./_components/HomeHeroSection";
 import LatestBondReleases from "./_components/LatestBondReleases";
 import ToolsOfferedByMeraDhan from "./_components/ToolsOfferedbyMeraDhan";
 import WhyMeraDhanSection from "./_components/WhyMeraDhanSection";
-import XirrCalculator from "../(tools)/ytm-calculator/_components/XirrCalculator";
+
 
 export const revalidate = 0; // Revalidate the page every hour
 export const generateMetadata = async () => {
@@ -16,9 +16,14 @@ export const generateMetadata = async () => {
 };
 
 export default async function HomePage() {
-  const apiCaller = new apiGateway.bondsApi.BondsApi(apiServerCaller);
-
-  const { responseData } = await apiCaller.getLatestBonds(3);
+  let bonds: any[] = [];
+  try {
+    const apiCaller = new apiGateway.bondsApi.BondsApi(apiServerCaller);
+    const { responseData } = await apiCaller.getLatestBonds(3);
+    bonds = responseData || [];
+  } catch {
+    // Backend unavailable — render page without bond data
+  }
 
   return (
     <ViewPort>
@@ -30,13 +35,8 @@ export default async function HomePage() {
           <BondsByCategories />
         </SectionWrapper>
       </div>
-      <LatestBondReleases bonds={responseData || []} />
+      <LatestBondReleases bonds={bonds} />
       {/* <ReturnsCalculationSection /> */}
-      {/* <XirrCalculator
-        showTitle={true}
-        showFlowChart={false}
-        showChart={false}
-      /> */}
       {/* <CustomersTestimonials /> */}
       {/* <RecentBlogs /> */}
     </ViewPort>

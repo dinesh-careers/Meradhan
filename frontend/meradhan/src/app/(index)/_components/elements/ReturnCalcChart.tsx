@@ -51,11 +51,11 @@ export function ReturnCalcChart({ amount, interest }: ReturnCalcChartProps) {
       <div className="flex md:flex-col flex-row  gap-3 md:px-10">
         <div className="flex  items-center gap-3">
           <div className="bg-[var(--chart-1)] p-2 rounded"></div>
-          <p className="text-sm text-gray-500">Total Investment</p>
+          <p className="text-sm text-muted-foreground">Total Investment</p>
         </div>
         <div className="flex  items-center gap-2">
           <div className="bg-[var(--chart-2)] p-2 rounded"></div>
-          <p className="text-sm text-gray-500">Total Interest</p>
+          <p className="text-sm text-muted-foreground">Total Interest</p>
         </div>
       </div>
     </div>

@@ -27,7 +27,7 @@ async function NewsView({
     pageInfo = data?.newsPosts_connection?.pageInfo;
   } catch {
     return (
-      <div className="pt-10 text-center text-red-500">
+      <div className="pt-10 text-center text-red-700">
         <h2>Error loading news. Please try again later.</h2>
       </div>
     );
@@ -91,7 +91,7 @@ async function NewsView({
           </div>
         </div>
       ) : (
-        <div className="py-20 text-center text-gray-500">
+        <div className="py-20 text-center text-muted-foreground">
           <h2>No news articles found.</h2>
         </div>
       )}

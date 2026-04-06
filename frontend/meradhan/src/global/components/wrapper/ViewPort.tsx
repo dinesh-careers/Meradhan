@@ -17,12 +17,12 @@ export async function ViewPort({
   return (
     <div id="mainpage">
       <NavBar session={session} />
+      <main id="main-content" role="main">
       {children}
+      {!headerOnly && <NewsLetter />}
+      </main>
       {!headerOnly && (
-        <>
-          <NewsLetter />
-          <Footer />
-        </>
+        <Footer />
       )}
     </div>
   );

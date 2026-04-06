@@ -32,7 +32,7 @@ function PageTitleDesc({
       )}
     >
       {title && (
-        <h3
+        <h1
           className={cn(
             "font-medium text-[28px] md:text-[36px] lg:text-[44px]  ",
             "quicksand-medium",
@@ -40,11 +40,11 @@ function PageTitleDesc({
           )}
         >
           {renderContent(title)}
-        </h3>
+        </h1>
       )}
 
       {description && (
-        <p className={cn("text-gray-600", descClassName)}>
+        <p className={cn("text-muted-foreground", descClassName)}>
           {renderContent(description)}
         </p>
       )}

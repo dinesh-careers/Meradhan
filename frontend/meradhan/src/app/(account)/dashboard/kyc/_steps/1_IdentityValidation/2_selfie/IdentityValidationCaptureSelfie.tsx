@@ -80,7 +80,7 @@ function HintAllowSelfie() {
         <p className="font-bold text-lg">Don’ts</p>
         <Image
           src="/static/kyc/disallowFace.svg"
-          alt="disallowFace"
+          alt="Meradhan"
           width={350}
           height={300}
         />
@@ -89,7 +89,7 @@ function HintAllowSelfie() {
         <p className="font-bold text-lg">Do’s</p>
         <Image
           src="/static/kyc/allowFace.svg"
-          alt="allowFace"
+          alt="Meradhan"
           width={100}
           height={100}
         />

@@ -71,7 +71,7 @@ const EmailOrPhoneInput = ({
 }) => (
   <div className="relative">
     <Input
-      className="peer text-sm  bg-muted py-5 ps-12 border-none placeholder:text-[#7fabd2]"
+      className="peer text-sm  bg-muted py-5 ps-12 border-none placeholder:text-muted-foreground"
       placeholder="Email or Phone Number"
       type="email"
       value={value}
@@ -85,7 +85,7 @@ const EmailOrPhoneInput = ({
     />
 
     {/* Left Icon */}
-    <div className="absolute inset-y-0 flex items-center ps-4 text-[#7fabd2] pointer-events-none start-0">
+    <div className="absolute inset-y-0 flex items-center ps-4 text-muted-foreground pointer-events-none start-0">
       <FaUser size={16} aria-hidden="true" />
     </div>
 
@@ -155,20 +155,21 @@ const VerifyModeSection = ({
           // Password mode options
           <div className="flex gap-3 text-primary">
             <Link href="/forgot-password">Reset Password</Link> |
-            <p className="cursor-pointer" onClick={handleSwitchToOtp}>
+            <button type="button" className="cursor-pointer" onClick={handleSwitchToOtp}>
               Use OTP
-            </p>
+            </button>
           </div>
         ) : (
           // OTP mode options
-          <p
+          <button
+            type="button"
             className={`text-primary cursor-pointer ${
               !state.allowedResend && "opacity-60"
             }`}
             onClick={state.allowedResend ? handleResendOtp : undefined}
           >
             {state.allowedResend ? "Resend OTP" : formManager.timer.time}
-          </p>
+          </button>
         )}
       </div>
     </>

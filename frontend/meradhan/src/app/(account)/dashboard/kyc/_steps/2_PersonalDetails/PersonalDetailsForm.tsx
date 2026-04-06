@@ -36,7 +36,6 @@ function PersonalDetailsForm() {
     usePersonalDetailsFormHook();
 
   const data = state.step_2;
-  const isFromKra = state.step_1.usedExistingKra;
 
   return (
     <Card accountMode>
@@ -46,7 +45,7 @@ function PersonalDetailsForm() {
 
       <CardContent accountMode>
         <div className="gap-3 md:gap-5 grid sm:grid-cols-2 lg:grid-cols-3">
-          {/* Marital Status – disabled when pre-filled from KRA */}
+          {/* Marital Status */}
           <LabelInput
             label="Marital Status"
             required
@@ -59,7 +58,7 @@ function PersonalDetailsForm() {
               }}
               value={data.maritalStatus}
             >
-              <SelectTrigger className="w-full" disabled={isFromKra}>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select Marital Status" />
               </SelectTrigger>
               <SelectContent>
@@ -72,7 +71,7 @@ function PersonalDetailsForm() {
             </Select>
           </LabelInput>
 
-          {/* Father/Spouse Name – disabled when pre-filled from KRA */}
+          {/* Father/Spouse Name */}
           <LabelInput
             label="Father’s / Spouse Name"
             required
@@ -85,7 +84,6 @@ function PersonalDetailsForm() {
                 setStep2PersonalData("fatSpuName", e.target.value);
                 removeError("fatSpuName");
               }}
-              disabled={isFromKra}
             />
           </LabelInput>
 
@@ -142,7 +140,7 @@ function PersonalDetailsForm() {
           </LabelInput>
 
 
-          {/* Occupation – always editable (KRA users may change selection) */}
+          {/* Occupation */}
           <LabelInput
             label="Occupation Type"
             required
@@ -175,21 +173,16 @@ function PersonalDetailsForm() {
                 required
                 error={error?.otherOccupationName?.[0]}
               >
-                <Input
-                  type="text"
-                  value={data.otherOccupationName}
-                  maxLength={30}
-                  onChange={(e) => {
-                    setStep2PersonalData("otherOccupationName", e.target.value);
-                    removeError("otherOccupationName");
-                  }}
-                />
+                <Input type="text" value={data.otherOccupationName} maxLength={30} onChange={(e) => {
+                  setStep2PersonalData("otherOccupationName", e.target.value);
+                  removeError("otherOccupationName");
+                }} />
               </LabelInput>
             )
           }
-          {/* Income range – always editable (KRA users may change selection) */}
+          {/* Annual Income */}
           <LabelInput
-            label="Income Range"
+            label="Annual Gross Income"
             required
             error={error?.annualGrossIncome?.[0]}
           >
@@ -229,7 +222,7 @@ function PersonalDetailsForm() {
             />
           </LabelInput>
 
-          {/* Nationality – disabled when pre-filled from KRA */}
+          {/* Nationality */}
           <LabelInput
             label="Nationality"
             required
@@ -242,7 +235,7 @@ function PersonalDetailsForm() {
               }}
               value={data.nationality}
             >
-              <SelectTrigger className="w-full" disabled={isFromKra}>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select Nationality" />
               </SelectTrigger>
               <SelectContent>

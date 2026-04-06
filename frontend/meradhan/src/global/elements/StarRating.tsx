@@ -61,7 +61,7 @@ const StarRating: React.FC<StarRatingProps> = ({
             style={{ width: size, height: size, lineHeight: 0 }}
           >
             {/* empty star (base) */}
-            <Star size={size} className="text-gray-300" aria-hidden="true" />
+            <Star size={size} className="text-muted-foreground" aria-hidden="true" />
 
             {/* filled star clipped by width percentage */}
             <div

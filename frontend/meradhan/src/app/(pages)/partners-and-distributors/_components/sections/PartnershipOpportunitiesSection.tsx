@@ -33,12 +33,12 @@ const PartnershipOpportunitiesSection = () => {
         {opportunities.map((opportunity, index) => (
           <div
             key={index}
-            className="p-6 border border-gray-200 rounded-lg"
+            className="p-6 border border-border rounded-lg"
           >
             <h3 className="text-xl font-semibold mb-2 quicksand-medium">
               {opportunity.title}
             </h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed">
               {opportunity.description}
             </p>
           </div>

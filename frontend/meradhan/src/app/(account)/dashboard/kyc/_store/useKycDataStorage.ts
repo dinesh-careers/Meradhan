@@ -6,7 +6,6 @@
 
 import { MatchResult } from "@/global/utils/match_name";
 import {
-  type IKraDownloadResponse,
   IPANKycVerifyResponse,
   ISignKycVerifyResponse,
 } from "@root/apiGateway";
@@ -34,9 +33,6 @@ export interface FileData<T> {
 
 export interface Step1Data {
   pan: PanData<IPANKycVerifyResponse["responseData"]>;
-  kraResponse: IKraDownloadResponse | null;
-  /** When true, user chose "Use Existing KYC Details" so we skip Aadhar steps */
-  usedExistingKra: boolean;
   aadhar: string;
   gender: string;
   face: FileData<IPANKycVerifyResponse["responseData"]>;
@@ -88,8 +84,6 @@ export type QuestionnaireData = z.infer<schema["riskProfileDataSchema"]>;
 // 🗂️ Root Type: KYC Data Storage
 // ==========================
 export interface KycDataStorage {
-  /** PDF Application Type: Re-KYC → UPDATE, first-time KYC → NEW (persisted with KYC progress) */
-  kycApplicationType?: "NEW" | "UPDATE";
   stepIndex: number;
   names: {
     fullNameAsPerPan: string;
@@ -111,7 +105,6 @@ export interface KycDataStorage {
 // 🧩 Initial Default Data
 // ==========================
 const initData: KycDataStorage = {
-  kycApplicationType: undefined,
   stepIndex: 0,
   names: {
     fullNameAsPerPan: "",
@@ -128,10 +121,8 @@ const initData: KycDataStorage = {
       checkTerms1: false,
       checkTerms2: false,
       isFatca: false,
-      checkKycKraConsent: false,
+      checkKycKraConsent: true,
     },
-    kraResponse: null,
-    usedExistingKra: false,
     aadhar: "",
     gender: "",
     face: {
@@ -232,7 +223,6 @@ const initData: KycDataStorage = {
 export const useKycDataStorage = create<{
   state: KycDataStorage;
   setState: (state: KycDataStorage) => void;
-  setKycApplicationType: (type: "NEW" | "UPDATE") => void;
   updateStep: <K extends keyof KycDataStorage>(
     step: K,
     data: KycDataStorage[K],
@@ -245,9 +235,6 @@ export const useKycDataStorage = create<{
 
   // step 1
   setStep1PanData: (Key: keyof Step1Data["pan"], data: any) => void;
-  setKraResponse: (data: IKraDownloadResponse | null) => void;
-  clearKraResponse: () => void;
-  setUsedExistingKra: (value: boolean) => void;
   setStep1NameMismatchDeclaration: (
     data: Step1Data["nameMismatchDeclaration"],
   ) => void;
@@ -282,10 +269,6 @@ export const useKycDataStorage = create<{
   setStep6Data: (Key: keyof KycDataStorage["step_6"], data: any) => void;
 }>((set) => ({
   state: initData,
-  setKycApplicationType: (type) =>
-    set((prev) => ({
-      state: { ...prev.state, kycApplicationType: type },
-    })),
   setNames: (key: keyof KycDataStorage["names"], data: string) =>
     set({
       state: {
@@ -358,40 +341,6 @@ export const useKycDataStorage = create<{
         step_1: {
           ...prev.state.step_1,
           pan: { ...prev.state.step_1.pan, [key]: data },
-        },
-      },
-    })),
-
-  setKraResponse: (data) =>
-    set((prev) => ({
-      state: {
-        ...prev.state,
-        step_1: {
-          ...prev.state.step_1,
-          kraResponse: data,
-        },
-      },
-    })),
-
-  clearKraResponse: () =>
-    set((prev) => ({
-      state: {
-        ...prev.state,
-        step_1: {
-          ...prev.state.step_1,
-          kraResponse: null,
-          usedExistingKra: false,
-        },
-      },
-    })),
-
-  setUsedExistingKra: (value) =>
-    set((prev) => ({
-      state: {
-        ...prev.state,
-        step_1: {
-          ...prev.state.step_1,
-          usedExistingKra: value,
         },
       },
     })),

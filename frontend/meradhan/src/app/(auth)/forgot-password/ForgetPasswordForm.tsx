@@ -65,13 +65,13 @@ function ForgetPasswordForm() {
     <div className="flex flex-col gap-3">
       <div className="relative">
         <Input
-          className="peer bg-muted py-5 ps-12 pe-12 border-none placeholder:text-[#7fabd2]"
+          className="peer bg-muted py-5 ps-12 pe-12 border-none placeholder:text-muted-foreground"
           placeholder="Email ID"
           type="email"
           value={emailId}
           onChange={(e) => setEmailId(e.target.value)}
         />
-        <div className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 ps-4 text-[#7fabd2] pointer-events-none start-0">
+        <div className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 ps-4 text-muted-foreground pointer-events-none start-0">
           <FaUser size={16} aria-hidden="true" />
         </div>
       </div>

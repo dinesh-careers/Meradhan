@@ -37,7 +37,7 @@ export default function DashBoardDataViewCard({
 }: DashBoardDataViewCardProps) {
   return (
     <Card
-      className="border-gray-200 rounded-lg min-h-96"
+      className="border-border rounded-lg min-h-96"
       role="region"
       aria-labelledby="dashboard-data-view-card-title"
     >
@@ -59,13 +59,13 @@ export default function DashBoardDataViewCard({
           >
             <Image
               src={emptyImageSrc}
-              alt="Empty state illustration"
+              alt="Meradhan"
               width={150}
               height={150}
               className="w-20 h-20 object-contain"
               priority
             />
-            <p className="text-gray-600 text-base">{emptyMessage}</p>
+            <p className="text-muted-foreground text-base">{emptyMessage}</p>
             {ctaText && (
               <Button
                 variant="outline"

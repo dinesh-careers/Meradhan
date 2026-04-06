@@ -10,7 +10,7 @@ const CookieContent = () => {
             India Securities Private Limited.
           </p>
 
-          <h3 className="text-xl text-gray-900 mt-4">What Are Cookies?</h3>
+          <h3 className="text-xl text-foreground mt-4">What Are Cookies?</h3>
           <p>
             Cookies are small text files stored on your computer or mobile when
             you visit a website. Only the website that stored the cookie can
@@ -19,7 +19,7 @@ const CookieContent = () => {
             you relevant ads and limit the number of times you see them.
           </p>
 
-          <h3 className="text-xl text-gray-900 mt-4">
+          <h3 className="text-xl text-foreground mt-4">
             How MeraDhan Uses Cookies
           </h3>
           <p>
@@ -35,7 +35,7 @@ const CookieContent = () => {
             experience and is not shared with anyone else.
           </p>
 
-          <h3 className="text-xl  text-gray-900 mt-4">
+          <h3 className="text-xl  text-foreground mt-4">
             What Information Do Cookies Collect?
           </h3>
           <ul className="list-disc ml-6 space-y-2">
@@ -47,7 +47,7 @@ const CookieContent = () => {
             <li>Ads you click on</li>
           </ul>
 
-          <h3 className="text-xl text-gray-900 mt-4">How to Manage Cookies</h3>
+          <h3 className="text-xl text-foreground mt-4">How to Manage Cookies</h3>
           <p>
             Most internet browsers accept cookies automatically. However, you
             can change your browser settings to block cookies if you want. You
@@ -66,7 +66,7 @@ const CookieContent = () => {
             .
           </p>
 
-          <h3 className="text-xl  text-gray-900 mt-4">
+          <h3 className="text-xl  text-foreground mt-4">
             Changes to This Policy
           </h3>
           <p>

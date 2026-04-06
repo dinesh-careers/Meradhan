@@ -20,7 +20,7 @@ export function ContactCard({
 }: ContactCardProps) {
   const cardContent = (
     <>
-      <span className="-top-3 left-3 absolute bg-white px-4">
+      <span className="-top-3 left-3 absolute bg-background px-4">
         {label}
       </span>
       <Icon className="text-secondary" size={iconSize} />
@@ -33,7 +33,7 @@ export function ContactCard({
       <a
         href={href}
         className={cn(
-          "relative flex items-center gap-4 p-4 px-6 border border-gray-200 rounded-md w-full min-[1200px]:w-80 transition-colors duration-200",
+          "relative flex items-center gap-4 p-4 px-6 border border-border rounded-md w-full min-[1200px]:w-80 transition-colors duration-200",
           className
         )}
       >
@@ -45,7 +45,7 @@ export function ContactCard({
   return (
     <div
       className={cn(
-        "relative flex items-center gap-4 p-4 px-6 border border-gray-200 rounded-md w-full min-[1200px]:w-80",
+        "relative flex items-center gap-4 p-4 px-6 border border-border rounded-md w-full min-[1200px]:w-80",
         className
       )}
     >

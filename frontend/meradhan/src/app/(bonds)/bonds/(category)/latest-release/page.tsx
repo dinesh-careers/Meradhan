@@ -51,10 +51,10 @@ async function LatestRelease({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   Newly Listed
                   <span className="font-semibold text-secondary"> Bonds</span>
-                </h4>
+                </h1>
               </>
             ),
             desc: "Browse newly released bonds on our platform and find investment options that match your goals, from safety to returns.",
