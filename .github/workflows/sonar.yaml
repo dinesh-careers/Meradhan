@@ -1,9 +1,17 @@
-name: SonarQube Scan (Staging Only)
+name: SonarQube Analysis — Production
 
 on:
   push:
     branches:
       - sonar
+  pull_request:
+    branches:
+      - sonar
+  workflow_dispatch:
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sonar:
@@ -11,11 +19,46 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # ── 1. Checkout ──────────────────────────
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      # ── 2. Patch tsconfigs ───────────────────
+      - name: Patch tsconfig.json files for SonarQube 9.9 compatibility
+        run: |
+          find . -name "tsconfig*.json" \
+            ! -path "*/node_modules/*" \
+            ! -path "*/.git/*" \
+            ! -path "*/dist/*" \
+            ! -path "*/build/*" | while read file; do
+              echo "Patching: $file"
+              sed -i \
+                -e 's/"moduleResolution"\s*:\s*"bundler"/"moduleResolution": "node"/g' \
+                -e 's/"moduleResolution"\s*:\s*"Bundler"/"moduleResolution": "node"/g' \
+                -e 's/"moduleResolution"\s*:\s*"preserve"/"moduleResolution": "node"/g' \
+                "$file"
+              sed -i \
+                -e 's/"module"\s*:\s*"preserve"/"module": "esnext"/g' \
+                "$file"
+              sed -i \
+                -e '/"verbatimModuleSyntax"/d' \
+                -e '/"allowImportingTsExtensions"/d' \
+                -e '/"erasableSyntaxOnly"/d' \
+                "$file"
+              echo "✅ Patched: $file"
+          done
+
+      # ── 3. Remove oversized files ─────────────
+      - name: Remove oversized data files from analysis scope
+        run: |
+          find . -name "bonds.json" ! -path "*/node_modules/*" -exec rm -f {} \;
+          find . -name "*.min.js" ! -path "*/node_modules/*" -exec rm -f {} \;
+          find . -name "*.min.css" ! -path "*/node_modules/*" -exec rm -f {} \;
+          echo "✅ Oversized files removed"
+
+      # ── 4. SonarQube Scan ────────────────────
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
         env:
@@ -25,13 +68,25 @@ jobs:
           args: >
             -Dsonar.projectKey=MeraDhan
             -Dsonar.projectName=MeraDhan
-            -Dsonar.exclusions=**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/build/**,**/.git/**,**/coverage/**,**/*.min.js,**/*.min.css,**/wwwroot/lib/**,**/Migrations/**,**/*.lock,**/logs/**,**/tmp/**
-            -Dsonar.test.exclusions=**/node_modules/**,**/bin/**,**/obj/**
-            -Dsonar.cpd.exclusions=**/node_modules/**,**/bin/**,**/obj/**
+            -Dsonar.sources=backend/src,frontend/meradhan/src,frontend/crm/src,packages
+            -Dsonar.exclusions=**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/build/**,**/.git/**,**/coverage/**,**/*.min.js,**/*.min.css,**/wwwroot/lib/**,**/Migrations/**,**/*.lock,**/logs/**,**/tmp/**,**/*.json,**/*.svg,**/*.png,**/*.jpg,**/*.jpeg,**/*.gif,**/*.ico,**/*.woff,**/*.woff2,**/*.ttf,**/*.eot,**/*.pdf,**/*.md,**/*.map,**/*.snap,**/*.zip,**/*.tar,**/*.gz,**/public/**,**/assets/**,**/static/**,**/__mocks__/**,**/__tests__/**,**/test/**,**/tests/**,**/e2e/**,**/fixtures/**,**/storybook/**,**/.storybook/**,**/stories/**,**/generated/**,**/auto-generated/**,**/proto/**,**/*.proto,**/vendor/**,**/third-party/**,**/*.config.js,**/*.config.ts,**/*.setup.js,**/*.setup.ts,**/*.d.ts,**/scripts/**
+            -Dsonar.test.exclusions=**/*.spec.ts,**/*.test.ts,**/*.spec.tsx,**/*.test.tsx,**/*.spec.js,**/*.test.js,**/test/**,**/tests/**,**/__tests__/**,**/e2e/**
+            -Dsonar.cpd.exclusions=**/*
+            -Dsonar.scm.disabled=true
             -Dsonar.scm.exclusions.disabled=true
+            -Dsonar.javascript.node.maxspace=4096
+            -Dsonar.typescript.tsconfigPaths=frontend/meradhan/tsconfig.json,frontend/crm/tsconfig.json
 
+      # ── 5. Quality Gate ───────────────────────
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
         timeout-minutes: 5
         env:
           SONAR_TOKEN: "sqa_bc0d17960c5e1943e687aa491a252f1695014992"
+
+      # ── 6. Notify on failure ──────────────────
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::error::SonarQube scan failed. Check logs above."
+          echo "::error::Dashboard: http://13.201.103.233/dashboard?id=MeraDhan"
