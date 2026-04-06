@@ -25,6 +25,10 @@ jobs:
           args: >
             -Dsonar.projectKey=MeraDhan
             -Dsonar.projectName=MeraDhan
+            -Dsonar.exclusions=**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/build/**,**/.git/**,**/coverage/**,**/*.min.js,**/*.min.css,**/wwwroot/lib/**,**/Migrations/**,**/*.lock,**/logs/**,**/tmp/**
+            -Dsonar.test.exclusions=**/node_modules/**,**/bin/**,**/obj/**
+            -Dsonar.cpd.exclusions=**/node_modules/**,**/bin/**,**/obj/**
+            -Dsonar.scm.exclusions.disabled=true
 
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
