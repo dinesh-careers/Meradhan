@@ -1,12 +1,12 @@
-name: SonarQube Analysis — Production
+name: SonarQube Analysis 
 
 on:
   push:
     branches:
-      - sonar
+      - staging
   pull_request:
     branches:
-      - sonar
+      - staging
   workflow_dispatch:
 
 concurrency:
