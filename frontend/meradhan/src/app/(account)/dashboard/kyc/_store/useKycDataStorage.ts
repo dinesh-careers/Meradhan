@@ -47,6 +47,7 @@ export interface Step1Data {
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   kraResponse?: any;
+  usedExistingKra?: boolean;
 }
 
 // ==========================
@@ -250,6 +251,12 @@ export const useKycDataStorage = create<{
   setStep1SignData: (Key: keyof Step1Data["sign"], data: any) => void;
   setStep2PersonalData: (Key: keyof PersonalData, data: any) => void;
 
+  // kra
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  setKraResponse: (data: any) => void;
+  clearKraResponse: () => void;
+  setUsedExistingKra: (used: boolean) => void;
+
   // bank
   addBankAccount: () => void;
   updateBankAccount: (index: number, data: Partial<BankAccountData>) => void;
@@ -440,6 +447,43 @@ export const useKycDataStorage = create<{
             ...prev.state.step_1.sign,
             [Key]: data,
           },
+        },
+      },
+    }));
+  },
+
+  setKraResponse(data) {
+    set((prev) => ({
+      state: {
+        ...prev.state,
+        step_1: {
+          ...prev.state.step_1,
+          kraResponse: data,
+        },
+      },
+    }));
+  },
+
+  clearKraResponse() {
+    set((prev) => ({
+      state: {
+        ...prev.state,
+        step_1: {
+          ...prev.state.step_1,
+          kraResponse: undefined,
+          usedExistingKra: false,
+        },
+      },
+    }));
+  },
+
+  setUsedExistingKra(used) {
+    set((prev) => ({
+      state: {
+        ...prev.state,
+        step_1: {
+          ...prev.state.step_1,
+          usedExistingKra: used,
         },
       },
     }));
