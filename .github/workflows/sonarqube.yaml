@@ -3,10 +3,10 @@ name: SonarQube Analysis
 on:
   push:
     branches:
-      - staging_backup-6-apr-26
+      - stageing_backup-6-apr-26
   pull_request:
     branches:
-      - staging_backup-6-apr-26
+      - stageing_backup-6-apr-26
   workflow_dispatch:
 
 concurrency:
