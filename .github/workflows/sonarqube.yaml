@@ -1,13 +1,9 @@
-name: SonarQube Analysis — Production
+name: SonarQube Analysis 
 
 on:
   push:
     branches:
       - staging
-  pull_request:
-    branches:
-      - staging
-  workflow_dispatch:
 
 concurrency:
   group: sonar-${{ github.ref }}
@@ -26,7 +22,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      # ── 2. Cache SonarQube Scanner ───────────
+      # ── 2. Debug — confirm correct URL is loaded ──
+      - name: Debug environment variables
+        run: |
+          echo "SONAR_HOST_URL = ${{ vars.SONAR_HOST_URL }}"
+          echo "SONAR_TOKEN is set = ${{ vars.SONAR_TOKEN != '' }}"
+
+      # ── 3. Cache SonarQube Scanner ───────────
       - name: Cache SonarQube scanner packages
         uses: actions/cache@v4
         with:
@@ -35,7 +37,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-sonar-
 
-      # ── 3. Cache Node modules ─────────────────
+      # ── 4. Cache Node modules ─────────────────
       - name: Cache Node modules
         uses: actions/cache@v4
         with:
@@ -46,7 +48,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node-
 
-      # ── 4. Patch tsconfigs ───────────────────
+      # ── 5. Patch tsconfigs ───────────────────
       - name: Patch tsconfig.json files for SonarQube compatibility
         run: |
           find . -name "tsconfig*.json" \
@@ -71,12 +73,12 @@ jobs:
               echo "✅ Patched: $file"
           done
 
-      # ── 5. SonarQube Scan ────────────────────
+      # ── 6. SonarQube Scan ────────────────────
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
         env:
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
-          SONAR_TOKEN: ${{ vars.SONAR_TOKEN }}
+          SONAR_HOST_URL: "https://sonar.meradhan.co"
+          SONAR_TOKEN: "squ_d6e775aa80c173cac7edad17f900a4a0f93883fc"
         with:
           args: >
             -Dsonar.projectKey=MeraDhan
@@ -92,14 +94,14 @@ jobs:
             -Dsonar.javascript.node.maxspace=4096
             -Dsonar.typescript.tsconfigPaths=frontend/meradhan/tsconfig.json,frontend/crm/tsconfig.json
 
-      # ── 6. Quality Gate ───────────────────────
+      # ── 7. Quality Gate ───────────────────────
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
         timeout-minutes: 5
         env:
-          SONAR_TOKEN: ${{ vars.SONAR_TOKEN }}
+          SONAR_TOKEN: "squ_d6e775aa80c173cac7edad17f900a4a0f93883fc"
 
-      # ── 7. Notify on failure ──────────────────
+      # ── 8. Notify on failure ──────────────────
       - name: Notify on failure
         if: failure()
         run: |
