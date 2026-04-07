@@ -25,7 +25,27 @@ jobs:
         with:
           fetch-depth: 0
 
-      # ── 2. Patch tsconfigs ───────────────────
+      # ── 2. Cache SonarQube Scanner ───────────
+      - name: Cache SonarQube scanner packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar-${{ hashFiles('**/sonar-project.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-sonar-
+
+      # ── 3. Cache Node modules ─────────────────
+      - name: Cache Node modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            **/node_modules
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+
+      # ── 4. Patch tsconfigs ───────────────────
       - name: Patch tsconfig.json files for SonarQube 9.9 compatibility
         run: |
           find . -name "tsconfig*.json" \
@@ -50,15 +70,7 @@ jobs:
               echo "✅ Patched: $file"
           done
 
-      # ── 3. Remove oversized files ─────────────
-      - name: Remove oversized data files from analysis scope
-        run: |
-          find . -name "bonds.json" ! -path "*/node_modules/*" -exec rm -f {} \;
-          find . -name "*.min.js" ! -path "*/node_modules/*" -exec rm -f {} \;
-          find . -name "*.min.css" ! -path "*/node_modules/*" -exec rm -f {} \;
-          echo "✅ Oversized files removed"
-
-      # ── 4. SonarQube Scan ────────────────────
+      # ── 5. SonarQube Scan ────────────────────
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v2
         env:
@@ -68,23 +80,25 @@ jobs:
           args: >
             -Dsonar.projectKey=MeraDhan
             -Dsonar.projectName=MeraDhan
+
             -Dsonar.sources=backend/src,frontend/meradhan/src,frontend/crm/src,packages
-            -Dsonar.exclusions=**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/build/**,**/.git/**,**/coverage/**,**/*.min.js,**/*.min.css,**/wwwroot/lib/**,**/Migrations/**,**/*.lock,**/logs/**,**/tmp/**,**/*.json,**/*.svg,**/*.png,**/*.jpg,**/*.jpeg,**/*.gif,**/*.ico,**/*.woff,**/*.woff2,**/*.ttf,**/*.eot,**/*.pdf,**/*.md,**/*.map,**/*.snap,**/*.zip,**/*.tar,**/*.gz,**/public/**,**/assets/**,**/static/**,**/__mocks__/**,**/__tests__/**,**/test/**,**/tests/**,**/e2e/**,**/fixtures/**,**/storybook/**,**/.storybook/**,**/stories/**,**/generated/**,**/auto-generated/**,**/proto/**,**/*.proto,**/vendor/**,**/third-party/**,**/*.config.js,**/*.config.ts,**/*.setup.js,**/*.setup.ts,**/*.d.ts,**/scripts/**
-            -Dsonar.test.exclusions=**/*.spec.ts,**/*.test.ts,**/*.spec.tsx,**/*.test.tsx,**/*.spec.js,**/*.test.js,**/test/**,**/tests/**,**/__tests__/**,**/e2e/**
-            -Dsonar.cpd.exclusions=**/*
-            -Dsonar.scm.disabled=true
-            -Dsonar.scm.exclusions.disabled=true
+
+            -Dsonar.tests=backend/src,frontend/meradhan/src,frontend/crm/src,packages
+            -Dsonar.test.inclusions=**/*.spec.ts,**/*.test.ts,**/*.spec.tsx,**/*.test.tsx,**/*.spec.js,**/*.test.js,**/test/**,**/tests/**,**/__tests__/**,**/e2e/**
+
+            -Dsonar.exclusions=**/node_modules/**,**/bin/**,**/obj/**,**/dist/**,**/build/**,**/.git/**,**/coverage/**,**/*.min.js,**/*.min.css,**/wwwroot/lib/**,**/Migrations/**,**/*.lock,**/logs/**,**/tmp/**,**/*.svg,**/*.png,**/*.jpg,**/*.jpeg,**/*.gif,**/*.ico,**/*.woff,**/*.woff2,**/*.ttf,**/*.eot,**/*.pdf,**/*.map,**/*.snap,**/*.zip,**/*.tar,**/*.gz,**/vendor/**,**/third-party/**,**/proto/**,**/*.proto,**/auto-generated/**,**/generated/**
+
             -Dsonar.javascript.node.maxspace=4096
             -Dsonar.typescript.tsconfigPaths=frontend/meradhan/tsconfig.json,frontend/crm/tsconfig.json
 
-      # ── 5. Quality Gate ───────────────────────
+      # ── 6. Quality Gate ───────────────────────
       - name: Quality Gate Check
         uses: SonarSource/sonarqube-quality-gate-action@v1.1.0
         timeout-minutes: 5
         env:
           SONAR_TOKEN: "sqa_bc0d17960c5e1943e687aa491a252f1695014992"
 
-      # ── 6. Notify on failure ──────────────────
+      # ── 7. Notify on failure ──────────────────
       - name: Notify on failure
         if: failure()
         run: |
