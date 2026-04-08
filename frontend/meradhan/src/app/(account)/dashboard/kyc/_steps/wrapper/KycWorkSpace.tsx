@@ -19,12 +19,12 @@ function KycWorkSpace({ children }: { children?: React.ReactNode }) {
   return (
     <div className="lg:flex justify-start items-start gap-10">
       <div className="mb-8 lg:mb-0 w-full lg:max-w-[220px]">
-        <div className="flex justify-between items-center pb-5 border-gray-200 border-b lg:border-none">
+        <div className="flex justify-between items-center pb-5 border-border border-b lg:border-none">
           <h2 className="font-medium text-2xl">
             My <span className="font-semibold">KYC</span>
           </h2>
 
-          <p className="lg:hidden text-black">Step {step} of 6</p>
+          <p className="lg:hidden text-foreground">Step {step} of 6</p>
 
         </div>
         <StepMenu />

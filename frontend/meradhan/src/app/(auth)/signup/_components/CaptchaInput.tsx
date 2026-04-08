@@ -157,7 +157,7 @@ export default function CaptchaInput({
           ref={canvasRef}
           width={200}
           height={50}
-          className="bg-white shadow-sm rounded-md select-none"
+          className="bg-background shadow-sm rounded-md select-none"
         />
         <button
           type="button"

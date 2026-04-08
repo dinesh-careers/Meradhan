@@ -64,9 +64,12 @@ function ExploreBondsHeader({
           )}
           {desc && <p>{desc}</p>}
           <div className="relative">
+            <label htmlFor="bond-search" className="sr-only">Search by ISIN or Issuer Name</label>
             <Input
-              className="bg-white px-5 py-5.5 border-0 text-gray-950"
+              id="bond-search"
+              className="bg-background px-5 py-5.5 border-0 text-foreground"
               placeholder="Search by ISIN, Issuer Name"
+              aria-label="Search by ISIN or Issuer Name"
               onChange={(e) => {
                 manager.setSearch(e.target.value);
                 setDobunce((prev) => prev + 1);
@@ -75,7 +78,7 @@ function ExploreBondsHeader({
             />
             <button
               className="focus:z-10 absolute inset-y-0 flex justify-center items-center disabled:opacity-50 focus-visible:border-ring rounded-e-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 w-9 h-full text-muted-foreground/80 hover:text-foreground transition-[color,box-shadow] disabled:cursor-not-allowed disabled:pointer-events-none end-0"
-              aria-label="Subscribe"
+              aria-label="Search bonds"
               disabled={!manager.filters?.search}
               onClick={() => {
                 setDobunce((prev) => prev + 1);
@@ -85,7 +88,7 @@ function ExploreBondsHeader({
             </button>
           </div>
           <p className="mt-5">Or Search by Filter</p>
-          <div className="gap-3 grid grid-cols-2 lg:grid-cols-5">
+          <div className="gap-3 grid grid-cols-2 lg:grid-cols-5" role="group" aria-label="Bond filters">
             {/* <MultiSelect
               defaultValues={[]}
               onValuesChange={() => {
@@ -106,6 +109,8 @@ function ExploreBondsHeader({
               </MultiSelectContent>
             </MultiSelect> */}
 
+            <div className="flex flex-col gap-1">
+            <label className="text-white/70 text-xs text-left font-medium">Maturity</label>
             <MultiSelect
               values={manager.filters?.maturity}
               onValuesChange={(values) => {
@@ -113,7 +118,7 @@ function ExploreBondsHeader({
                 setDobunce((prev) => prev + 1);
               }}
             >
-              <MultiSelectTrigger className="w-full">
+              <MultiSelectTrigger className="w-full" aria-label="Filter by maturity period">
                 <MultiSelectValue placeholder="Select Maturity" />
               </MultiSelectTrigger>
               <MultiSelectContent>
@@ -126,7 +131,10 @@ function ExploreBondsHeader({
                 </MultiSelectGroup>
               </MultiSelectContent>
             </MultiSelect>
+            </div>
 
+            <div className="flex flex-col gap-1">
+            <label className="text-white/70 text-xs text-left font-medium">Credit Rating</label>
             <MultiSelect
               values={manager.filters?.rating}
               onValuesChange={(values) => {
@@ -134,7 +142,7 @@ function ExploreBondsHeader({
                 setDobunce((prev) => prev + 1);
               }}
             >
-              <MultiSelectTrigger className="w-full">
+              <MultiSelectTrigger className="w-full" aria-label="Filter by credit rating">
                 <MultiSelectValue placeholder="Credit Rating" />
               </MultiSelectTrigger>
               <MultiSelectContent>
@@ -147,7 +155,10 @@ function ExploreBondsHeader({
                 </MultiSelectGroup>
               </MultiSelectContent>
             </MultiSelect>
+            </div>
 
+            <div className="flex flex-col gap-1">
+            <label className="text-white/70 text-xs text-left font-medium">Taxation</label>
             <MultiSelect
               values={manager.filters?.taxation}
               onValuesChange={(values) => {
@@ -155,7 +166,7 @@ function ExploreBondsHeader({
                 setDobunce((prev) => prev + 1);
               }}
             >
-              <MultiSelectTrigger className="w-full">
+              <MultiSelectTrigger className="w-full" aria-label="Filter by taxation type">
                 <MultiSelectValue placeholder="Taxation" />
               </MultiSelectTrigger>
               <MultiSelectContent>
@@ -168,7 +179,10 @@ function ExploreBondsHeader({
                 </MultiSelectGroup>
               </MultiSelectContent>
             </MultiSelect>
+            </div>
 
+            <div className="flex flex-col gap-1">
+            <label className="text-white/70 text-xs text-left font-medium">Coupon (%)</label>
             <MultiSelect
               values={manager.filters?.coupon}
               onValuesChange={(values) => {
@@ -176,7 +190,7 @@ function ExploreBondsHeader({
                 setDobunce((prev) => prev + 1);
               }}
             >
-              <MultiSelectTrigger className="w-full">
+              <MultiSelectTrigger className="w-full" aria-label="Filter by coupon rate">
                 <MultiSelectValue placeholder="Coupon (%)" />
               </MultiSelectTrigger>
               <MultiSelectContent>
@@ -189,7 +203,10 @@ function ExploreBondsHeader({
                 </MultiSelectGroup>
               </MultiSelectContent>
             </MultiSelect>
+            </div>
 
+            <div className="flex flex-col gap-1">
+            <label className="text-white/70 text-xs text-left font-medium">Interest Payment</label>
             <MultiSelect
               values={manager.filters?.interest}
               onValuesChange={(values) => {
@@ -197,7 +214,7 @@ function ExploreBondsHeader({
                 setDobunce((prev) => prev + 1);
               }}
             >
-              <MultiSelectTrigger className="w-full">
+              <MultiSelectTrigger className="w-full" aria-label="Filter by interest payment frequency">
                 <MultiSelectValue placeholder="Interest Payment" />
               </MultiSelectTrigger>
               <MultiSelectContent>
@@ -210,6 +227,7 @@ function ExploreBondsHeader({
                 </MultiSelectGroup>
               </MultiSelectContent>
             </MultiSelect>
+            </div>
           </div>
           <div className="flex flex-wrap gap-3">
             {/* Search Filter */}

@@ -96,7 +96,6 @@ function PlaceOrderPage() {
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const { toast } = useToast();
-  const maxQuantity = 120;
 
   // Cleanup on unmount
   useEffect(() => {
@@ -210,7 +209,7 @@ function PlaceOrderPage() {
   }, [quantity, isin, bondData]); // Include bondData to trigger when bond loads
 
   const handleQuantityChange = (delta: number) => {
-    setQuantity((prev) => Math.min(maxQuantity, Math.max(1, prev + delta)));
+    setQuantity((prev) => Math.max(1, prev + delta));
   };
 
   const handlePayment = async () => {
@@ -270,8 +269,9 @@ function PlaceOrderPage() {
         currency: currency,
         order_id: paymentOrderId,
         name: "MeraDhan",
-        description: `Purchase ${quantity} ${isBondDataValid(bondData) ? bondData.bondName : "Bonds"
-          }`,
+        description: `Purchase ${quantity} ${
+          isBondDataValid(bondData) ? bondData.bondName : "Bonds"
+        }`,
         handler: async (response: RazorpayPaymentResponse) => {
           // Payment successful - webhook will handle the rest
           console.log("Payment response:", response);
@@ -301,10 +301,10 @@ function PlaceOrderPage() {
         prefill: {
           name: session
             ? makeFullname({
-              firstName: session.firstName,
-              middleName: session.middleName,
-              lastName: session.lastName,
-            })
+                firstName: session.firstName,
+                middleName: session.middleName,
+                lastName: session.lastName,
+              })
             : "Customer",
           email: session?.emailAddress || "",
           contact: "", // Phone number not available in session
@@ -335,10 +335,10 @@ function PlaceOrderPage() {
     return (
       <ViewPort>
         <div className="container py-8">
-          <div className="flex justify-center items-center space-y-4">
-            <Loader2 className="h-8 w-8 animate-spin" />
-            <p className="text-gray-600">Loading bond details...</p>
-            <p className="text-sm text-gray-500">ISIN: {isin}</p>
+          <div className="flex justify-center items-center space-y-4" role="status" aria-live="polite" aria-busy="true">
+            <Loader2 className="h-8 w-8 animate-spin" aria-hidden="true" />
+            <p className="text-muted-foreground">Loading bond details...</p>
+            <p className="text-sm text-muted-foreground">ISIN: {isin}</p>
           </div>
         </div>
       </ViewPort>
@@ -355,7 +355,7 @@ function PlaceOrderPage() {
               <h2 className="text-xl font-semibold text-red-600 mb-2">
                 Bond Not Found
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p className="text-muted-foreground mb-4">
                 Unable to load details for bond with ISIN: {isin}
               </p>
               <Button onClick={() => (window.location.href = "/bonds")}>
@@ -378,7 +378,7 @@ function PlaceOrderPage() {
               <h2 className="text-xl font-semibold text-orange-600 mb-2">
                 Invalid Bond Data
               </h2>
-              <p className="text-gray-600 mb-4">
+              <p className="text-muted-foreground mb-4">
                 Bond data is incomplete. ISIN: {isin}
               </p>
               <Button onClick={() => (window.location.href = "/bonds")}>
@@ -421,7 +421,7 @@ function PlaceOrderPage() {
           {/* Bond Info Header */}
           <div className="flex mt-5">
             <div className="flex items-center md:justify-start justify-between w-full gap-4">
-              <div className="border-2 items-center flex justify-center bg-white min-h-16 px-4 py-5.5 rounded-md border-gray-200">
+              <div className="border-2 items-center flex justify-center bg-background min-h-16 px-4 py-5.5 rounded-md border-border">
                 <img
                   src="https://media.licdn.com/dms/image/v2/D5616AQHCSw6TFvHuWg/profile-displaybackgroundimage-shrink_200_800/profile-displaybackgroundimage-shrink_200_800/0/1712728211011?e=2147483647&v=beta&t=U-lbDGIHBKOPGjuB5Om5qHUUJc_RqyTypV4PW_dq6dM"
                   alt="logo"
@@ -438,40 +438,38 @@ function PlaceOrderPage() {
             <BondInfoData bondData={validBondData} />
           </div>
           {/* Bond Details */}
-          <div className="mt-5 border-t md:border md:p-8 pt-5 border-gray-200 md:rounded-[10px]">
+          <div className="mt-5 border-t md:border md:p-8 pt-5 border-border md:rounded-[10px]">
             <div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 md:gap-y-10 gap-y-5 gap-x-6">
               <BondInfoLabel title="Coupon Rate">
-                <p className="text-black">
-                  {Number(validBondData.couponRate).toFixed(2)}%
-                </p>
+                <p className="text-foreground">{validBondData.couponRate}%</p>
               </BondInfoLabel>
 
               <BondInfoLabel title="Face Value">
-                <p className="text-black flex items-center gap-1">
+                <p className="text-foreground flex items-center gap-1">
                   <PiCurrencyInrBold />{" "}
                   {validBondData.faceValue?.toLocaleString()}
                 </p>
               </BondInfoLabel>
 
               <BondInfoLabel title="Maturity Date">
-                <p className="text-black">
+                <p className="text-foreground">
                   {new Date(validBondData.maturityDate).toLocaleDateString()}
                 </p>
               </BondInfoLabel>
 
               <BondInfoLabel title="Credit Rating">
-                <p className="text-black">{validBondData.creditRating}</p>
+                <p className="text-foreground">{validBondData.creditRating}</p>
               </BondInfoLabel>
 
               <BondInfoLabel title="Issue Price">
-                <p className="text-black flex items-center gap-1">
+                <p className="text-foreground flex items-center gap-1">
                   <PiCurrencyInrBold />{" "}
                   {validBondData.issuePrice?.toLocaleString()}
                 </p>
               </BondInfoLabel>
 
               <BondInfoLabel title="Interest Payment">
-                <p className="text-black">
+                <p className="text-foreground">
                   {validBondData.interestPaymentFrequency}
                 </p>
               </BondInfoLabel>
@@ -488,37 +486,31 @@ function PlaceOrderPage() {
                 </Select>
               </BondInfoLabel>
 
-              <BondInfoLabel title={`Quantity of Bonds (Max. ${maxQuantity} Qty.)`}>
-                <div className="flex items-center w-full border border-[#E1E6E8] rounded-md">
+              <BondInfoLabel title="Quantity of Bonds">
+                <div className="flex items-center w-full border border-border rounded-md">
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-r-none border-0 bg-gray-300 text-black font-bold"
+                    className="rounded-r-none border-0 bg-muted text-foreground font-bold"
                     onClick={() => handleQuantityChange(-1)}
+                    disabled={quantity <= 1}
                   >
                     -
                   </Button>
                   <input
                     type="number"
-                    className="w-full text-center border-0 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-full text-center border-0 focus:outline-none"
                     value={quantity}
                     onChange={(e) =>
-                      setQuantity(
-                        Math.min(
-                          maxQuantity,
-                          Math.max(1, Number.parseInt(e.target.value, 10) || 1)
-                        )
-                      )
+                      setQuantity(Math.max(1, parseInt(e.target.value) || 1))
                     }
                     min="1"
-                    max={maxQuantity}
                   />
                   <Button
                     variant="outline"
                     size="sm"
-                    className="rounded-l-none border-0 bg-gray-300 text-black font-bold"
+                    className="rounded-l-none border-0 bg-muted text-foreground font-bold"
                     onClick={() => handleQuantityChange(1)}
-                    disabled={quantity >= maxQuantity}
                   >
                     +
                   </Button>
@@ -532,7 +524,7 @@ function PlaceOrderPage() {
                 <Loader2 className="h-6 w-6 animate-spin" />
               </div>
             ) : orderPreview ? (
-              <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+              <div className="mt-6 p-4 bg-muted rounded-lg">
                 <h3 className="font-semibold mb-3">Order Summary</h3>
                 <div className="space-y-2">
                   <div className="flex justify-between">
@@ -584,12 +576,12 @@ function PlaceOrderPage() {
                   !acceptedTerms
                     ? "Please accept the terms and conditions"
                     : isPreviewLoading
-                      ? "Loading order preview..."
-                      : !orderPreview
-                        ? "Waiting for order preview"
-                        : isLoading
-                          ? "Processing payment..."
-                          : ""
+                    ? "Loading order preview..."
+                    : !orderPreview
+                    ? "Waiting for order preview"
+                    : isLoading
+                    ? "Processing payment..."
+                    : ""
                 }
               >
                 {isLoading ? (
@@ -605,14 +597,14 @@ function PlaceOrderPage() {
               </Button>
               {(!acceptedTerms || isPreviewLoading || !orderPreview) &&
                 !isLoading && (
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-muted-foreground mt-2">
                     {!acceptedTerms
                       ? "Please accept the terms and conditions to proceed"
                       : isPreviewLoading
-                        ? "Calculating order preview..."
-                        : !orderPreview
-                          ? "Please wait for order preview to load"
-                          : ""}
+                      ? "Calculating order preview..."
+                      : !orderPreview
+                      ? "Please wait for order preview to load"
+                      : ""}
                   </p>
                 )}
             </div>

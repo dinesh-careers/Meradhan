@@ -58,7 +58,7 @@ function OrdersPage() {
   const endItem = Math.min(page * limit, meta.total);
 
   return (
-    <div className="flex w-full min-w-0 max-w-[90vw] flex-col">
+    <div>
       {/* Mobile Layout */}
       <div className="md:hidden">
         <div className="flex flex-col gap-4 mb-6">
@@ -77,7 +77,7 @@ function OrdersPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="shadow-none w-full border border-gray-200 hover:border-gray-200 focus:border-gray-200">
+                <SelectTrigger className="shadow-none w-full border border-border hover:border-border focus:border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -91,7 +91,7 @@ function OrdersPage() {
             </div>
             <div>
               <Select value={bondTypeFilter} onValueChange={setBondTypeFilter}>
-                <SelectTrigger className="shadow-none w-full border border-gray-200 hover:border-gray-200 focus:border-gray-200">
+                <SelectTrigger className="shadow-none w-full border border-border hover:border-border focus:border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -114,7 +114,7 @@ function OrdersPage() {
         </div>
         <div className="w-full flex justify-end items-center gap-5">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="shadow-none w-44 border border-gray-200 hover:border-gray-200 focus:border-gray-200">
+            <SelectTrigger className="shadow-none w-44 border border-border hover:border-border focus:border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -126,7 +126,7 @@ function OrdersPage() {
             </SelectContent>
           </Select>
           <Select value={bondTypeFilter} onValueChange={setBondTypeFilter}>
-            <SelectTrigger className="shadow-none w-44 border border-gray-200 hover:border-gray-200 focus:border-gray-200">
+            <SelectTrigger className="shadow-none w-44 border border-border hover:border-border focus:border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -147,7 +147,7 @@ function OrdersPage() {
       <OrdersTable orders={orders} isLoading={isLoading} />
 
       {!isLoading && meta.totalPages > 1 && (
-        <div className="mt-5 shrink-0">
+        <div className="mt-5">
           {/* Mobile Layout */}
           <div className="md:hidden flex flex-col gap-3 items-center">
             <CardPagination
@@ -156,7 +156,7 @@ function OrdersPage() {
               onClick={handlePageChange}
               disabled={isLoading}
             />
-            <p className="text-sm text-gray-600 text-center">
+            <p className="text-sm text-muted-foreground text-center">
               Displaying {startItem} to {endItem} of {meta.total} orders
             </p>
           </div>

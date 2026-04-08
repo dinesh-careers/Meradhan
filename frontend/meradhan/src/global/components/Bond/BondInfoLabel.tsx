@@ -12,7 +12,7 @@ export function BondInfoLabel({
 }) {
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <Label className="font-normal text-gray-600">{title}</Label>
+      <Label className="font-normal text-muted-foreground">{title}</Label>
       {children}
     </div>
   );

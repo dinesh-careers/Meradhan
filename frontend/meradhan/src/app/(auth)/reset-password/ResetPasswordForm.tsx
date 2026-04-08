@@ -119,7 +119,7 @@ function ResetPasswordForm({token}:{token: string}) {
         uppercase, one lowercase, one special character & one number
       </p>
 
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      {error && <p role="alert" aria-live="assertive" className="text-red-700 text-sm">{error}</p>}
       {successMsg && <p className="text-green-600 text-sm">{successMsg}</p>}
 
       <Button type="submit" className="w-full" disabled={isPending}>

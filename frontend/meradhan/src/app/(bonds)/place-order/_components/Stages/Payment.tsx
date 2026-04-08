@@ -1,43 +1,59 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { BondDetailsResponse, CustomerByIdPayload } from "@root/apiGateway";
+import Image from "next/image";
 import { IoMdArrowDropright } from "react-icons/io";
+import { useOrderState } from "../../store/useOrderState";
+import { dateTimeUtils } from "@/global/utils/datetime.utils";
+import { maskEmail } from "@/global/utils/formate";
 import Link from "next/link";
 import { useOrderActivityTracking } from "../../_hooks/useOrderActivityTracking";
 
 function Payment({
+  bond,
+  customer,
   orderId,
 }: {
   bond: BondDetailsResponse;
   customer: CustomerByIdPayload;
   orderId: string;
-  settlementDate: string;
 }) {
+  const { settlementDate } = useOrderState();
   const { trackButtonClick } = useOrderActivityTracking();
-
   return (
-    <div className="container max-w-2xl mx-auto">
-      <h1 className="title text-center">Order Request Received</h1>
+    <div className="container">
+      <h1 className="title text-center">Payment Completed</h1>
+      <p className="mt-4 text-center">
+        Order Number: <span className="text-primary">{orderId}</span>
+      </p>
 
-      <div className="mt-8 space-y-5 text-center text-base leading-relaxed text-black">
-        <p>
-          Thank you for submitting your order request on MeraDhan.
-        </p>
-        <p>
-          Our team will connect with you shortly to guide you through the
-          payment process and complete your transaction.
-        </p>
-        <p>
-          Please note that the deal will be processed only after successful
-          receipt of funds.
-        </p>
-        <p>
-          Please also note that the final order number will be generated upon
-          successful completion of your payment.
-        </p>
+      <div className="flex justify-center items-center flex-col gap-4 mt-10">
+        <Image
+          src={`/images/icons/payment.svg`}
+          width={100}
+          height={100}
+          className="w-40 h-auto"
+          alt="Meradhan"
+        />
+        <div className="lg:w-[600px] mx-auto text-center flex flex-col gap-4 mt-5">
+          <p>
+            Your deal will be settled on{" "}
+            {dateTimeUtils.formatDateTime(
+              dateTimeUtils.addDays(new Date(), Number(settlementDate)),
+              "DD MMMM YYYY"
+            )}{" "}
+            ({settlementDate == "1" ? "T+1" : "T+0"}) after ICCL receives your
+            payment through the payment gateway.
+          </p>
+          <p>
+            We have emailed the order receipt to{" "}
+            {maskEmail(customer.emailAddress)}. Please check your inbox or spam
+            folder (mark it as safe).
+          </p>
+        </div>
       </div>
 
-      <div className="flex justify-center items-center gap-4 mt-12 flex-wrap">
+      <div className="flex justify-center items-center gap-4 mt-10">
         <Link href="/bonds">
           <Button
             className="md:w-auto w-full"

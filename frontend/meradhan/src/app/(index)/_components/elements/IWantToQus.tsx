@@ -64,7 +64,7 @@ function IWantToQus() {
                 ${
                   isSelected
                     ? "bg-secondary text-white border-secondary"
-                    : "border-white/20 hover:border-gray-200/30"
+                    : "border-white/20 hover:border-border/30"
                 }`}
             >
               {option}

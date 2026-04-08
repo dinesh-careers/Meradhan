@@ -65,7 +65,7 @@ export default function SignDoNotDO({
       </DialogTrigger>
 
       <DialogContent className="p-0 min-w-[50vw]">
-        <DialogHeader className="border-gray-200 border-b">
+        <DialogHeader className="border-border border-b">
           <p className="p-4 px-8">{title}</p>
         </DialogHeader>
 
@@ -82,7 +82,7 @@ export default function SignDoNotDO({
           />
         </div>
 
-        <DialogFooter className="px-4 py-3 border-gray-200 border-t">
+        <DialogFooter className="px-4 py-3 border-border border-t">
           <DialogTrigger asChild>
             <Button variant="link" className="text-gray-900">
               Close

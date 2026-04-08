@@ -26,7 +26,7 @@ const advisory = {
     "Investment Planning Assistance",
     "Bond Portfolio Building Strategies",
     "Risk & Return Analysis Tools",
-    "MeraDhan-GPT – AI-powered assistance for fixed income queries",
+    "DhanGPT – AI-powered assistance for fixed income queries",
     "Return Calculator – Evaluate potential returns on fixed income investments",
     "Fixed Deposit Calculator – Compare and analyze FD returns for informed decisions",
   ],
@@ -34,13 +34,13 @@ const advisory = {
 
 const OfferingsSection = () => {
   return (
-     <section className="mt-16 bg-[#ebf6ff]">
+     <section className="mt-16 bg-muted dark:bg-[#1a2332]">
         <div className="container ">
           <div className='px-4 py-12 md:py-16"'>
           {/* Heading */}
           <h2
             className={cn(
-              "text-3xl md:text-4xl font-medium text-slate-900",
+              "text-3xl md:text-4xl font-medium text-foreground",
               "quicksand-medium"
             )}
           >
@@ -50,16 +50,16 @@ const OfferingsSection = () => {
           {/* Top row: two cards */}
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {offerings.map((blk, i) => (
-              <div key={i} className="rounded-2xl bg-white p-6 md:p-8">
+              <div key={i} className="rounded-2xl bg-background dark:bg-[#0f1923] p-6 md:p-8">
                 <h3
                   className={cn(
-                    "text-xl md:text-2xl font-semibold text-slate-800",
+                    "text-xl md:text-2xl font-semibold text-foreground",
                     "quicksand-medium"
                   )}
                 >
                   {blk.title}
                 </h3>
-                <ul className="mt-4 list-disc space-y-3 pl-5 text-slate-700">
+                <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-foreground">
                   {blk.points.map((p, idx) => (
                     <li key={idx}>{p}</li>
                   ))}
@@ -70,16 +70,16 @@ const OfferingsSection = () => {
 
           {/* Bottom full-width card */}
           <div className="mt-6">
-            <div className="rounded-2xl bg-white p-6 md:p-8">
+            <div className="rounded-2xl bg-background dark:bg-[#0f1923] p-6 md:p-8">
               <h3
                 className={cn(
-                  "text-xl md:text-2xl font-semibold text-slate-800",
+                  "text-xl md:text-2xl font-semibold text-foreground",
                   "quicksand-medium"
                 )}
               >
                 {advisory.title}
               </h3>
-              <ul className="mt-4 list-disc space-y-3 pl-5 text-slate-700">
+              <ul className="mt-4 list-disc space-y-3 pl-5 text-muted-foreground">
                 {advisory.points.map((p, idx) => (
                   <li key={idx}>{p}</li>
                 ))}

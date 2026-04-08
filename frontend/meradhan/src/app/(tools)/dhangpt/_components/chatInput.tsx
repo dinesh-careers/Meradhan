@@ -35,7 +35,7 @@ interface ChatInputProps {
 
 export function ChatInput({
   onSend,
-  placeholder = "Ask MeraDhan-GPT...",
+  placeholder = "Ask DhanGPT...",
   disabled = false,
   loading = false,
   value,
@@ -67,7 +67,7 @@ export function ChatInput({
   };
 
   return (
-    <div className={cn("bg-white py-2 w-full", className)}>
+    <div className={cn("bg-background py-2 w-full", className)}>
       <div className="relative">
         <Textarea
           value={message}
@@ -77,7 +77,7 @@ export function ChatInput({
           disabled={disabled || loading}
           aria-label={ariaLabel || "Chat input"}
           className={cn(
-            "shadow-none p-5 border-gray-200 rounded-2xl w-full h-32 lg:placeholder:text-md placeholder:text-gray-400 resize-none",
+            "shadow-none p-5 border-border rounded-2xl w-full h-32 lg:placeholder:text-md placeholder:text-muted-foreground resize-none",
             disabled && "opacity-70 cursor-not-allowed"
           )}
         />
@@ -101,7 +101,7 @@ export function ChatInput({
           This is AI, not a financial advisor. Validate key information before
           making decisions.
         </p>
-        <p>Powered by: MeraDhan-GPT v1.2</p>
+        <p>Powered by: DhanGPT v1.2</p>
       </div>
     </div>
   );

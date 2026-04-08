@@ -22,38 +22,38 @@ const ListNseData = ({ nseData }: ListNseDataProps) => {
             className="flex flex-col justify-evenly gap-5 hover:shadow-md p-5 border rounded-md transition-shadow"
           >
             <div className="flex flex-row justify-between items-center">
-              <p className="text-gray-600 text-sm">{item.date}</p>
+              <p className="text-muted-foreground text-sm">{item.date}</p>
               <Image
                 src="/static/nse_logo.svg"
-                alt={`${item.exchange} logo`}
+                alt="Meradhan"
                 width={50}
                 height={50}
               />
             </div>
 
             <div>
-              <p className="font-semibold text-[16px] text-gray-800 leading-snug">
+              <p className="font-semibold text-[16px] text-foreground leading-snug">
                 {item.title.slice(0, 80)}
                 {"..."}
               </p>
 
               {/* Divider */}
-              <div className="bg-gray-300 my-3 w-full h-[1px]" />
+              <div className="bg-border my-3 w-full h-[1px]" />
 
               {/* Icons */}
             </div>
 
-            <div className="flex justify-center items-center gap-6 text-gray-500">
+            <div className="flex justify-center items-center gap-6 text-muted-foreground">
               <Info
                 size={20}
                 className="hover:text-blue-600 transition-colors cursor-pointer"
               />
-              <div className="bg-gray-300 w-[1px] h-4" />
+              <div className="bg-border w-[1px] h-4" />
               <FileText
                 size={20}
                 className="hover:text-red-500 transition-colors cursor-pointer"
               />
-              <div className="bg-gray-300 w-[1px] h-4" />
+              <div className="bg-border w-[1px] h-4" />
               <Share2
                 size={20}
                 className="hover:text-green-600 transition-colors cursor-pointer"

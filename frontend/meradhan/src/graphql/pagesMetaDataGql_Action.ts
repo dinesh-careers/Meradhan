@@ -117,18 +117,9 @@ export const generateBondInfoPageMetaData = async (
   slug?: string,
 ): Promise<Metadata> => {
   const gqlCaller = new apiGateway.bondsApi.BondsApi(apiServerCaller);
-  let bondData: Awaited<
-    ReturnType<typeof gqlCaller.getBondDetailsByIsin>
-  >["responseData"] | null = null;
-  try {
-    const bond = await gqlCaller.getBondDetailsByIsin(isin);
-    bondData = bond.responseData ?? null;
-  } catch {
-    return {};
-  }
-  if (!bondData) {
-    return {};
-  }
+  const bond = await gqlCaller.getBondDetailsByIsin(isin);
+
+  const bondData = bond.responseData;
 
   try {
     const { data } = await gqlClient.query<PagesMetaDataResponse>({

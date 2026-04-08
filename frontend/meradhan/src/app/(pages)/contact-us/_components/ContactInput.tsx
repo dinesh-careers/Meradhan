@@ -14,7 +14,7 @@ function ContactInput({ error, className = "", ...props }: ContactInputProps) {
         className={`bg-muted px-4 border-none rounded-sm ${className}`}
         {...props}
       />
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span role="alert" aria-live="assertive" className="text-xs text-red-600">{error}</span>}
     </div>
   );
 }

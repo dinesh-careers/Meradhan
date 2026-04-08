@@ -3,6 +3,8 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import Client from "./client";
 
 import { SharePopupViewProvider } from "@/global/module/share/SharePopupView";
+import ScrollToTop from "@/global/components/ScrollToTop";
+
 import { headers } from "next/headers";
 import Script from "next/script";
 
@@ -10,6 +12,20 @@ import "./styles/datepicker.css";
 import "./styles/globals.css";
 
 import "./styles/override.css";
+
+import type { Metadata, Viewport } from "next";
+
+export const metadata: Metadata = {
+  title: "MeraDhan - India's Trusted Bond Investment Platform",
+  description: "Invest in bonds securely with MeraDhan, a SEBI registered Online Bond Platform Provider.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+};
 
 export const revalidate = 0;
 export default async function RootLayout({
@@ -117,7 +133,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         <meta name="theme-color" content="#ffffff" />
       </head>
-      <body className={`antialiased`}>
+      <body className={`antialiased`} suppressHydrationWarning>
+        <a href="#main-content" className="skip-to-content">Skip to main content</a>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-PDZ7WFGD"
@@ -128,10 +145,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <NextTopLoader color="#002c59" />
         <NuqsAdapter>
-          <Client>
-            {children}
-            <SharePopupViewProvider />
-          </Client>
+         <Client>
+  <main id="main-content">
+    {children}
+  </main>
+
+  <SharePopupViewProvider />
+  <ScrollToTop />
+</Client>
         </NuqsAdapter>
         <Script
           type="text/javascript"

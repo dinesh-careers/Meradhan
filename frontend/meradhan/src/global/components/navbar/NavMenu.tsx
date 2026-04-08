@@ -10,10 +10,10 @@ function NavMenu() {
       {MENU_ITEMS.map((item, i) => (
         <div key={i} className="group relative cursor-pointer">
           {/* Top-Level Menu */}
-          <div className="flex items-center gap-2 hover:text-primary transition-all">
+          <div className="flex items-center gap-2 hover:text-primary dark:hover:text-secondary transition-all">
             <span>{item.title}</span>
             {item.children && (
-              <IoMdArrowDropdown className="group-hover:rotate-180 transition-all duration-200" />
+              <IoMdArrowDropdown className="group-hover:rotate-180 transition-all duration-200" aria-hidden="true" />
             )}
           </div>
           {/* Level 1 Dropdown */}
@@ -39,7 +39,7 @@ function NavMenuList({
         <div
           className={cn(
             // Base styles
-            "absolute bg-white border border-gray-100   rounded-md w-52 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform group-hover:translate-y-1",
+            "absolute bg-popover text-popover-foreground border border-border rounded-md w-52 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform group-hover:translate-y-1",
             // Position: open below if root, open right if nested
             isNested
               ? "left-full top-0 -ml-1 right-0 -mt-1 "
@@ -59,12 +59,14 @@ function NavMenuList({
 
                 <Link
                   href={subItem.href || "#"}
+                  title={subItem.title}
+                  aria-label={subItem.title}
                   className="block px-4 py-2 w-full"
                 >
                   {subItem.title}
                 </Link>
                 {subItem.children && (
-                  <IoMdArrowDropdown className="text-gray-400 group-hover/item:text-primary rotate-[-90deg] transition-all duration-200" />
+                  <IoMdArrowDropdown className="text-muted-foreground group-hover/item:text-primary rotate-[-90deg] transition-all duration-200" aria-hidden="true" />
                 )}
 
                 {/* Nested Dropdown — Opens to the Right */}

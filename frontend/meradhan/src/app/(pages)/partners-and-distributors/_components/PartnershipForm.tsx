@@ -188,12 +188,12 @@ const PartnershipForm = () => {
       <h2 className="text-2xl md:text-3xl font-semibold mb-6 quicksand-medium">
         Partner Enquiry Form
       </h2>
-      <p className="text-gray-600 mb-8">
+      <p className="text-muted-foreground mb-8">
         Please fill in the details below. Our partnerships team will contact you
         within 1–2 business days.
       </p>
 
-      <Card className="bg-white">
+      <Card className="bg-background">
         <CardHeader>
           <CardTitle className="font-normal text-xl quicksand-medium">
             Organization Details
@@ -402,7 +402,7 @@ const PartnershipForm = () => {
                     Brief Description / Message
                   </label>
                   <Textarea
-                    className="bg-muted shadow-none px-3 border-none rounded-sm placeholder:text-gray-500 min-h-[120px]"
+                    className="bg-muted shadow-none px-3 border-none rounded-sm placeholder:text-muted-foreground min-h-[120px]"
                     placeholder="Tell us about your business and how you'd like to partner with MeraDhan"
                     value={formData.message}
                     onChange={(e) => updateField("message", e.target.value)}

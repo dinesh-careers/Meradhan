@@ -16,7 +16,7 @@ export const ProfileTabs: React.FC<TabsProps> = ({
   className,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const handleTabClick = (tab: string, index: number) => {
     onChange?.(tab, index);
@@ -50,25 +50,27 @@ export const ProfileTabs: React.FC<TabsProps> = ({
   return (
     <div ref={containerRef} className="w-full overflow-x-auto scrollbar-hide">
       <div
-        className={`relative flex justify-start items-center gap-2 md:gap-5 border-gray-200 border-b-[4px] w-full  text-sm font-semibold text-gray-600 text-nowrap select-none ${
+        className={`relative flex justify-start items-center gap-5 border-border border-b-[3px] min-w-[710px] w-full  text-sm font-semibold text-muted-foreground text-nowrap select-none ${
           className || ""
         }`}
       >
         {tabs.map((tab, i) => (
-          <p
+          <button
+            type="button"
+            role="tab"
             key={tab}
             ref={(el) => {
-              tabRefs.current[i] = el; // ✅ fixed: no return value
+              tabRefs.current[i] = el;
             }}
             onClick={() => handleTabClick(tab, i)}
-            className={`py-2 cursor-pointer transition-all duration-200 -mb-[3px] border-b-[4px] ${
+            className={`py-2 cursor-pointer transition-all duration-200 -mb-[3px] border-b-[3px] bg-transparent border-x-0 border-t-0 ${
               active === tab
-                ? "text-primary border-transparent active-tab"
-                : "border-transparent hover:text-primary text-[#666666]"
+                ? "text-primary border-primary"
+                : "border-transparent hover:text-primary"
             }`}
           >
             {tab}
-          </p>
+          </button>
         ))}
       </div>
     </div>

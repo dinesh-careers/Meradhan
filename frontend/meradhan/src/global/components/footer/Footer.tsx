@@ -13,8 +13,8 @@ import { MdEmail } from "react-icons/md";
 
 function Footer({ lightModded }: { lightModded?: boolean }) {
   return (
-    <div>
-      <div className={cn("bg-[#f5f5f5] py-12", lightModded && "bg-white")}>
+    <footer role="contentinfo" aria-label="Site footer">
+      <div className={cn("bg-muted py-12", lightModded && "bg-background")}>
         <div className={!lightModded ? "container" : "px-8"}>
           <p
             className={cn(
@@ -23,29 +23,29 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
             )}
           >
             Disclaimer : Fixed returns do not constitute guaranteed or assured returns. Investments in corporate debt securities, municipal debt securities/securitised debt instruments are subject to credit risks, market risks and default risks including delay and/or default in payment. Read all the offer related documents carefully
-          <br />
-          MeraDhan is a platform providing access to fixed income products and related information. We do not provide investment advisory services. Users are requested to make investment decisions based on their own assessment or consult their financial advisor.
+            {" "}
+            MeraDhan is a platform providing access to fixed income products and related information. We do not provide investment advisory services. Users are requested to make investment decisions based on their own assessment or consult their financial advisor.
           </p>
 
           <div
             className={cn(
               "grid lg:grid-cols-2 mt-14",
-              lightModded && "border-t border-gray-200 pt-7"
+              lightModded && "border-t border-border pt-7"
             )}
           >
             <div className="flex flex-col gap-6">
-              <h5 className="text-xl">MeraDhan</h5>
-
-              <ul className="flex gap-4 text-primary text-xl">
+              <h2 className="text-xl">MeraDhan</h2>
+              <ul className="flex gap-2 text-primary text-xl">
                 <li>
                   <Link
                     href="https://www.facebook.com/MeraDhanCo/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F25C4C] transition-colors duration-200"
+                    className="hover:text-secondary transition-colors duration-200 inline-flex items-center justify-center p-2"
+                    title="Facebook"
                     aria-label="Facebook"
                   >
-                    <FaFacebook />
+                    <FaFacebook aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
@@ -53,10 +53,11 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                     href="https://www.instagram.com/meradhan/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F25C4C] transition-colors duration-200"
+                    className="hover:text-secondary transition-colors duration-200 inline-flex items-center justify-center p-2"
+                    title="Instagram"
                     aria-label="Instagram"
                   >
-                    <FaInstagramSquare />
+                    <FaInstagramSquare aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
@@ -64,10 +65,11 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                     href="https://in.pinterest.com/meradhanco/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F25C4C] transition-colors duration-200"
+                    className="hover:text-secondary transition-colors duration-200 inline-flex items-center justify-center p-2"
+                    title="Pinterest"
                     aria-label="Pinterest"
                   >
-                    <FaPinterest />
+                    <FaPinterest aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
@@ -75,10 +77,11 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                     href="https://www.linkedin.com/company/meradhan/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F25C4C] transition-colors duration-200"
+                    className="hover:text-secondary transition-colors duration-200 inline-flex items-center justify-center p-2"
+                    title="LinkedIn"
                     aria-label="LinkedIn"
                   >
-                    <FaLinkedin />
+                    <FaLinkedin aria-hidden="true" />
                   </Link>
                 </li>
                 <li>
@@ -86,33 +89,28 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                     href="https://x.com/MeraDhanCo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#F25C4C] transition-colors duration-200"
+                    className="hover:text-secondary transition-colors duration-200 inline-flex items-center justify-center p-2"
+                    title="Twitter (X)"
                     aria-label="Twitter (X)"
                   >
-                    <FaXTwitter />
+                    <FaXTwitter aria-hidden="true" />
                   </Link>
                 </li>
               </ul>
-              <div className="flex flex-col gap-2 text-xs">
-                <p><b>BondNest Capital India Securities Private Limited</b></p>
-                <p><b>SEBI Registration No.:</b> INZ00033023</p>
-                <p><b>NSE Member ID:</b> 90480 (Debt Segment)</p>
-                <p><b>BSE Member ID:</b> 6963 (Debt Segment)</p>
-                <p><b>CIN:</b> U66190MH2025PTC441753</p>
-              </div>
               <div className="flex flex-col gap-3">
                 <div className="flex gap-4 text-sm">
                   <div className="mt-1 w-4">
-                    <FaLocationDot size={16} />
+                    <FaLocationDot size={16} aria-hidden="true" />
                   </div>
                   <p>
-                    D 2703, Ashok Tower, Dr SSR Road, Parel (East) <br /> Mumbai -
+                    BondNest Capital India Securities Private Limited <br /> D
+                    2703, Ashok Tower, Dr SSR Road, Parel (East) <br /> Mumbai -
                     400012, Maharashtra
                   </p>
                 </div>
                 <div className="flex items-center gap-4 text-sm flx">
                   <div className="w-4">
-                    <MdEmail size={16} />
+                    <MdEmail size={16} aria-hidden="true" />
                   </div>
                   <p>contact@meradhan.co</p>
                 </div>
@@ -121,12 +119,14 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
 
             <div className="gap-5 grid lg:grid-cols-3 mt-5">
               <div>
-                <h6 className="font-base text-lg">Explore</h6>
+                <h3 className="font-base text-lg">Explore</h3>
                 <ul className="flex flex-col gap-3 mt-3 text-sm">
                   <li>
                     <Link
                       href="/bonds"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Bond Directory"
+                      aria-label="Bond Directory"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Bond Directory
                     </Link>
@@ -136,7 +136,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                       href="/docs/Investor-Charter.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Investor Charter"
+                      aria-label="Investor Charter"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Investor Charter
                     </Link>
@@ -146,7 +148,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                       href="/docs/Regulatory-Disclosure.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Regulatory Disclosure"
+                      aria-label="Regulatory Disclosure"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Regulatory Disclosure
                     </Link>
@@ -156,7 +160,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                       href="/docs/Investor-Grievance-Redressal-Mechanism.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Investor Grievance"
+                      aria-label="Investor Grievance"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Investor Grievance
                     </Link>
@@ -164,12 +170,14 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                 </ul>
               </div>
               <div>
-                <h6 className="font-base text-lg">Company</h6>
+                <h3 className="font-base text-lg">Company</h3>
                 <ul className="flex flex-col gap-3 mt-3 text-sm">
                   <li>
                     <Link
                       href="/about-us"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="About Us"
+                      aria-label="About Us"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       About Us
                     </Link>
@@ -177,7 +185,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   <li>
                     <Link
                       href="/partners-and-distributors"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Partners & Distributors"
+                      aria-label="Partners & Distributors"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Partners & Distributors
                     </Link>
@@ -185,7 +195,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   <li>
                     <Link
                       href="/disclaimer"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Disclaimer"
+                      aria-label="Disclaimer"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Disclaimer
                     </Link>
@@ -193,7 +205,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   <li>
                     <Link
                       href="/contact-us"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Contact Us"
+                      aria-label="Contact Us"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Contact Us
                     </Link>
@@ -201,12 +215,12 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                 </ul>
               </div>
               <div>
-                <h6 className="font-base text-lg">Resources</h6>
+                <h3 className="font-base text-lg">Resources</h3>
                 <ul className="flex flex-col gap-3 mt-3 text-sm">
                   {/* <li>
                     <Link
                       href="/blog"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Blog
                     </Link>
@@ -214,7 +228,7 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   {/* <li>
                     <Link
                       href="/news"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       News
                     </Link>
@@ -222,7 +236,7 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   {/* <li>
                     <Link
                       href="/economic-calendar"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Economic Calendar
                     </Link>
@@ -230,7 +244,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   <li>
                     <Link
                       href="/glossary"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="Glossary"
+                      aria-label="Glossary"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       Glossary
                     </Link>
@@ -238,7 +254,9 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
                   <li>
                     <Link
                       href="/faqs"
-                      className="hover:text-[#F25C4C] transition-colors duration-200"
+                      title="FAQs"
+                      aria-label="FAQs"
+                      className="hover:text-secondary transition-colors duration-200"
                     >
                       FAQs
                     </Link>
@@ -250,25 +268,31 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
         </div>
       </div>
       <div
-        className={!lightModded ? "container" : "border-t px-8 border-gray-200"}
+        className={!lightModded ? "container" : "border-t px-8 border-border"}
       >
         <div className="flex md:flex-row flex-col justify-center md:justify-between items-center md:items-center gap-2 py-6 text-sm">
           <p>© {new Date().getFullYear()} MeraDhan. All Rights Reserved</p>
           <div className="flex items-center gap-4">
             <Link
               href="/privacy-policy"
+              title="Privacy Policy"
+              aria-label="Privacy Policy"
               className="hover:text-secondary transition-colors duration-200"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms-of-use"
+              title="Terms of Use"
+              aria-label="Terms of Use"
               className="hover:text-secondary transition-colors duration-200"
             >
               Terms of Use
             </Link>
             <Link
               href="/cookie-policy"
+              title="Cookie Policy"
+              aria-label="Cookie Policy"
               className="hover:text-secondary transition-colors duration-200"
             >
               Cookie Policy
@@ -276,7 +300,7 @@ function Footer({ lightModded }: { lightModded?: boolean }) {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
 

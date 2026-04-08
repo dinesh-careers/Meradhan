@@ -42,8 +42,9 @@ function IssuerWatchList() {
   });
   if (issuerWatchList.isLoading) {
     return (
-      <div className="h-80 w-full flex justify-center items-center">
-        <Loader className="animate animate-spin" />
+      <div className="h-80 w-full flex justify-center items-center" role="status" aria-live="polite">
+        <Loader className="animate animate-spin" aria-hidden="true" />
+        <span className="sr-only">Loading...</span>
       </div>
     );
   }
@@ -63,19 +64,19 @@ function IssuerWatchList() {
     <div className="mt-5">
       <Table>
         <TableHeader>
-          <TableRow className="rounded-xl overflow-hidden border-white">
-            <TableHead className="bg-[#F5F5F5] py-4 px-6">Issuer</TableHead>
-            <TableHead className="bg-[#F5F5F5] py-4 px-6">Rating</TableHead>
-            <TableHead className="bg-[#F5F5F5] py-4 px-6">Coupon</TableHead>
-            <TableHead className="bg-[#F5F5F5] py-4 px-6">
+          <TableRow className="rounded-xl overflow-hidden border-background">
+            <TableHead className="bg-muted py-4 px-6">Issuer</TableHead>
+            <TableHead className="bg-muted py-4 px-6">Rating</TableHead>
+            <TableHead className="bg-muted py-4 px-6">Coupon</TableHead>
+            <TableHead className="bg-muted py-4 px-6">
               Maturity Date
             </TableHead>
-            <TableHead className="bg-[#F5F5F5] py-4 px-6 w-32 rounded-md rounded-l-none">
+            <TableHead className="bg-muted py-4 px-6 w-32 rounded-md rounded-l-none">
               Action
             </TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody className="border-b border-gray-100 ">
+        <TableBody className="border-b border-border ">
           {issuerWatchList?.data?.map((e) => {
             return (
               <IssuerWatchListItem
@@ -174,7 +175,7 @@ function IssuerWatchListItem({
         </Link>
         <FaTrash
           size={17}
-          className="text-gray-400 cursor-pointer"
+          className="text-muted-foreground cursor-pointer"
           onClick={() => {
             addToWatchList.mutate(documentId);
           }}

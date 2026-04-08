@@ -21,7 +21,7 @@ function AuthorViewSharePostCard({
   type = "blog",
 }: AuthorViewSharePostCardProps) {
   return (
-    <div className="flex justify-between items-center text-[#666666]">
+    <div className="flex justify-between items-center text-muted-foreground">
       <div className="flex items-center gap-4">
         <Image
           src={profilePic}

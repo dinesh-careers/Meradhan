@@ -31,15 +31,16 @@ function FinishKyc() {
 
 
   if (profileData.isLoading) {
-    return <div className="flex justify-center items-center h-96">
-      <Loader2 className="w-10 h-10 animate-spin" />
+    return <div className="flex justify-center items-center h-96" role="status" aria-live="polite">
+      <Loader2 className="w-10 h-10 animate-spin" aria-hidden="true" />
+      <span className="sr-only">Loading...</span>
     </div>
   }
 
   return (
     <Card accountMode>
       <CardContent accountMode>
-        {(profileData.data?.kycStatus != "VERIFIED") && <div className="flex flex-col justify-center items-center gap-3 py-10 text-center">
+        {profileData.data?.kycStatus == "PENDING" && <div className="flex flex-col justify-center items-center gap-3 py-10 text-center">
           <FaCheckSquare size={50} className="text-green-600" />
           <p className="font-normal text-lg">KYC Form Submitted</p>
           <p className="flex justify-center items-center gap-4" >
@@ -60,8 +61,7 @@ function FinishKyc() {
             </Button>
           </div>
         </div>}
-
-        {(profileData.data?.kycStatus == "VERIFIED") && <div className="flex flex-col justify-center items-center gap-3 py-10 text-center">
+        {profileData.data?.kycStatus == "VERIFIED" && <div className="flex flex-col justify-center items-center gap-3 py-10 text-center">
           <FaCheckSquare size={50} className="text-green-600" />
           <p className="font-normal text-lg">KYC Verified</p>
           <p className="flex justify-center items-center gap-4" >

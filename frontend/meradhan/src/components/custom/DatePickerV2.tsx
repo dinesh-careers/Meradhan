@@ -83,7 +83,7 @@ export function DatePickerV2({
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-auto overflow-hidden p-0 bg-white"
+          className="w-auto overflow-hidden p-0 bg-background"
           align="end"
           alignOffset={-8}
           sideOffset={10}
@@ -92,7 +92,7 @@ export function DatePickerV2({
             mode="single"
             selected={date}
             captionLayout="dropdown"
-            className="bg-white"
+            className="bg-background"
             month={month}
             onMonthChange={setMonth}
             onSelect={(date) => {

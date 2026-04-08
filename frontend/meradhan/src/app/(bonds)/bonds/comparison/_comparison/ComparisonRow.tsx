@@ -14,7 +14,7 @@ const ComparisonRow = ({ label, values, borderTop = false, infoIcon = false }: C
     <div className={`w-full flex h-full ${borderTop ? 'border-t' : ''}`}>
       <div className='flex justify-between items-center p-3 w-2/12'>
         {label && (
-          <p className='text-gray-700 text-sm'>
+          <p className='text-muted-foreground text-sm'>
             {label} {infoIcon && <BsInfoCircleFill size={14} color='#AAAAAA' />}
           </p>
         )}

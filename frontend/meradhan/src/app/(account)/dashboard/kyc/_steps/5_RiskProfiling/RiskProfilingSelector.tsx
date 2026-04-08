@@ -14,7 +14,7 @@ function RiskProfilingSelector() {
               <div
                 key={n_idx}
                 className={cn(
-                  "p-2.5 border border-gray-200 rounded-md text-center cursor-pointer",
+                  "p-2.5 border border-border rounded-md text-center cursor-pointer",
                   option === riskProfiling[idx].ans &&
                     "bg-secondary border-secondary text-white"
                 )}

@@ -61,8 +61,11 @@ function UpcomingBonds() {
           infinite
           partialVisible={false}
           autoPlaySpeed={3000}
+          pauseOnHover
           showDots={false}
           itemClass="px-4 pb-4"
+          aria-label="Upcoming bond deals carousel"
+          aria-roledescription="carousel"
         >
           {data.map((bond, i) => (
             <BondListCard

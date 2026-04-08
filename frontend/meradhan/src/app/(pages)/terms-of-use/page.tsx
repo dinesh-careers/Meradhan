@@ -1,26 +1,48 @@
 import React from "react";
 import TermsOfUse from "./TermsOfUse";
+import ViewPort from "@/global/components/wrapper/ViewPort";
 import slugBasedPagesGQLData, { slugBasedGQLMetaData } from "@/graphql/pagesGQLAction";
-import { redirect } from "next/navigation";
+import TopTitleDesc from "@/global/components/basic/TopTitleDesc";
 
 export const revalidate = 0;
+
 export async function generateMetadata() {
-  return await slugBasedGQLMetaData("terms-of-use");
+  try {
+    return await slugBasedGQLMetaData("terms-of-use");
+  } catch {
+    return { title: "Terms of Use - MeraDhan", description: "MeraDhan terms of use" };
+  }
 }
 
 const page = async () => {
-  const data = await slugBasedPagesGQLData("terms-of-use");
-  if (!data) {
-    redirect("/404");
+  let data = null;
+  try {
+    data = await slugBasedPagesGQLData("terms-of-use");
+  } catch {
+    data = null;
   }
+
+  if (data) {
+    return (
+      <ViewPort>
+        <TermsOfUse
+          Content={data.Content}
+          Description={data.Description}
+          Slug={data.Slug}
+          Title={data.Title}
+          documentId={data.documentId}
+        />
+      </ViewPort>
+    );
+  }
+
   return (
-    <TermsOfUse
-      Content={data.Content}
-      Description={data.Description}
-      Slug={data.Slug}
-      Title={data.Title}
-      documentId={data.documentId}
-    />
+    <ViewPort>
+      <TopTitleDesc title="Terms of Use" description="MeraDhan terms of use." />
+      <div className="container py-12 text-center text-muted-foreground">
+        <p>Content is currently unavailable. Please try again later.</p>
+      </div>
+    </ViewPort>
   );
 };
 

@@ -89,28 +89,28 @@ export function SharePopupViewProvider() {
               onClick={() => handleShare("facebook")}
               className="flex justify-center items-center bg-blue-600 rounded-full w-10 h-10 text-white transition-colors cursor-pointer"
             >
-              <FaFacebook />
+              <FaFacebook aria-hidden="true" />
             </button>
             <button
               aria-label="Share on LinkedIn"
               onClick={() => handleShare("linkedin")}
               className="flex justify-center items-center bg-blue-700 rounded-full w-10 h-10 text-white transition-colors cursor-pointer"
             >
-              <FaLinkedin />
+              <FaLinkedin aria-hidden="true" />
             </button>
             <button
               aria-label="Share on WhatsApp"
               onClick={() => handleShare("whatsapp")}
               className="flex justify-center items-center bg-green-600 rounded-full w-10 h-10 text-white transition-colors cursor-pointer"
             >
-              <FaWhatsapp />
+              <FaWhatsapp aria-hidden="true" />
             </button>
             <button
               aria-label="Share on Twitter/X"
               onClick={() => handleShare("twitter")}
               className="flex justify-center items-center bg-black rounded-full w-10 h-10 text-white transition-colors cursor-pointer"
             >
-              <RiTwitterXFill />
+              <RiTwitterXFill aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -131,7 +131,7 @@ export function SharePopupViewProvider() {
                   position: "top-center",
                 });
               }}
-              className="absolute inset-y-0 flex justify-center items-center bg-[#f2f2f2] pe-3 pl-3 rounded-2xl text-primary cursor-pointer end-0"
+              className="absolute inset-y-0 flex justify-center items-center bg-muted pe-3 pl-3 rounded-2xl text-primary cursor-pointer end-0"
             >
               <Copy size={16} aria-hidden="true" />
             </div>

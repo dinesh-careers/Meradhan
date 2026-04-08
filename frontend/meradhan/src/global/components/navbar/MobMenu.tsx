@@ -22,22 +22,22 @@ interface MenuItemProps {
 function MobMenu({ session }: { session?: ISessionResponse["responseData"] | null }) {
   return (
     <Sheet>
-      <SheetTrigger className="lg:hidden block">
+      <SheetTrigger className="block">
         <div className="cursor-pointer">
-          <AiOutlineMenu size={30} />
+          <AiOutlineMenu size={24} aria-label="Open menu" />
         </div>
       </SheetTrigger>
       <SheetContent className="flex flex-col gap-0 p-0 border-l-0 w-full max-w-xs h-full">
         {/* Header */}
         <SheetHeader className="flex-shrink-0 px-4 py-4 border-none">
           <SheetTitle>
-            <Link href={"/"}>
+            <Link href={"/"} title="MeraDhan Home" aria-label="MeraDhan Home">
               <Image
                 src={`/logo/mera-dhan-logo.svg`}
                 width={400}
                 height={200}
-                alt="meradhan"
-                className="w-auto h-8"
+                alt="Meradhan"
+                className="w-auto" style={{ height: "32px" }}
               />
             </Link>
           </SheetTitle>
@@ -51,15 +51,19 @@ function MobMenu({ session }: { session?: ISessionResponse["responseData"] | nul
         </div>
 
         {/* Bottom Login / Signup Buttons */}
-        <div className="flex flex-col flex-shrink-0 gap-3 p-4 border-t border-t-gray-200">
+        <div className="flex flex-col flex-shrink-0 gap-3 p-4 border-t border-t-border">
           <Link
             href={session?.id ? "/dashboard" : "/login"}
-            className="bg-primary hover:bg-primary/90 py-2 rounded-md w-full text-white text-center transition"
+            title={session?.id ? "Go to Dashboard" : "Login"}
+            aria-label={session?.id ? "Go to Dashboard" : "Login"}
+            className="bg-primary hover:bg-primary/90 py-2 rounded-md w-full text-primary-foreground text-center transition"
           >
             {session?.id ? "Go to Dashboard" : "Login"}
           </Link>
           <Link
             href={session?.id ? "/logout" : "/signup"}
+            title={session?.id ? "Logout" : "Sign Up"}
+            aria-label={session?.id ? "Logout" : "Sign Up"}
             className="hover:bg-primary/10 py-2 border border-primary rounded-md w-full text-primary text-center transition"
           >
             {session?.id ? "Logout" : "Sign Up"}
@@ -78,7 +82,7 @@ const MobileMenuItem = ({ item, level = 0 }: MenuItemProps) => {
   const hasChildren = item.children && item.children.length > 0;
 
   return (
-    <div className="flex flex-col border-t border-t-gray-200 w-full">
+    <div className="flex flex-col border-t border-t-border w-full">
       {/* Menu Item Header */}
       <div
         className={`flex items-center justify-between w-full px-4 py-3  hover:text-primary transition-all cursor-pointer ${level > 0 ? `pl-${level * 4}` : ""
@@ -87,6 +91,8 @@ const MobileMenuItem = ({ item, level = 0 }: MenuItemProps) => {
         {item.href ? (
           <Link
             href={item.href}
+            title={item.title}
+            aria-label={item.title}
             className="flex-1"
             onClick={() => setOpen(false)}
           >
@@ -106,6 +112,7 @@ const MobileMenuItem = ({ item, level = 0 }: MenuItemProps) => {
             onClick={() => setOpen(!open)}
             className={`transition-transform duration-200 ${open ? "rotate-180" : "-rotate-90"
               }`}
+            aria-label={open ? "Collapse submenu" : "Expand submenu"}
           />
         )}
       </div>

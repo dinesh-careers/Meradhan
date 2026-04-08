@@ -26,7 +26,7 @@ function OngoingDealsCard() {
   });
 
   return (
-    <Card className="border-gray-200 rounded-lg min-h-96" role="region">
+    <Card className="border-border rounded-lg min-h-96" role="region">
       <CardHeader>
         <CardTitle className="font-medium text-2xl">
           Ongoing <span className="text-secondary">Deals</span>
@@ -39,15 +39,16 @@ function OngoingDealsCard() {
 
       <CardContent className="">
         {isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <LoaderCircle className="text-primary animate-spin" size={40} />
+          <div className="flex justify-center items-center h-64" role="status" aria-live="polite">
+            <LoaderCircle className="text-primary animate-spin" size={40} aria-hidden="true" />
+            <span className="sr-only">Loading...</span>
           </div>
         ) : isError ? (
           <p className="text-center text-red-500 text-base mt-10">
             Failed to load ongoing deals. Please try again later.
           </p>
         ) : !data || data.length === 0 ? (
-          <p className="text-center text-gray-500 text-base mt-10">
+          <p className="text-center text-muted-foreground text-base mt-10">
             No ongoing deals available at the moment.
           </p>
         ) : (

@@ -39,7 +39,7 @@ export function XirrResult({ xirrData }: XirrResultProps) {
       if (rate > 0.05) return "text-yellow-600";
       return "text-red-600";
     }
-    return "text-gray-600";
+    return "text-muted-foreground";
   };
 
   const getXirrIcon = (rate: number | string) => {

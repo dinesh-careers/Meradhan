@@ -26,7 +26,7 @@ function GridViewCard({
 
   return (
     <div key={index} className="w-full  px-2 mb-4">
-      <div className="rounded-lg border border-gray-200 bg-white p-5  h-full flex flex-col justify-between">
+      <div className="rounded-lg border border-border bg-background p-5  h-full flex flex-col justify-between">
         <div>
           {/* Date + Logo */}
           <div className="flex items-start justify-between mb-4">
@@ -43,12 +43,12 @@ function GridViewCard({
           </div>
 
           {/* Title */}
-          <p className="font-medium text-sm leading-6 text-gray-800 mb-2 py-5">
+          <p className="font-medium text-sm leading-6 text-foreground mb-2 py-5">
             {item?.Name}
           </p>
 
           {/* Optional Divider */}
-          <div className="border-t border-gray-200 my-2" />
+          <div className="border-t border-border my-2" />
         </div>
 
         {/* Icons Row */}
@@ -61,16 +61,16 @@ function GridViewCard({
               aria-label={`Circular info ${item?.Name}`}
             >
               <div className="relative">
-                <FaInfoCircle size={20} className="text-gray-500" />
+                <FaInfoCircle size={20} className="text-muted-foreground" />
                 <div
                   role="tooltip"
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 inline-block w-44 scale-95 transform rounded-md border border-gray-200 bg-white px-3 py-2 text-xs text-gray-700 opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus:opacity-100"
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 inline-block w-44 scale-95 transform rounded-md border border-border bg-background px-3 py-2 text-xs text-muted-foreground opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus:opacity-100"
                   aria-hidden="true"
                 >
-                  <div className="font-medium text-xs text-gray-700">
+                  <div className="font-medium text-xs text-muted-foreground">
                     Circular Number
                   </div>
-                  <div className="mt-1 break-words text-xs text-gray-600">
+                  <div className="mt-1 break-words text-xs text-muted-foreground">
                     {item?.Circular_Number || "-"}
                   </div>
                 </div>
@@ -95,7 +95,7 @@ function GridViewCard({
             url={window.location.href}
             title="Share Regulatory Circulars"
           >
-            <FaShareAlt size={18} className="text-gray-500" />
+            <FaShareAlt size={18} className="text-muted-foreground" />
           </SharePopupTrigger>
         </div>
       </div>

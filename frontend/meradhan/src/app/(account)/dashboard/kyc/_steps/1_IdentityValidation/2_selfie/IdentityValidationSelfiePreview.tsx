@@ -32,10 +32,11 @@ function IdentityValidationSelfiePreview() {
             alt="face"
             width={1140}
             height={597}
-            className="bg- border border-gray-200 rounded-2xl w-48 object-cover aspect-[3/4]"
+            className="bg- border border-border rounded-2xl w-48 object-cover aspect-[3/4]"
           />
           <div>
-            <p
+            <button
+              type="button"
               className="font-medium text-primary text-sm cursor-pointer"
               onClick={() => {
                 addAuditLog({
@@ -54,13 +55,13 @@ function IdentityValidationSelfiePreview() {
               }}
             >
               Recapture
-            </p>
+            </button>
 
             <Dialog>
               <DialogTrigger>
-                <p className="text-gray-600 text-xs cursor-pointer">
+                <button type="button" className="text-gray-600 text-xs cursor-pointer">
                   (Instructions)
-                </p>
+                </button>
               </DialogTrigger>
               <DialogContent className="lg:min-w-[800px]">
                 <KycSelfieGuide />

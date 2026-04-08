@@ -13,23 +13,6 @@ import { ProfileTabs } from "../profile/_components/ProfileTab";
 import CashflowTimeline from "./components/CashflowTimeline";
 import apiGateway from "@root/apiGateway";
 import { apiClientCaller } from "@/core/connection/apiClientCaller";
-import { Loader2 } from "lucide-react";
-
-function formatInrAmount(currency: string, amount: unknown): string {
-  const n =
-    typeof amount === "number"
-      ? amount
-      : typeof amount === "string"
-        ? Number(amount.replace(/,/g, ""))
-        : NaN;
-  if (!Number.isFinite(n)) {
-    return `${currency} —`;
-  }
-  return `${currency} ${n.toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
 
 export default function PortfolioPageClient() {
   const [activeTab, setActiveTab] = useState("Active Portfolio Summary");
@@ -38,12 +21,7 @@ export default function PortfolioPageClient() {
     apiClientCaller
   );
 
-  const {
-    data,
-    isLoading: summaryLoading,
-    isError: summaryError,
-    error: summaryErrorDetail,
-  } = useQuery({
+  const { data } = useQuery({
     queryKey: ["portfolioSummary"],
     queryFn: async () => {
       return portfolioApi.getPortfolioSummary();
@@ -56,19 +34,21 @@ export default function PortfolioPageClient() {
     ? [
       {
         title: "Invested Amount",
-        value: formatInrAmount(summary.currency, summary.investedAmount),
+        value: `${summary.currency} ${summary.investedAmount.toLocaleString(
+          "en-IN"
+        )}`
       },
       {
         title: "Average Portfolio Maturity",
-        value: summary.averageMaturity?.formatted ?? "—",
+        value: summary.averageMaturity.formatted,
       },
       {
         title: "Number of Bonds",
-        value: String(summary.numberOfBonds ?? "—"),
+        value: summary.numberOfBonds.toString(),
       },
       {
         title: "Average Portfolio Yield",
-        value: `${Number(summary.averageYield?.value ?? 0).toFixed(4)}%`,
+        value: `${summary.averageYield.value.toFixed(4)}%`,
       },
     ]
     : [
@@ -78,32 +58,9 @@ export default function PortfolioPageClient() {
       { title: "Average Portfolio Yield", value: "-" },
     ];
 
-  const summaryFailed = summaryError && !summaryLoading;
-
   return (
     <div className="space-y-8">
       <h1 className="text-2xl mb-4">My <span className="font-bold">Portfolio</span></h1>
-
-      {summaryLoading && (
-        <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-          <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden />
-          Loading portfolio summary…
-        </div>
-      )}
-
-      {summaryFailed && (
-        <div
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-          role="alert"
-        >
-          <p className="font-medium">Could not load portfolio summary</p>
-          <p className="mt-1 text-red-700">
-            {summaryErrorDetail instanceof Error
-              ? summaryErrorDetail.message
-              : "Please refresh the page or sign in again."}
-          </p>
-        </div>
-      )}
 
       <ProfileTabs
         tabs={["Active Portfolio Summary", "Portfolio Details", "Cashflow Timeline"]}

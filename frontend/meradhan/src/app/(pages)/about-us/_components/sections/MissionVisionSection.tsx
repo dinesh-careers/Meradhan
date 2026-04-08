@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const MissionVisionSection = () => {
   return (
-    <section className="bg-[#ebf6ff] mt-16">
+    <section className="bg-muted mt-16">
       <div className="container">
         <div className="py-12 md:py-16">
           <div className="flex md:flex-row flex-col items-center gap-8 md:gap-12">
@@ -19,14 +19,14 @@ const MissionVisionSection = () => {
             <div className="w-full md:w-3/5">
               <h2
                 className={cn(
-                  "font-medium text-slate-900 text-3xl md:text-4xl",
+                  "font-medium text-foreground text-3xl md:text-4xl",
                   "quicksand-medium"
                 )}
               >
                 Our{" "}
                 <span className="font-semibold text-[#F25C4C]">Mission</span>
               </h2>
-              <p className="mt-4 text-slate-700 leading-relaxed">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 At MeraDhan, our mission is to democratize access to fixed
                 income investments by educating, guiding, and enabling investors
                 across India. We strive to create an ecosystem where every
@@ -53,13 +53,13 @@ const MissionVisionSection = () => {
             <div className="w-full md:w-3/5">
               <h2
                 className={cn(
-                  "font-medium text-slate-900 text-3xl md:text-4xl",
+                  "font-medium text-foreground text-3xl md:text-4xl",
                   "quicksand-medium"
                 )}
               >
                 Our <span className="font-semibold text-[#F25C4C]">Vision</span>
               </h2>
-              <p className="mt-4 text-slate-700 leading-relaxed">
+              <p className="mt-4 text-muted-foreground leading-relaxed">
                 We envision a financially empowered India where fixed income
                 investments are a core component of every investor’s portfolio.
                 MeraDhan aims to be the most trusted and user-friendly fixed

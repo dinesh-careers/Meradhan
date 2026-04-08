@@ -8,12 +8,12 @@ const whyChooseUs = [
   "Transparent & Low-Cost Transactions – No hidden charges, competitive pricing",
   "Expert Insights & Education – Market trends, research, and blogs",
   "Secure & User-Friendly Interface – A seamless investment experience",
-  "Advanced Tools & Calculators – MeraDhan-GPT, Return Calculator, FD Calculator & more",
+  "Advanced Tools & Calculators – DhanGPT, Return Calculator, FD Calculator & more",
 ];
 const WhyChooseUsSection = () => {
   return (
     <>
-      <div className="bg-[#ebf6ff] py-10 mt-18">
+      <div className="bg-muted py-10 mt-18">
         <section className="container">
           <div className="space-y-8 px-5 leading-relaxed">
             {/* Heading */}
@@ -36,7 +36,7 @@ const WhyChooseUsSection = () => {
                     className="text-[#7FABD2]"
                     strokeWidth={2}
                   />
-                  <p className="text-[16px] text-slate-800 md:text-[17px]">
+                  <p className="text-[16px] text-foreground md:text-[17px]">
                     {item}
                   </p>
                 </li>
@@ -51,7 +51,7 @@ const WhyChooseUsSection = () => {
           <div className="flex flex-col gap-6 px-4 py-12 md:py-16">
             <h5
               className={cn(
-                "font-medium text-black text-2xl md:text-3xl",
+                "font-medium text-foreground text-2xl md:text-3xl",
                 "quicksand-medium"
               )}
             >
@@ -66,7 +66,7 @@ const WhyChooseUsSection = () => {
             </p>
 
             {/* Contact Section */}
-            <div className="flex flex-col gap-3 mt-4 text-gray-800">
+            <div className="flex flex-col gap-3 mt-4 text-foreground">
               <div className="flex items-center gap-3">
                 <Globe size={18} />
                 <a

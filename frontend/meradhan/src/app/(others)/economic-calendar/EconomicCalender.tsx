@@ -314,7 +314,7 @@ function EconomicCalender({
 
       {showFilter && (
         <div className="bg-muted p-5 rounded-md mt-5">
-          <p className="text-sm text-black font-semibold">Categories:</p>
+          <p className="text-sm text-foreground font-semibold">Categories:</p>
           <div className="flex flex-wrap gap-3 mt-3">
             {categoryList?.map((cat, index) => (
               <label
@@ -325,7 +325,7 @@ function EconomicCalender({
                 }}
               >
                 <Checkbox
-                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-white"
+                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-background"
                   checked={category.includes(cat)}
                 />{" "}
                 <span
@@ -338,7 +338,7 @@ function EconomicCalender({
               </label>
             ))}
           </div>
-          <p className="text-sm text-black font-semibold mt-5">Country:</p>
+          <p className="text-sm text-foreground font-semibold mt-5">Country:</p>
           <div className="flex flex-wrap gap-3 mt-3">
             {countryList?.map((ct, index) => (
               <label
@@ -349,7 +349,7 @@ function EconomicCalender({
                 }}
               >
                 <Checkbox
-                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-white"
+                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-background"
                   checked={country.includes(ct)}
                 />{" "}
                 <span
@@ -362,7 +362,7 @@ function EconomicCalender({
               </label>
             ))}
           </div>
-          <p className="text-sm text-black font-semibold mt-5">Importance:</p>
+          <p className="text-sm text-foreground font-semibold mt-5">Importance:</p>
           <div className="flex flex-wrap gap-3 mt-3">
             {[2, 3].map((imp, index) => (
               <label
@@ -373,7 +373,7 @@ function EconomicCalender({
                 }}
               >
                 <Checkbox
-                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-white"
+                  className="data-[state=checked]:bg-secondary data-[state=checked]:border-secondary bg-background"
                   checked={importance?.includes(imp.toString())}
                 />{" "}
                 <StarRating
@@ -400,8 +400,9 @@ function EconomicCalender({
       <div className="flex items-start gap-5 mt-8 relative w-full ">
         <div className="lg:w-[calc(100%-370px)] w-full ">
           {querydata.isPending || !querydata.data ? (
-            <div className="flex justify-center items-center h-96">
-              <Loader2 className="animated animate-spin text-primary" />
+            <div className="flex justify-center items-center h-96" role="status" aria-live="polite">
+              <Loader2 className="animated animate-spin text-primary" aria-hidden="true" />
+              <span className="sr-only">Loading...</span>
             </div>
           ) : (
             <EconomicCalendarTable

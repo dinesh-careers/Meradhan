@@ -15,7 +15,7 @@ export function StepMenu() {
 
   return (
     <div className="pb-4 overflow-hidden overflow-x-auto scrollbar-hide">
-      <div className="border-gray-200 border-b lg:border-b-0 min-w-[580px] lg:min-w-auto">
+      <div className="border-border border-b lg:border-b-0 min-w-[580px] lg:min-w-auto">
         <div className="flex flex-row lg:flex-col gap-5 lg:gap-0">
           <KycSteListItem
             icon={<FaFingerprint />}

@@ -109,13 +109,14 @@ const GlossaryView = ({ pageData }: { pageData: DynamicPageData }) => {
         {/* Glossary Results */}
         <div className="mt-6 min-h-96">
           {loading && (
-            <div className="flex justify-center items-center w-full h-96 text-muted-foreground text-sm">
-              <Loader2 className="animate-spin" size={30} />
+            <div className="flex justify-center items-center w-full h-96 text-muted-foreground text-sm" role="status" aria-live="polite">
+              <Loader2 className="animate-spin" size={30} aria-hidden="true" />
+              <span className="sr-only">Loading...</span>
             </div>
           )}
 
           {!loading && error && (
-            <div className="flex justify-center items-center w-full h-96 text-red-500 text-sm">
+            <div className="flex justify-center items-center w-full h-96 text-red-700 text-sm">
               <p>Error loading glossary. Please try again later.</p>
             </div>
           )}
@@ -147,7 +148,7 @@ function GlossaryViewNotFound({ onReset }: { onReset: () => void }) {
     <div className="flex flex-col justify-center items-center gap-5 min-h-96 text-center">
       <Image
         src="/static/sad-emoji.svg"
-        alt="No Data"
+        alt="Meradhan"
         width={100}
         height={100}
         className="w-18 h-18"

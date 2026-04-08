@@ -6,7 +6,7 @@ import { zodErrorToErrorMap } from "@/global/utils/validation.utils";
 import apiGateway, { ApiError } from "@root/apiGateway";
 import { appSchema } from "@root/schema";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
 import { ZodError } from "zod";
@@ -15,23 +15,7 @@ import {
   KycDataStorage,
   useKycDataStorage,
 } from "../../../../_store/useKycDataStorage";
-
-/** Extract user-facing message from API or unknown error so PAN failures always show a message. */
-function getPanErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof ApiError && error.response?.data) {
-    const data = error.response.data as { message?: string; responseData?: { message?: string } };
-    return (data.message ?? data.responseData?.message ?? error.message ?? fallback).trim() || fallback;
-  }
-  if (error && typeof error === "object" && "response" in error) {
-    const res = (error as { response?: { data?: { message?: string } } }).response;
-    const msg = res?.data?.message;
-    if (typeof msg === "string" && msg.trim()) return msg;
-  }
-  if (error instanceof Error && error.message?.trim()) return error.message;
-  return fallback;
-}
-
-export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
+export const usePanCardVerifyHook = () => {
   const [error, setError] =
     useState<
       Partial<Record<keyof KycDataStorage["step_1"]["pan"], string[]>>
@@ -39,11 +23,8 @@ export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
   const panKycApi = new apiGateway.meradhan.customerKycApi.CustomerKycApi(
     apiClientCaller
   );
-  const { state, nextLocalStep, setStepIndex, setStep1PanData, incrementPanRetryCount } = useKycDataStorage();
+  const { state, nextLocalStep, setStep1PanData, incrementPanRetryCount } = useKycDataStorage();
   const { pushUserKycState, addAuditLog } = useKycDataProvider();
-  const skipKraSteps = options?.skipKraSteps ?? false;
-  const skipKraStepsRef = useRef(skipKraSteps);
-  skipKraStepsRef.current = skipKraSteps;
 
 
   const verifyPanCardInfoMutation = useMutation({
@@ -74,26 +55,24 @@ export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
           },
           entityType: "KYC",
         });
-        // Used Existing KRA: skip PAN info and Aadhaar steps, go to selfie (step 5)
-        if (state.step_1.usedExistingKra) {
-          setStepIndex(5);
-        } else {
-          nextLocalStep();
-        }
+        // its navigate to next step view pan info
+        nextLocalStep();
+        // update step
         pushUserKycState();
       }
     },
     onError(error) {
-      const message = getPanErrorMessage(
-        error,
-        "PAN verification failed. Please check your details and try again."
-      );
-      Swal.fire({
-        icon: "error",
-        title: "KYC Failed",
-        text: message,
-      });
-      toast.error(message);
+      if (error instanceof ApiError) {
+        const errorMessage = error.response?.data?.message || error.message;
+        Swal.fire({
+          icon: "error",
+          title: "Kyc Failed!",
+          text: errorMessage,
+        });
+      } else {
+        console.log(error);
+        toast.error("Something went wrong");
+      }
     },
   });
 
@@ -153,21 +132,11 @@ export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
           },
         });
         setStep1PanData("fetchedTimestamp", new Date().toISOString());
-        if (!state.step_1.usedExistingKra) {
-          Swal.fire({
-            icon: "success",
-            title: "PAN verified successfully.",
-            text: "Please proceed to the next step.",
-          });
-        }
 
         setTimeout(() => {
-          if (state.step_1.usedExistingKra) {
-            setStepIndex(5);
-          } else {
-            nextLocalStep();
-            if (skipKraStepsRef.current) nextLocalStep();
-          }
+          // its navigate to next step view pan info
+          nextLocalStep();
+          // update step
           pushUserKycState();
         }, 500);
 
@@ -209,20 +178,22 @@ export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
       }
     },
     onError: (error) => {
-      const message = getPanErrorMessage(
-        error,
-        "We couldn't verify the PAN details. Please check the PAN number and try again."
-      );
-      Swal.fire({
-        imageUrl: "/images/icons/sad-emoji.svg",
-        title: "Unable to Verify PAN",
-        text: message,
-      });
-      toast.error(message);
-      addAuditLog({
-        type: "PAN_VERIFICATION_FAILED",
-        desc: `Unable to Verify PAN: ${message}`,
-      });
+      if (error instanceof ApiError) {
+        const errorMessage = error.response?.data?.message || error.message;
+        Swal.fire({
+          imageUrl: "/images/icons/sad-emoji.svg",
+          title: "Unable to Verify PAN",
+          text: errorMessage || "We couldn’t verify the PAN details. Please check the PAN number and try again.",
+        });
+
+        addAuditLog({
+          type: "PAN_VERIFICATION_FAILED",
+          desc: `Unable to Verify PAN with error: ${errorMessage}`,
+        });
+      } else {
+        console.log(error);
+        toast.error("Something went wrong");
+      }
     },
   });
 
@@ -260,6 +231,5 @@ export const usePanCardVerifyHook = (options?: { skipKraSteps?: boolean }) => {
       verifyPanCardInfoMutation.isPending,
     handelPanVerification,
     error,
-    setError,
   };
 };

@@ -74,7 +74,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
               <Badge className="bg-primary px-4 py-1.5 rounded-lg  ">
                 {post?.news_category?.Name || "General"}
               </Badge>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <div>
                   <FaCalendarAlt size={18} />
                 </div>
@@ -86,7 +86,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
                     )}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <FaClock size={18} />{" "}
                 <p>
                   {calculateReadTime(
@@ -98,10 +98,10 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
               </div>
             </div>
             <div className="flex justify-between lg:justify-end items-center gap-5 w-full lg:w-auto">
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <FaEye size={18} /> <p>{post?.Views}</p>
               </div>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <SharePopupTrigger
                   title="Share News"
                   url={`${HOST_URL}/news/${post.Slug}`}
@@ -177,7 +177,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
                   }
                 />
                 <div className="">
-                  <p className="mb-5 text-gray-500 text-sm">Related News:</p>
+                  <p className="mb-5 text-muted-foreground text-sm">Related News:</p>
                   <div className="flex flex-col gap-5">
                     {relatedNews?.nodes?.map((news) => (
                       <PostCard

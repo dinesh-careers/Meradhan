@@ -52,11 +52,11 @@ async function BondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed NBFC{" "}
                   <span className="font-semibold text-secondary">Bonds</span> in
                   India
-                </h4>
+                </h1>
               </>
             ),
             desc: "Explore all NBFC bonds listed on Indian exchanges. Issued by Non-Banking Financial Companies, these bonds offer fixed-income opportunities backed by leading financial institutions.",

@@ -44,7 +44,7 @@ function PostCard({
       </Link>
       <div className="flex justify-between items-center">
         <Link href={`/${type}/${categorySlug}`}>
-          <Badge className="bg-[#7fabd2] px-4 py-1.5 rounded-lg font-normal text-[12px]">
+          <Badge className="bg-primary px-4 py-1.5 rounded-lg font-normal text-[12px]">
             {badge}
           </Badge>
         </Link>

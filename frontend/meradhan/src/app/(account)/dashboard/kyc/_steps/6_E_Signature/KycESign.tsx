@@ -26,7 +26,7 @@ function KycESign() {
   const [clicks, setClicks] = useState(0);
 
   return (
-    <Card accountMode className="gap-0 text-black">
+    <Card accountMode className="gap-0 text-foreground">
       <CardHeader accountMode className="gap-0 p-0">
         <CardTitle className="font-normal">Kyc Form Generation</CardTitle>
         <CardDescription className="mt-6 p-0">

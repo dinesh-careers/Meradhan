@@ -46,15 +46,15 @@ function ManageDematPanInputs({
               type="text"
               maxLength={10}
               value={item}
-
-
-              onChange={(e) =>
-                updateDepositoryPan(
-                  index,
-                  subIndex + 1,
-                  e.target.value.toUpperCase(),
-                )
-              }
+              disabled
+              adminMode
+              // onChange={(e) =>
+              //   updateDepositoryPan(
+              //     index,
+              //     subIndex + 1,
+              //     e.target.value.toUpperCase(),
+              //   )
+              // }
             />
 
             {/* Icons — only if isJoined is enabled */}

@@ -53,11 +53,11 @@ async function BondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed PSU{" "}
                   <span className="font-semibold text-secondary">Bonds</span> in
                   India
-                </h4>
+                </h1>
               </>
             ),
             desc: "Explore all PSU bonds listed on Indian exchanges. Issued by Public Sector Undertakings. These bonds offer investors stability, trust, and reliable fixed returns.",

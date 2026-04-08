@@ -3,6 +3,7 @@ import { CustomArrow } from "@/app/(index)/_components/elements/TestimonialsSlid
 import Image from "next/image";
 import Link from "next/link";
 import Carousel, { ResponsiveType } from "react-multi-carousel";
+import { useEffect, useRef } from "react";
 
 const responsive: ResponsiveType = {
   superLargeDesktop: {
@@ -32,8 +33,22 @@ const CategorySlider = ({
     href: string;
   }[];
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new MutationObserver(() => {
+      const items = containerRef.current?.querySelectorAll("[aria-hidden='true'] a");
+      items?.forEach((el) => el.setAttribute("tabindex", "-1"));
+      const visibleItems = containerRef.current?.querySelectorAll(":not([aria-hidden='true']) > a, [aria-hidden='false'] a");
+      visibleItems?.forEach((el) => el.setAttribute("tabindex", "0"));
+    });
+    observer.observe(containerRef.current, { attributes: true, subtree: true, attributeFilter: ["aria-hidden"] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative mt-8">
+    <div className="relative mt-8" ref={containerRef}>
       <Carousel
         responsive={responsive}
         arrows={true}
@@ -42,6 +57,9 @@ const CategorySlider = ({
         showDots={false}
         autoPlay
         infinite
+        pauseOnHover
+        aria-label="Bond categories carousel"
+        aria-roledescription="carousel"
       >
         {category.map((e, index) => (
           <Link
@@ -55,7 +73,7 @@ const CategorySlider = ({
                 width={18}
                 height={18}
                 className=""
-                alt=""
+                alt="Meradhan"
               />
             </div>
             <p className="text-sm">{e.categoryName}</p>

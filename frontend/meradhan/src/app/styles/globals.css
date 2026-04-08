@@ -7,6 +7,58 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* High contrast — force readable text and dark backgrounds */
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6,
+.dark p, .dark li, .dark td, .dark th, .dark label,
+.dark span, .dark a {
+  color: #e0e0e0;
+}
+.dark .text-foreground,
+.dark .text-muted-foreground {
+  color: #e0e0e0 !important;
+}
+html.dark {
+  --background: #000000 !important;
+  --foreground: #ffffff !important;
+  --card: #000000 !important;
+  --card-foreground: #ffffff !important;
+  --popover: #111111 !important;
+  --popover-foreground: #ffffff !important;
+  --muted: #111111 !important;
+  --muted-foreground: #ffffff !important;
+  --border: #333333 !important;
+  --input: #333333 !important;
+  color-scheme: dark;
+}
+.dark * {
+  color: #ffffff;
+}
+.dark [class*="bg-background"],
+.dark [class*="bg-white"] {
+  background-color: #000000 !important;
+}
+.dark [class*="bg-muted"] {
+  background-color: #111111 !important;
+}
+.dark [class*="rounded"] {
+  border: 1px solid #333333 !important;
+}
+
+/* Navbar — blue in high contrast */
+.dark .meradhan-navbar {
+  background-color: #002c59 !important;
+}
+
+/* Logo — swap to white version in high contrast */
+.dark .meradhan-logo .logo-default { display: none !important; }
+.dark .meradhan-logo .logo-white { display: block !important; }
+.meradhan-logo .logo-white { display: none; }
+
+/* Accessibility zoom scaling */
+body {
+  zoom: var(--accessibility-font-scale, 1);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,7 +109,8 @@
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.2948 0.0929 253.68);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.6374 0.2094 33.87);
+  --secondary: oklch(0.55 0.2094 33.87);
+  --secondary-on-dark: oklch(0.75 0.17 33.87);
   --secondary-foreground: oklch(100% 0.00011 271.152);
   --muted: oklch(0.9675 0.0168 242.42);
   --muted-foreground: oklch(0.2948 0.0929 253.68);
@@ -86,13 +139,13 @@
 .dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.2948 0.0929 253.68);
+  --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.2948 0.0929 253.68);
+  --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.2948 0.0929 253.68);
-  --secondary: oklch(0.269 0 0);
+  --primary: oklch(0.6 0.08 245);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.6374 0.2094 33.87);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
@@ -127,6 +180,68 @@
     font-weight: 400;
     font-style: normal;
   }
+
+  /* Skip to content link — visible only on focus */
+  .skip-to-content {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0 0 8px 8px;
+    text-decoration: none;
+    transition: top 0.2s ease;
+  }
+  .skip-to-content:focus {
+    top: 0;
+    outline: 3px solid #f5a623;
+    outline-offset: 2px;
+  }
+
+  /* Global focus indicator for keyboard users */
+  *:focus-visible {
+    outline: 2px solid var(--primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Remove focus outline for mouse clicks */
+  *:focus:not(:focus-visible) {
+    outline: none !important;
+  }
+
+  /* Mobile touch targets — minimum 44x44px (WCAG 2.5.5) */
+  @media (pointer: coarse) {
+    a, button, [role="button"], [role="tab"], input, select, textarea {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    /* Exclude inline links in text paragraphs */
+    p a, li a, span a, td a {
+      min-height: auto;
+      min-width: auto;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+  }
+
+  /* Remove tap highlight on mobile */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Reduce motion for users who prefer it (WCAG 2.3.3) */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
   .title {
     font-family: "Quicksand", sans-serif;
     font-weight: 600;
@@ -142,7 +257,7 @@
   height: 250px;
   border-radius: 10px;
   border-width: 1px;
-  border: 1px solid #e1e6e8;
+  border: 1px solid var(--border);
   padding: 1.8rem;
   padding-bottom: 0;
   display: flex;
@@ -151,160 +266,5 @@
 }
 .regularCircularBox .shareBox {
   padding: 18px;
-  border-top: 1px solid #e1e6e8;
-}
-
-/* Print: hide nav, sidebar, footer; show only main content full width */
-@media print {
-  .account-viewport > nav {
-    display: none !important;
-  }
-  .account-viewport .flex > div:first-child {
-    display: none !important;
-  }
-  .account-viewport .flex > div:last-child footer {
-    display: none !important;
-  }
-  .account-viewport .flex {
-    display: block !important;
-  }
-  .account-viewport .flex > div:last-child {
-    width: 100% !important;
-    max-width: none !important;
-  }
-  .account-viewport .flex > div:last-child .min-h-\[50vh\] {
-    min-height: 0;
-  }
-  .account-viewport [class*="sticky"] {
-    position: static !important;
-  }
-}
-.active-tab{
-  position: relative;
-}
-.active-tab::after {
-  content: "";
-  position: absolute;
-  bottom: -4px; 
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 4px;
-  background-color: #062c59; 
-  border-radius: 10px;
-}
-.common-table-wrapper table thead tr th{
-  background-color: #f7f7f7; 
-  color: #000000;
-}
-.common-table-wrapper table thead tr th:first-child{
-  border-radius: 10px 0 0 10px; 
-}
-.common-table-wrapper table thead tr th:last-child{
-  border-radius: 0 10px 10px 0; 
-}
-.active-tab{
-  position: relative;
-}
-.active-tab::after {
-  content: "";
-  position: absolute;
-  bottom: -4px; 
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  height: 4px;
-  background-color: #062c59; 
-  border-radius: 10px;
-}
-.common-table-wrapper table thead tr th{
-  background-color: #f7f7f7; 
-  color: #000000;
-}
-.common-table-wrapper table thead tr th:first-child{
-  border-radius: 10px 0 0 10px; 
-}
-.common-table-wrapper table thead tr th:last-child{
-  border-radius: 0 10px 10px 0; 
-}
-.recharts-legend-item-text {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #000000 !important;
-}
-.recharts-legend-item .recharts-surface{
-  width: 10px !important;
-  height: 10px !important
-}
-.recharts-layer .recharts-layer text {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  fill: #000000 !important;
-}
-
-.recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-  font-size: 10px !important;
-  font-weight: 500 !important;
-  fill: #000000B2 !important;
-}
-.cashflow-chart-container .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  fill: #000000B2 !important;
-}
-.cashflow-chart-container-left .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  fill: #000000B2 !important;
-}
-.cashflow-chart .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text{
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  fill: #000000B2 !important;
-}
-/* .cashflow-chart-container .recharts-surface{
-  height: 108% !important;
-} */
-@media (max-width: 640px) {
-
-  .cashflow-chart-container .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-  font-size: 10px !important;
-  
-}
- .cashflow-chart-container .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-  font-size: 10px !important;
-  
-}
-  .recharts-layer.recharts-label-list text {
-    font-size: 10px !important;
-  }
-  .recharts-legend-item-text {
-    font-size: 12px !important;
-   
-  }
-  .cashflow-chart .recharts-responsive-container .recharts-wrapper  {
-    width: 100% !important;
-    max-width: 1350px !important;
-  }
-    .chart-content-container .recharts-wrapper{
-    width: 100% !important;
-    max-width: 350px !important;
-
-  }
-  .cashflow-chart .recharts-responsive-container{
-    width: 100% !important;
-    min-width: 1350px !important;
-  }
-
-  .recharts-layer .recharts-layer text {
-    font-size: 11px !important;
-  }
-  .cashflow-chart .recharts-layer .recharts-layer.recharts-cartesian-axis-tick text {
-    font-size: 11px !important;
-  }
-  .four-card-wrapper .px-0{
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  
-  }
+  border-top: 1px solid var(--border);
 }

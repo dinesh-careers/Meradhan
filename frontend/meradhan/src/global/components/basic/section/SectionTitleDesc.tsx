@@ -18,11 +18,11 @@ function SectionTitleDesc({
       )}
     >
       {title && (
-        <h3
+        <h2
           className={cn("font-medium text-2xl lg:text-3xl", "quicksand-medium")}
         >
           {title}
-        </h3>
+        </h2>
       )}
       {description && <p>{description}</p>}
     </div>

@@ -46,7 +46,7 @@ function ProfilePage({
         <ProfileViewCard profile={profile} />
       </CardHeader>
       <CardContent accountMode>
-        <div className="top-16 md:top-18 z-40 sticky bg-white mt-4 lg:mt-2">
+        <div className="top-16 md:top-18 z-40 sticky bg-background mt-4 lg:mt-2">
           <ProfileTabs
             active={tabs[activeTab]}
             onChange={(tab, idx) => {
@@ -58,14 +58,8 @@ function ProfilePage({
         {
           [
             <PersonalDetails profile={profile} key={1} />,
-            profile.kycStatus == "VERIFIED" ||
-            profile.kycStatus == "RE_KYC" ||
-            profile.kycStatus == "UNDER_REVIEW" ? (
-              <BankAccounts
-                profile={profile}
-                key={2}
-                allowAddNew={profile.kycStatus == "VERIFIED"}
-              />
+            profile.kycStatus == "VERIFIED" ? (
+              <BankAccounts profile={profile} key={2} />
             ) : (
               <NeedKyc
                 key={2}
@@ -73,14 +67,8 @@ function ProfilePage({
                 desc={`to add bank accounts!`}
               />
             ),
-            profile.kycStatus == "VERIFIED" ||
-            profile.kycStatus == "RE_KYC" ||
-            profile.kycStatus == "UNDER_REVIEW" ? (
-              <DematAccounts
-                profile={profile}
-                key={3}
-                allowAddNew={profile.kycStatus == "VERIFIED"}
-              />
+            profile.kycStatus == "VERIFIED" ? (
+              <DematAccounts profile={profile} key={3} />
             ) : (
               <NeedKyc
                 key={3}
@@ -88,14 +76,8 @@ function ProfilePage({
                 desc={`to add demat accounts!`}
               />
             ),
-            profile.kycStatus == "VERIFIED" ||
-            profile.kycStatus == "RE_KYC" ||
-            profile.kycStatus == "UNDER_REVIEW" ? (
-              <RiskProfiling
-                profile={profile}
-                key={4}
-                allowSave={profile.kycStatus == "VERIFIED"}
-              />
+            profile.kycStatus == "VERIFIED" ? (
+              <RiskProfiling profile={profile} key={4} />
             ) : (
               <NeedKyc
                 key={4}

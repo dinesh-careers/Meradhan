@@ -67,13 +67,13 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <div className="flex flex-col gap-5 py-10">
+        <article className="flex flex-col gap-5 py-10">
           <div className="flex flex-wrap lg:flex-nowrap justify-between items-center gap-5 text-sm">
             <div className="flex justify-between lg:justify-start items-center gap-5 w-full lg:w-auto">
               <Badge className="bg-primary px-4 py-1.5 rounded-lg  ">
                 {post?.Category?.Name || "General"}
               </Badge>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <div>
                   <FaCalendarAlt size={18} />
                 </div>
@@ -85,7 +85,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
                     )}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <FaClock size={18} />{" "}
                 <p>
                   {calculateReadTime(
@@ -97,10 +97,10 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
               </div>
             </div>
             <div className="flex justify-between lg:justify-end items-center gap-5 w-full lg:w-auto">
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <FaEye size={18} /> <p>{post?.Views}</p>
               </div>
-              <div className="flex items-center gap-2 text-gray-500">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <SharePopupTrigger
                   title="Share Blog"
                   url={`${HOST_URL}/blog/${post?.Slug}`}
@@ -175,7 +175,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
                   }
                 />
                 <div className="">
-                  <p className="mb-5 text-gray-500 text-sm">
+                  <p className="mb-5 text-muted-foreground text-sm">
                     Related Articles:
                   </p>
                   <div className="flex flex-col gap-5">
@@ -209,7 +209,7 @@ async function page({ params }: { params: Promise<{ slug: string }> }) {
               </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
     </ViewPort>
   );

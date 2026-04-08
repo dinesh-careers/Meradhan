@@ -10,29 +10,23 @@ import {
 import SectionWrapper from "@/global/components/basic/section/SectionWrapper";
 import ReviewOrder from "../_components/Stages/ReviewOrder";
 import StepperOrder from "../_components/StepperOrder";
-import {
-  BondDetailsResponse,
-  BondOrderPricingData,
-  CustomerByIdPayload,
-} from "@root/apiGateway";
+import { BondDetailsResponse, CustomerByIdPayload } from "@root/apiGateway";
 import OrderReceipt from "./Stages/OrderReceipt";
 import Payment from "./Stages/Payment";
 import { useOrderState } from "../store/useOrderState";
 import { useEffect, useRef } from "react";
 import { useOrderActivityTracking } from "../_hooks/useOrderActivityTracking";
 
-const stepNames = ["Place Order", "Order Receipt", "Confirmation"];
+const stepNames = ["Place Order", "Order Receipt", "Make Payment"];
 
 function OrderStep({
   bond,
   customer,
   orderId,
-  orderPricing,
 }: {
   bond: BondDetailsResponse;
   customer: CustomerByIdPayload;
   orderId: string;
-  orderPricing: BondOrderPricingData | null;
 }) {
   const { step } = useOrderState();
   const { trackPageView, trackStepChange } = useOrderActivityTracking();
@@ -85,14 +79,12 @@ function OrderStep({
               bond={bond}
               customer={customer}
               orderId={orderId}
-              orderPricing={orderPricing}
               key={"Review-Order"}
             />,
             <OrderReceipt
               bond={bond}
               customer={customer}
               orderId={orderId}
-              orderPricing={orderPricing}
               key={"Order-Receipt"}
             />,
             <Payment
@@ -100,7 +92,6 @@ function OrderStep({
               customer={customer}
               orderId={orderId}
               key={"Payment"}
-              settlementDate={orderPricing?.settlementDate ?? ""}
             />,
           ]?.[step - 1]
         }
