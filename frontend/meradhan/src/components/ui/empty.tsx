@@ -114,14 +114,14 @@ function OrdersEmptyState({
       <EmptyMedia>
         <Image
           src={imageSrc as string}
-          alt="Empty state illustration"
+          alt="Meradhan"
           className="w-20 h-20 object-contain"
           width={80}
           height={80}
         />
       </EmptyMedia>
       <EmptyContent>
-        <EmptyDescription className="text-gray-600 text-base">
+        <EmptyDescription className="text-muted-foreground text-base">
           {message}
         </EmptyDescription>
         {ctaText && (

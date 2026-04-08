@@ -4,28 +4,46 @@ import ViewPort from "@/global/components/wrapper/ViewPort";
 import slugBasedPagesGQLData, {
   slugBasedGQLMetaData,
 } from "@/graphql/pagesGQLAction";
-import { redirect } from "next/navigation";
+import TopTitleDesc from "@/global/components/basic/TopTitleDesc";
 
 export const revalidate = 0;
 
 export async function generateMetadata() {
-  return await slugBasedGQLMetaData("partners-and-distributors");
+  try {
+    return await slugBasedGQLMetaData("partners-and-distributors");
+  } catch {
+    return { title: "Partners & Distributors - MeraDhan", description: "MeraDhan partners and distributors" };
+  }
 }
 
 const page = async () => {
-  const data = await slugBasedPagesGQLData("partners-and-distributors");
-  if (!data) {
-    redirect("/404");
+  let data = null;
+  try {
+    data = await slugBasedPagesGQLData("partners-and-distributors");
+  } catch {
+    data = null;
   }
+
+  if (data) {
+    return (
+      <ViewPort>
+        <PartnersDistributors
+          Description={data.Description}
+          Content={data.Content}
+          Slug={data.Slug}
+          Title={data.Title}
+          documentId={data.documentId}
+        />
+      </ViewPort>
+    );
+  }
+
   return (
     <ViewPort>
-      <PartnersDistributors
-        Description={data.Description}
-        Content={data.Content}
-        Slug={data.Slug}
-        Title={data.Title}
-        documentId={data.documentId}
-      />
+      <TopTitleDesc title="Partners &amp; Distributors" description="Partner with MeraDhan." />
+      <div className="container py-12 text-center text-muted-foreground">
+        <p>Content is currently unavailable. Please try again later.</p>
+      </div>
     </ViewPort>
   );
 };

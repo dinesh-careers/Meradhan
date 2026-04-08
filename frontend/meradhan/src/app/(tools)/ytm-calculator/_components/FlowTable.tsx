@@ -51,25 +51,25 @@ export default function FlowTable({
       <div className="w-full overflow-x-auto">
         <table className="divide-y first:divide-white w-full table-fixed">
           <thead className="rounded overflow-hidden">
-            <tr className="bg-[#F5F5F5] p-3 rounded-3xl text-black text-sm">
-              <th className="p-4 text-left">Period</th>
-              <th className="p-4 font-medium text-sm text-left">Date</th>
-              <th className="p-4 font-medium text-sm text-left">Coupon</th>
-              <th className="p-4 font-medium text-sm text-left">Principal</th>
-              <th className="p-4 font-medium text-sm text-left">
+            <tr className="bg-muted p-3 rounded-3xl text-foreground text-sm">
+              <th scope="col" className="p-4 text-left">Period</th>
+              <th scope="col" className="p-4 font-medium text-sm text-left">Date</th>
+              <th scope="col" className="p-4 font-medium text-sm text-left">Coupon</th>
+              <th scope="col" className="p-4 font-medium text-sm text-left">Principal</th>
+              <th scope="col" className="p-4 font-medium text-sm text-left">
                 Total Cashflow
               </th>
             </tr>
           </thead>
 
           {/* Table Body */}
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-background divide-y divide-border">
             {cashflow.map((flow, index) => {
               const total = Number(flow.totalCashflow);
               return (
                 <tr
                   key={`${flow.period}-${flow.date}-${index}`}
-                  className={cn("hover:bg-gray-50", {
+                  className={cn("hover:bg-muted", {
                     "font-bold": Number(flow.principal) > 0,
                   })}
                 >

@@ -1,28 +1,48 @@
 import React from "react";
 import Disclaimer from "./Disclaimer";
 import ViewPort from "@/global/components/wrapper/ViewPort";
-import { redirect } from "next/navigation";
 import slugBasedPagesGQLData, { slugBasedGQLMetaData } from "@/graphql/pagesGQLAction";
+import TopTitleDesc from "@/global/components/basic/TopTitleDesc";
+
 export const revalidate = 0;
+
 export async function generateMetadata() {
-  return await slugBasedGQLMetaData("disclaimer");
+  try {
+    return await slugBasedGQLMetaData("disclaimer");
+  } catch {
+    return { title: "Disclaimer - MeraDhan", description: "MeraDhan disclaimer" };
+  }
 }
 
 const page = async () => {
-  const data = await slugBasedPagesGQLData("disclaimer");
-  if (!data) {
-    redirect("/404");
+  let data = null;
+  try {
+    data = await slugBasedPagesGQLData("disclaimer");
+  } catch (error) {
+    console.error("Disclaimer CMS fetch error:", error);
+    data = null;
+  }
+
+  if (data) {
+    return (
+      <ViewPort>
+        <Disclaimer
+          Content={data.Content}
+          Description={data.Description}
+          Slug={data.Slug}
+          Title={data.Title}
+          documentId={data.documentId}
+        />
+      </ViewPort>
+    );
   }
 
   return (
     <ViewPort>
-      <Disclaimer
-        Content={data.Content}
-        Description={data.Description}
-        Slug={data.Slug}
-        Title={data.Title}
-        documentId={data.documentId}
-      />
+      <TopTitleDesc title="Disclaimer" description="MeraDhan disclaimer information." />
+      <div className="container py-12 text-center text-muted-foreground">
+        <p>Content is currently unavailable. Please try again later.</p>
+      </div>
     </ViewPort>
   );
 };

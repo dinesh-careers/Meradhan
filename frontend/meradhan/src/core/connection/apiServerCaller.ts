@@ -22,6 +22,7 @@ class ApiServerCaller implements IApiCaller {
     this.instance = axios.create({
       baseURL,
       withCredentials: true,
+      timeout: 10000,
     });
 
     this.instance.interceptors.response.use(
@@ -52,9 +53,12 @@ class ApiServerCaller implements IApiCaller {
     const incomingHeaders = await headers();
     const headersObj: Record<string, string> = {};
 
-    // Convert ReadonlyHeaders to plain object
+    // Convert ReadonlyHeaders to plain object, excluding headers that cause 403
+    const excludeHeaders = ['host', 'origin', 'referer'];
     incomingHeaders.forEach((value, key) => {
-      headersObj[key] = value;
+      if (!excludeHeaders.includes(key.toLowerCase())) {
+        headersObj[key] = value;
+      }
     });
 
     // Ensure cookies are preserved for session management

@@ -16,7 +16,6 @@ import BondAddToWatchList from "./BondAddToWatchList";
 import { BondInfoLabel } from "./BondInfoLabel";
 import CreditRatingBadge from "./CreaditRatingBadge";
 import { useCompareSelectStore } from "@/app/(bonds)/_hooks/useCompareSelectStore";
-import { getBondPurchaseEligibility } from "@/global/utils/bondPurchaseEligibility";
 
 export function BondListCard({
   gridMode,
@@ -30,12 +29,10 @@ export function BondListCard({
   odd?: boolean;
 }) {
   const { addItem, removeItem, selectedItems } = useCompareSelectStore();
-  const purchase = getBondPurchaseEligibility(data);
-
   return (
     <Card
       className={cn(
-        !odd && "even:bg-white odd:bg-muted even:border odd:border-0"
+        !odd && "even:bg-background odd:bg-muted even:border odd:border-0"
       )}
     >
       <CardContent>
@@ -50,17 +47,13 @@ export function BondListCard({
               <p className="text-xl line-clamp-1">{data.bondName}</p>
               {/* // make sure 2 buttons on that code deferent places */}
               {!gridMode && (
-                <div className="hidden lg:flex gap-3 col-span-2 flex-wrap justify-end">
+                <div className="hidden lg:flex gap-5 col-span-2">
                   <Link href={`/bonds/detail/` + data.isin}>
                     <Button variant={`outline`} className="bg-transparent">
                       View Details
                     </Button>
                   </Link>
-                  {purchase.eligible && (
-                    <Link href={`/place-order/${data.isin}`}>
-                      <Button title="Place order for this bond">Buy Now</Button>
-                    </Link>
-                  )}
+                  {/* <Button>Buy Now</Button> */}
                 </div>
               )}
             </div>
@@ -73,7 +66,7 @@ export function BondListCard({
               {!onlyShare && (
                 <label className="flex items-center gap-2 cursor-pointer select-none">
                   <Checkbox
-                    className="bg-white data-[state=checked]:bg-secondary border-gray-200 data-[state=checked]:border-secondary"
+                    className="bg-background data-[state=checked]:bg-secondary border-border data-[state=checked]:border-secondary"
                     checkClass="text-white"
                     checked={selectedItems.some((item) => item.id === data.id)}
                     onClick={() => {
@@ -84,19 +77,20 @@ export function BondListCard({
                       }
                     }}
                   />
-                  <span className="text-gray-800 text-sm">Add to Compare</span>
+                  <span className="text-foreground text-sm">Add to Compare</span>
                 </label>
               )}
               {onlyShare && (
-                <Label className="font-normal text-gray-600">Share this</Label>
+                <Label className="font-normal text-muted-foreground">Share this</Label>
               )}
               <SharePopupTrigger
                 title="Share Bond"
-                url={HOST_URL + "/bonds/detail/" + data.isin}
+                url={HOST_URL + "/detail/" + data.isin}
               >
                 <RiShareFill
-                  className="text-gray-600 cursor-pointer"
+                  className="text-muted-foreground cursor-pointer"
                   size={18}
+                  aria-label="Share bond"
                 />
               </SharePopupTrigger>
             </div>
@@ -108,7 +102,7 @@ export function BondListCard({
             >
               <BondInfoLabel title="Issue Price">
                 <p className="flex items-center">
-                  <PiCurrencyInrBold size={15} />{" "}
+                  <PiCurrencyInrBold size={15} aria-hidden="true" />{" "}
                   {formatNumberTS(data.issuePrice)}
                 </p>
               </BondInfoLabel>
@@ -117,7 +111,7 @@ export function BondListCard({
               </BondInfoLabel>
               <BondInfoLabel title="Face Value">
                 <p className="flex items-center">
-                  <PiCurrencyInrBold size={15} />{" "}
+                  <PiCurrencyInrBold size={15} aria-hidden="true" />{" "}
                   {formatNumberTS(data.faceValue)}
                 </p>
               </BondInfoLabel>
@@ -140,11 +134,11 @@ export function BondListCard({
 
               <div
                 className={cn(
-                  "gap-3 grid col-span-2 mt-2",
-                  purchase.eligible ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1",
+                  "gap-5 grid grid-cols-1 col-span-2 mt-2",
                   !gridMode && "lg:hidden grid"
                 )}
               >
+                {/* // make sure 2 buttons on that code deferent places */}
                 <Link
                   href={`/bonds/detail/${data.isin}`}
                   className="block w-full"
@@ -153,13 +147,7 @@ export function BondListCard({
                     View Details
                   </Button>
                 </Link>
-                {purchase.eligible && (
-                  <Link href={`/place-order/${data.isin}`} className="block w-full">
-                    <Button className="w-full" title="Place order for this bond">
-                      Buy Now
-                    </Button>
-                  </Link>
-                )}
+                {/* <Button>Buy Now</Button> */}
               </div>
             </div>
           </div>

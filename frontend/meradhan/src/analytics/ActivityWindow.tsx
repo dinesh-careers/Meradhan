@@ -20,6 +20,7 @@ export default function ActivityWindow({ activities }: ActivityWindowProps) {
     return (
       <div className="fixed bottom-4 right-20 z-50 r">
         <button
+          type="button"
           onClick={() => setIsVisible(true)}
           className="bg-gray-900/95 text-gray-100 px-4 py-2 cursor-pointer rounded-xl shadow-lg border border-gray-700 font-mono text-sm"
         >
@@ -36,6 +37,7 @@ export default function ActivityWindow({ activities }: ActivityWindowProps) {
         <div className="flex items-center space-x-2">
           <span className="opacity-70 text-xs">{activities.length} events</span>
           <button
+            type="button"
             onClick={() => setIsVisible(false)}
             className="text-gray-400 hover:text-gray-100 text-sm cursor-pointe"
           >

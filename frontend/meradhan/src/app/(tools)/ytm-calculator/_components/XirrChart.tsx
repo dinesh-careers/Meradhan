@@ -75,7 +75,7 @@ export function XirrLineChart({
           axisLine={false}
           tickMargin={16} // space between numbers and chart
           tickFormatter={formatNumber} // format numbers like 200.00
-          className="text-black"
+          className="text-foreground"
         />
 
         <XAxis

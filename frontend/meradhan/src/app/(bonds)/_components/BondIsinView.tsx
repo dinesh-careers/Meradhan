@@ -1,35 +1,28 @@
+import BondsByCategories from "@/global/components/Bond/BondsByCategories";
+import { SortInfoBox } from "@/global/components/wrapper/cards/SortInfoBox";
+import { formatNumberTS } from "@/global/utils/formate";
+import { BondDetailResponse } from "@root/apiGateway";
+import { PiCurrencyInrBold } from "react-icons/pi";
+import BondInfoHeader from "./BondInfoHeader";
+import SectionWrapper from "@/global/components/basic/section/SectionWrapper";
+import { dateTimeUtils } from "@/global/utils/datetime.utils";
+import BondBuyNowCalc from "./BondBuyNowCalc";
+import { FaInfoCircle } from "react-icons/fa";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import SectionWrapper from "@/global/components/basic/section/SectionWrapper";
-import BondsByCategories from "@/global/components/Bond/BondsByCategories";
-import { SortInfoBox } from "@/global/components/wrapper/cards/SortInfoBox";
-import { dateTimeUtils } from "@/global/utils/datetime.utils";
-import { formatNumberTS } from "@/global/utils/formate";
-import { BondDetailResponse } from "@root/apiGateway";
-import { FaInfoCircle } from "react-icons/fa";
-import { PiCurrencyInrBold } from "react-icons/pi";
-import BondInfoHeader from "./BondInfoHeader";
 
 export default function BondIsinView({
   bond,
 }: {
   bond: BondDetailResponse["responseData"];
 }) {
-  const putText =
-    bond.putCallOptionDetails
-      ?.split("Call:")?.[0]
-      ?.replace("Put:", "")
-      ?.trim() ?? "";
-
-  const callText = bond.putCallOptionDetails?.split("Call:")?.[1]?.trim() ?? "";
-
   const isSecured = () => {
-    if (bond.instrumentName?.includes("UNSECURED")) {
+    if (bond.instrumentName.includes("UNSECURED")) {
       return "Unsecured";
-    } else if (bond.instrumentName?.includes("SECURED")) {
+    } else if (bond.instrumentName.includes("SECURED")) {
       return "Secured";
     }
     return "-";
@@ -70,16 +63,8 @@ export default function BondIsinView({
             </SortInfoBox>
             <SortInfoBox title="Coupon Rate">{bond.couponRate}%</SortInfoBox>
             <SortInfoBox title="Yield">{bond.yield !== null && bond.yield !== undefined ? `${bond.yield}%` : "Coming Soon"}</SortInfoBox>
-            <SortInfoBox title="Last Traded Yield">{bond.lastTradeYield !== null && bond.lastTradeYield !== undefined ? `${bond.lastTradeYield}%` : "Coming Soon"}</SortInfoBox>
-            <SortInfoBox title="Last Traded Price">
-              {bond.lastTradePrice !== null && bond.lastTradePrice !== undefined ? (
-                <>
-                  <PiCurrencyInrBold /> {formatNumberTS(bond.lastTradePrice)}
-                </>
-              ) : (
-                "Coming Soon"
-              )}
-            </SortInfoBox>
+            <SortInfoBox title="Last Traded Yield">Coming Soon</SortInfoBox>
+            <SortInfoBox title="Last Traded Price">Coming Soon</SortInfoBox>
             <SortInfoBox title="Allotment Date">
               {dateTimeUtils.formatDateTime(
                 bond.dateOfAllotment,
@@ -96,11 +81,11 @@ export default function BondIsinView({
             <SortInfoBox title="Interest Payment">
               {bond.interestPaymentMode?.replaceAll("_", " ") || "Coming Soon"}
             </SortInfoBox>
-            <SortInfoBox title="Coupon Type">{bond.couponType !== null && bond.couponType !== undefined ? bond.couponType : "Coming Soon"}</SortInfoBox>
-            <SortInfoBox title="Taxable"> 
-              {bond.taxStatus !== null && bond.taxStatus !== undefined && bond.taxStatus == "TAXABLE"
+            <SortInfoBox title="Coupon Type">Coming Soon</SortInfoBox>
+            <SortInfoBox title="Taxable">
+              {bond.taxStatus == "TAXABLE"
                 ? "Yes"
-                : bond.taxStatus !== null && bond.taxStatus !== undefined && bond.taxStatus == "TAX_FREE"
+                : bond.taxStatus == "TAX_FREE"
                   ? "No"
                   : "Coming Soon"}
             </SortInfoBox>
@@ -108,18 +93,29 @@ export default function BondIsinView({
             <SortInfoBox title="Put">
               <p className="flex items-center gap-1">
                 {pickWordsByMinLength(
-                  putText || "N/A",
+                  bond.putCallOptionDetails
+                    ?.split("Call:")?.[0]
+                    .replace("Put:", "")
+                    .trim() || "N/A",
                   15
                 )}
 
-                {putText.length > 15 && (
+                {(
+                  bond.putCallOptionDetails
+                    ?.split("Call:")?.[0]
+                    .replace("Put:", "")
+                    .trim() || ""
+                ).length > 15 && (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <FaInfoCircle className="cursor-pointer" />
                       </TooltipTrigger>
                       <TooltipContent>
                         <p className="text-wrap max-w-48">
-                          {putText}
+                          {bond.putCallOptionDetails
+                            ?.split("Call:")?.[0]
+                            .replace("Put:", "")
+                            .trim()}
                         </p>
                       </TooltipContent>
                     </Tooltip>
@@ -129,31 +125,33 @@ export default function BondIsinView({
             <SortInfoBox title="Call">
               <p className="flex items-center gap-1 line-clamp-1">
                 {pickWordsByMinLength(
-                  callText || "N/A",
+                  bond.putCallOptionDetails?.split("Call:")?.[1].trim() ||
+                  "N/A",
                   15
                 )}
 
-                {callText.length > 15 && (
+                {(bond.putCallOptionDetails?.split("Call:")?.[1].trim() || "")
+                  .length > 15 && (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <FaInfoCircle className="cursor-pointer" />
                       </TooltipTrigger>
                       <TooltipContent>
                         <p className="text-wrap max-w-48">
-                          {callText}
+                          {bond.putCallOptionDetails?.split("Call:")?.[1].trim()}
                         </p>
                       </TooltipContent>
                     </Tooltip>
                   )}
               </p>
             </SortInfoBox>
-            <SortInfoBox title="Mode of issuance">{bond.modeOfIssuance !== null && bond.modeOfIssuance !== undefined ? bond.modeOfIssuance : "Coming Soon"}</SortInfoBox>
+            <SortInfoBox title="Mode of issuance">Coming Soon</SortInfoBox>
             <SortInfoBox title="Security">{isSecured()}</SortInfoBox>
             <SortInfoBox title="Issue Size">
               <PiCurrencyInrBold /> {formatNumberTS(bond.totalIssueSize || 0)}
             </SortInfoBox>
             <SortInfoBox title="Next Interest Payment Date">
-              {bond.nextCouponDate !== null && bond.nextCouponDate !== undefined ? dateTimeUtils.formatDateTime(bond.nextCouponDate, "DD MMM YYYY") : "Coming Soon"}
+              Coming Soon
             </SortInfoBox>
           </div>
         </div>

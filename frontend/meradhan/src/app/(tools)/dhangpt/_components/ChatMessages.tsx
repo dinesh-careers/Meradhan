@@ -37,13 +37,13 @@ export default function ChatMessages({
               {message.person === "BOT" && (
                 <Image
                   src="/static/dhangpt-border.svg"
-                  alt="Chat Bot"
+                  alt="Meradhan"
                   width={23}
                   height={23}
                   className="inline-block mr-1 align-middle"
                 />
               )}
-              {message.person === "USER" ? "You" : "MeraDhan-GPT"}
+              {message.person === "USER" ? "You" : "DhanGPT"}
             </p>
 
             {message.response.trim().length !== 0 && (
@@ -51,8 +51,8 @@ export default function ChatMessages({
                 className={cn(
                   `p-3 rounded-2xl`,
                   message.person === "USER"
-                    ? "bg-muted text-gray-800 text-sm ml-auto"
-                    : "bg-gray-100 text-gray-900 article"
+                    ? "bg-muted text-foreground text-sm ml-auto"
+                    : "bg-muted text-foreground article"
                 )}
                 dangerouslySetInnerHTML={{
                   __html: (() => {
@@ -75,7 +75,7 @@ export default function ChatMessages({
             src="/static/typing-texting.gif"
             width={50}
             height={50}
-            alt="Typing..."
+            alt="Meradhan"
             className="inline-block"
           />
         </p>

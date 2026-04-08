@@ -13,21 +13,21 @@ export default function BondBuyNowCalc() {
         <div className="flex justify-center items-center ">
           <Button
             variant={"secondary"}
-            className="border-none border-0 rounded-none rounded-l-md px-3 hover:bg-white hover:text-primary"
+            className="border-none border-0 rounded-none rounded-l-md px-3 hover:bg-background hover:text-primary"
           >
             -
           </Button>
-          <div className="bg-white px-6 py-1.5">1</div>
+          <div className="bg-background px-6 py-1.5">1</div>
           <Button
             variant={"secondary"}
-            className="border-none border-0 rounded-none rounded-r-md px-3 hover:bg-white hover:text-primary"
+            className="border-none border-0 rounded-none rounded-r-md px-3 hover:bg-background hover:text-primary"
           >
             +
           </Button>
         </div>
       </div>
       <div className="px-6">
-        <div className=" flex flex-col gap-3 mt-5 border-b border-gray-400/30 pb-5">
+        <div className=" flex flex-col gap-3 mt-5 border-b border-border/30 pb-5">
           <div className="text-white flex justify-between gap-2 items-start">
             <p>Face Value:</p>
             <p className="flex items-center">

@@ -12,7 +12,7 @@ function TopTitleDesc({
   description?: string;
 }) {
   return (
-    <div className="bg-primary py-16">
+    <div className="bg-[#001c37] py-16">
       <div className="flex flex-col justify-center items-center gap-4 text-white text-center container">
         {title && (
           <h1

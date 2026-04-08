@@ -74,7 +74,7 @@ function SearchDateFilter({
               type="text"
               name="search"
               placeholder="Search circular by title or number"
-              className="form-input w-full rounded-md pr-12 px-4 h-10 border border-gray-300"
+              className="form-input w-full rounded-md pr-12 px-4 h-10 border border-border"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => {
@@ -88,7 +88,7 @@ function SearchDateFilter({
 
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 flex items-center justify-center text-gray-600"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 flex items-center justify-center text-muted-foreground"
               onClick={(e) => {
                 e.preventDefault();
                 if (qsearch?.length != 0 || search.length != 0) {
@@ -107,7 +107,7 @@ function SearchDateFilter({
 
         {/* OR Divider */}
         <div className="flex items-center justify-center  text-center">
-          <span className="text-gray-600 font-medium ">OR</span>
+          <span className="text-muted-foreground font-medium ">OR</span>
         </div>
 
         {/* Date Range */}
@@ -123,7 +123,7 @@ function SearchDateFilter({
               }}
               dateFormat="yyyy-MM-dd"
               placeholderText="From Date"
-              className="form-input w-full rounded-md border border-gray-300 h-10 pr-10 "
+              className="form-input w-full rounded-md border border-border h-10 pr-10 "
               icon={
                 <FaCalendarAlt
                   onClick={() => fromDateRef.current?.toggleCalendar()}
@@ -147,7 +147,7 @@ function SearchDateFilter({
               }
               dateFormat="yyyy-MM-dd"
               placeholderText="To Date"
-              className="form-input w-full rounded-md border border-gray-300 h-10 pr-10 "
+              className="form-input w-full rounded-md border border-border h-10 pr-10 "
               icon={
                 <FaCalendarAlt
                   onClick={() => toDateRef.current?.toggleCalendar()}

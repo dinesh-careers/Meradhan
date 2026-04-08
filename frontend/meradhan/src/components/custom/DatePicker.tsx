@@ -102,7 +102,7 @@ export function DatePicker({
         </PopoverTrigger>
 
         <PopoverContent
-          className="bg-white shadow-sm p-0 border border-gray-100 w-auto overflow-hidden"
+          className="bg-background shadow-sm p-0 border border-border w-auto overflow-hidden"
           align="end"
         >
           <Calendar
@@ -110,7 +110,7 @@ export function DatePicker({
             selected={selected}
             onSelect={handleSelect}
             captionLayout="dropdown"
-            className="bg-white"
+            className="bg-background"
             toYear={toYear}
             initialFocus
           />

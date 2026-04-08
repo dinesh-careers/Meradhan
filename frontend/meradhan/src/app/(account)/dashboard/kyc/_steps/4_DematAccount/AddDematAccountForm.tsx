@@ -258,7 +258,7 @@ function AddDematAccountForm() {
           </label>
 
           {error?.checkTerms?.[0] && (
-            <small className="text-red-600 text-xs">
+            <small role="alert" className="text-red-600 text-xs">
               {error?.checkTerms?.[0]}
             </small>
           )}

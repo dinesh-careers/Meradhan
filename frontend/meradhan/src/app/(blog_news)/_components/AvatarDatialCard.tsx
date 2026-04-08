@@ -48,33 +48,33 @@ function AvatarDetailCard({
           className="w-12 h-12 rounded-full  object-cover"
         />
         <div className="w-full">
-          <p className="text-gray-800 text-lg">{name}</p>
-          <p className="text-gray-500 text-sm">{position}</p>
+          <p className="text-foreground text-lg">{name}</p>
+          <p className="text-muted-foreground text-sm">{position}</p>
           <div className="flex gap-3 mt-3">
             {facebookUrl && (
               <a href={facebookUrl} target="_blank" rel="noopener noreferrer">
-                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-gray-400 hover:bg-blue-600 transition">
+                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-muted-foreground hover:bg-primary transition">
                   <FaFacebookF size={14} />
                 </div>
               </a>
             )}
             {twitterUrl && (
               <a href={twitterUrl} target="_blank" rel="noopener noreferrer">
-                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-gray-400 hover:bg-black transition">
+                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-muted-foreground hover:bg-foreground transition">
                   <FaXTwitter size={14} />
                 </div>
               </a>
             )}
             {linkedinUrl && (
               <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-gray-400 hover:bg-blue-700 transition">
+                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-muted-foreground hover:bg-blue-700 transition">
                   <FaLinkedinIn size={14} />
                 </div>
               </a>
             )}
             {instagramUrl && (
               <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-gray-400 hover:bg-pink-600 transition">
+                <div className="w-7 h-7 flex justify-center items-center rounded-full text-white  bg-muted-foreground hover:bg-pink-600 transition">
                   <FaInstagram size={14} />
                 </div>
               </a>
@@ -82,7 +82,7 @@ function AvatarDetailCard({
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between w-full border-t border-b py-3 border-gray-200 text-gray-600">
+      <div className="flex items-center justify-between w-full border-t border-b py-3 border-border text-muted-foreground">
         <p>Share {type === "blog" ? "Article" : "News"}:</p>
         <SharePopupTrigger
           title={`Share ${type === "blog" ? "Blog" : "News"}`}

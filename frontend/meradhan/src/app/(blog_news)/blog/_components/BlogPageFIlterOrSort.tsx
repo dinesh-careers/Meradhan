@@ -30,7 +30,7 @@ function BlogPageFIlterOrSort({
         }}
         value={categoryName || "all"}
       >
-        <SelectTrigger className="md:w-[240px] w-44 shadow-none border-1 border-gray-200">
+        <SelectTrigger className="md:w-[240px] w-44 shadow-none border-1 border-border">
           <SelectValue placeholder="All Articles" />
         </SelectTrigger>
         <SelectContent>
@@ -49,7 +49,7 @@ function BlogPageFIlterOrSort({
           window.location.href = `/blog?sort=${e}`;
         }}
       >
-        <SelectTrigger className="md:w-[200px] w-44 shadow-none bg-muted border-0 border-gray-200">
+        <SelectTrigger className="md:w-[200px] w-44 shadow-none bg-muted border-0 border-border">
           <SelectValue
             placeholder={
               "Sort By : " + (sort === "view" ? "Most Viewed" : "Latest")

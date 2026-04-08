@@ -152,7 +152,7 @@ function NewBankForm({
               account for verification purposes
             </p>
           </label>
-          <small className="text-red-500 text-xs">
+          <small role="alert" className="text-red-500 text-xs">
             {error?.checkTerms?.[0]}
           </small>
         </div>

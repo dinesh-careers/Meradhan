@@ -5,7 +5,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb"  className="border-b py-4 border-gray-200" {...props} />
+  return <nav aria-label="breadcrumb" data-slot="breadcrumb"  className="border-b py-4 border-border" {...props} />
 }
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
@@ -56,7 +56,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("text-gray-500 font-normal text-base", className)}
+      className={cn("text-muted-foreground font-normal text-base", className)}
       {...props}
     />
   )

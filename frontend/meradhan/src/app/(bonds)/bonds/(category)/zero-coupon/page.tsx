@@ -54,11 +54,11 @@ async function BondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed Zero Coupon{" "}
                   <span className="font-semibold text-secondary">Bonds</span> in
                   India
-                </h4>
+                </h1>
               </>
             ),
             desc: "Browse the complete list of zero coupon bonds. Invest in discounted bonds designed to deliver fixed returns over the long term.",

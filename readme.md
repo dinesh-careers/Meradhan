@@ -9,7 +9,7 @@
 - DataBase: PostgreSQL
 - API: GraphQL
 - Storage : Local filesystem
-
+ 
 ### Backend (/backend)
 
 - Framework: Express.js (Next-gen version 5.x).

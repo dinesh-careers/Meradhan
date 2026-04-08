@@ -81,13 +81,14 @@ function RegulatoryCirculars({
       />
       <div>
         {isLoading && (
-          <p className="text-center text-gray-500 mt-10 h-96 flex items-center justify-center">
-            <Loader2Icon className="animate-spin mx-auto" />
+          <p className="text-center text-muted-foreground mt-10 h-96 flex items-center justify-center" role="status" aria-live="polite">
+            <Loader2Icon className="animate-spin mx-auto" aria-hidden="true" />
+            <span className="sr-only">Loading...</span>
           </p>
         )}
 
         {data?.data?.length === 0 ? (
-          <p className="text-center text-gray-500 mt-10">No circulars found.</p>
+          <p className="text-center text-muted-foreground mt-10">No circulars found.</p>
         ) : viewMode === "grid" ? (
           <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-2 mt-6 w-full">
             {data?.data?.map((item, index) => (

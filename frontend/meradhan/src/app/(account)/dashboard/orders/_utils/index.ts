@@ -43,7 +43,7 @@ export function getStatusDisplay(status: Order["status"]) {
     case "REJECTED":
       return { text: "Rejected", className: "text-red-500" };
     default:
-      return { text: status, className: "text-gray-600" };
+      return { text: status, className: "text-muted-foreground" };
   }
 }
 

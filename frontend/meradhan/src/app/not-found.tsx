@@ -22,11 +22,11 @@ export default function NotFound() {
           src={"/page-not-found.svg"}
           width={1200}
           height={800}
-          alt="No found"
+          alt="Meradhan"
           className="w-80 h-auto"
         />
 
-        <p className="max-w-md text-gray-600">
+        <p className="max-w-md text-muted-foreground">
           Oops! The page you’re looking for doesn’t exist or has been moved.
         </p>
         <Link className="px-6 rounded-xl text-secondary" href={"/"}>

@@ -9,7 +9,7 @@ const DeleteCompare = ({ index }: { index: number }) => {
   return (
     <FaTrash
       size={14}
-      className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
+      className="text-muted-foreground hover:text-red-500 transition-colors cursor-pointer"
       onClick={() => {
         const bonds = params.get('bonds');
         if (bonds) {

@@ -52,11 +52,11 @@ async function BondPage({
           page: {
             title: (
               <>
-                <h4 className={cn("font-medium text-3xl", "quicksand-medium")}>
+                <h1 className={cn("font-medium text-3xl", "quicksand-medium")}>
                   All Listed Corporate
                   <span className="font-semibold text-secondary"> Bonds</span> in
                   India
-                </h4>
+                </h1>
               </>
             ),
             desc: "Explore all corporate bonds listed on Indian exchanges. Issued by companies across sectors, these bonds provide fixed returns and a way to diversify beyond traditional equity.",

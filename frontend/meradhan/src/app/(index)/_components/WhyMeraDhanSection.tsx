@@ -112,7 +112,7 @@ function WhyMeraDhanSection() {
           {whyCardInfo.map((item, i) => (
             <Card key={i}>
               <CardContent className="py-0">
-                <h5 className="mb-3 font-medium text-xl">{item.title}</h5>
+                <h3 className="mb-3 font-medium text-xl">{item.title}</h3>
                 <div>{item.content}</div>
               </CardContent>
             </Card>

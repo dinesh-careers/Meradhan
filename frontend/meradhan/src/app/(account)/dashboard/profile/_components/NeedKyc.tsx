@@ -18,7 +18,7 @@ function NeedKyc({
   return (
     <div className="flex flex-col gap-3 py-10 w-full text-center">
       <Image
-        alt="Need KYC"
+        alt="Meradhan"
         src="/static/sad-emoji.svg"
         width={500}
         height={300}

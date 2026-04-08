@@ -28,7 +28,7 @@ function OrderCard({ order, showSeparator = false }: OrderCardProps) {
 
   return (
     <>
-      <div className="bg-white mb-6 p-1 border-b border-gray-200">
+      <div className="bg-background mb-6 p-1 border-b border-border">
         {/* Top Section: Security Name and Issuer */}
         <div className="mb-4">
           <div className="text-xs text-gray-500 mb-1">Security Name</div>

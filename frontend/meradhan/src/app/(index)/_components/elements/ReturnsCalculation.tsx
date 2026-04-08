@@ -49,7 +49,7 @@ function ReturnsCalculation() {
           <div className="flex justify-between items-center mb-4">
             <p>Investment Amount</p>
             <Input
-              className="bg-white border-gray-200 w-32 md:w-60"
+              className="bg-background border-border w-32 md:w-60"
               value={amount}
               onChange={(e) => onAmountInput(e.target.value)}
             />
@@ -76,7 +76,7 @@ function ReturnsCalculation() {
               <Input
                 value={tenure}
                 onChange={(e) => onTenureInput(e.target.value)}
-                className="peer bg-white pe-12 border-gray-200 w-32 md:w-60"
+                className="peer bg-background pe-12 border-border w-32 md:w-60"
                 type="text"
               />
               <span className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 pe-3 text-sm pointer-events-none end-0">
@@ -105,7 +105,7 @@ function ReturnsCalculation() {
               <Input
                 value={rate}
                 onChange={(e) => onRateInput(e.target.value)}
-                className="peer bg-white pe-12 border-gray-200 w-32 md:w-60"
+                className="peer bg-background pe-12 border-border w-32 md:w-60"
                 type="text"
               />
               <span className="absolute inset-y-0 flex justify-center items-center peer-disabled:opacity-50 pe-3 text-sm pointer-events-none end-0">
@@ -140,7 +140,7 @@ function ReturnsCalculation() {
                 you will get after {tenure} {tenure === 1 ? "year" : "years"}
               </p>
               <div className="flex flex-col gap-1">
-                <Label className="font-normal text-gray-600">
+                <Label className="font-normal text-muted-foreground">
                   Investment Amount
                 </Label>
                 <p className="flex items-center text-lg">
@@ -149,7 +149,7 @@ function ReturnsCalculation() {
                 </p>
               </div>
               <div className="flex flex-col gap-1">
-                <Label className="font-normal text-gray-600">
+                <Label className="font-normal text-muted-foreground">
                   Interest Amount
                 </Label>
                 <p className="flex items-center text-lg">

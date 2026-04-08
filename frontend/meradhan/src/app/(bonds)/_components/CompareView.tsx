@@ -26,7 +26,7 @@ const CompareView: React.FC = () => {
     <div className="bottom-0 left-0 z-50 fixed w-full">
       <div className="flex flex-col justify-between items-center mx-auto px-4 py-3 max-w-7xl">
         {/* Cards Section */}
-        <div className="flex lg:flex-row flex-col gap-3 bg-white shadow-sm p-2 rounded-xl overflow-x-auto">
+        <div className="flex lg:flex-row flex-col gap-3 bg-background shadow-sm p-2 rounded-xl overflow-x-auto">
           {selectedItems.length > 0 ? (
             selectedItems.map((item, index) => (
               <CompareViewCard
@@ -39,7 +39,7 @@ const CompareView: React.FC = () => {
               />
             ))
           ) : (
-            <p className="py-4 text-gray-500 text-sm italic">
+            <p className="py-4 text-muted-foreground text-sm italic">
               No companies selected for comparison
             </p>
           )}
@@ -85,9 +85,11 @@ const CompareViewCard: React.FC<CompareViewCardProps> = ({
   onRemove,
 }) => {
   return (
-    <div className="relative bg-blue-50 p-4 rounded-xl w-80 shrink-0">
+    <div className="relative bg-muted p-4 rounded-xl w-80 shrink-0">
       {/* Remove Button */}
       <button
+        type="button"
+        aria-label="Remove bond from comparison"
         onClick={onRemove}
         className="top-2 right-2 absolute text-red-500 hover:text-red-700 transition"
       >
@@ -95,22 +97,22 @@ const CompareViewCard: React.FC<CompareViewCardProps> = ({
       </button>
 
       {/* Title */}
-      <h2 className="mb-3 font-semibold text-gray-800 text-sm line-clamp-1 leading-snug">
+      <h2 className="mb-3 font-semibold text-foreground text-sm line-clamp-1 leading-snug">
         {name}
       </h2>
 
       {/* Info Grid */}
-      <div className="grid grid-cols-3 text-gray-700 text-sm">
+      <div className="grid grid-cols-3 text-muted-foreground text-sm">
         <div>
-          <p className="text-gray-600">Issue Price</p>
+          <p className="text-muted-foreground">Issue Price</p>
           <p className="font-medium">{issuePrice}</p>
         </div>
         <div>
-          <p className="text-gray-600">Face Value</p>
+          <p className="text-muted-foreground">Face Value</p>
           <p className="font-medium">{faceValue}</p>
         </div>
         <div>
-          <p className="text-gray-600">Coupon</p>
+          <p className="text-muted-foreground">Coupon</p>
           <p className="font-medium">{coupon}</p>
         </div>
       </div>

@@ -71,7 +71,7 @@ function ContactForm() {
   };
 
   return (
-    <Card className="min-[1200px]:right-4 min-[1200px]:absolute gap-2 bg-white min-[1200px]:-mt-[110px] mb-14 min-[1200px]:w-[380px]">
+    <Card className="min-[1500px]:right-4 min-[1500px]:absolute gap-2 bg-background min-[1500px]:-mt-[110px] mb-14 min-[1500px]:w-[380px] w-full">
       <CardHeader className="pb-0">
         <CardTitle className="font-normal text-xl quicksand-medium">
           Have any query? Contact us!
@@ -79,52 +79,75 @@ function ContactForm() {
       </CardHeader>
       <CardContent className="pt-0">
         <div className="flex flex-col gap-2">
-          <ContactInput
-            placeholder="Your Name"
-            value={watch("fullName")}
-            onChange={(e) => {
-              setValue("fullName", e.target.value);
-              setError("fullName", { message: "" });
-            }}
-            error={errors.fullName?.message}
-          />
-          <ContactInput
-            placeholder="Email"
-            value={watch("email")}
-            onChange={(e) => {
-              setValue("email", e.target.value);
-              setError("email", { message: "" });
-            }}
-            error={errors.email?.message}
-          />
-          <ContactInput
-            placeholder="Phone"
-            value={watch("phone")}
-            onChange={(e) => {
-              setValue("phone", e.target.value);
-              setError("phone", { message: "" });
-            }}
-            error={errors.phone?.message}
-          />
-          <ContactInput
-            placeholder="Enquiry Type"
-            value={watch("enquiryType")}
-            onChange={(e) => {
-              setValue("enquiryType", e.target.value);
-              setError("enquiryType", { message: "" });
-            }}
-          />
           <div>
+            <label htmlFor="contact-name" className="text-xs font-semibold text-muted-foreground mb-1 block">Full Name <span className="text-red-500">*</span></label>
+            <ContactInput
+              id="contact-name"
+              placeholder="Your Name"
+              aria-label="Full Name"
+              value={watch("fullName")}
+              onChange={(e) => {
+                setValue("fullName", e.target.value);
+                setError("fullName", { message: "" });
+              }}
+              error={errors.fullName?.message}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="text-xs font-semibold text-muted-foreground mb-1 block">Email <span className="text-red-500">*</span></label>
+            <ContactInput
+              id="contact-email"
+              placeholder="Email"
+              aria-label="Email address"
+              value={watch("email")}
+              onChange={(e) => {
+                setValue("email", e.target.value);
+                setError("email", { message: "" });
+              }}
+              error={errors.email?.message}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-phone" className="text-xs font-semibold text-muted-foreground mb-1 block">Phone <span className="text-red-500">*</span></label>
+            <ContactInput
+              id="contact-phone"
+              placeholder="Phone"
+              aria-label="Phone number"
+              value={watch("phone")}
+              onChange={(e) => {
+                setValue("phone", e.target.value);
+                setError("phone", { message: "" });
+              }}
+              error={errors.phone?.message}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-enquiry" className="text-xs font-semibold text-muted-foreground mb-1 block">Enquiry Type</label>
+            <ContactInput
+              id="contact-enquiry"
+              placeholder="Enquiry Type"
+              aria-label="Enquiry type"
+              value={watch("enquiryType")}
+              onChange={(e) => {
+                setValue("enquiryType", e.target.value);
+                setError("enquiryType", { message: "" });
+              }}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-message" className="text-xs font-semibold text-muted-foreground mb-1 block">Message <span className="text-red-500">*</span></label>
             <Textarea
-              className="bg-muted shadow-none px-3 border-none rounded-sm placeholder:text-gray-500"
+              id="contact-message"
+              className="bg-muted shadow-none px-3 border-none rounded-sm placeholder:text-muted-foreground"
               placeholder="Message"
+              aria-label="Your message"
               value={watch("message")}
               onChange={(e) => {
                 setValue("message", e.target.value);
                 setError("message", { message: "" });
               }}
             />
-            <p className="text-xs text-red-600">{errors.message?.message}</p>
+            {errors.message?.message && <p role="alert" aria-live="assertive" className="text-xs text-red-600">{errors.message?.message}</p>}
           </div>
           <CaptchaInput
             onVerify={setIsCaptchaVerify}
@@ -135,7 +158,7 @@ function ContactForm() {
               setCaptchaErrorValue("");
             }}
           />
-          <p className="text-xs text-red-600">{captchaErrorValue}</p>
+          {captchaErrorValue && <p role="alert" aria-live="assertive" className="text-xs text-red-600">{captchaErrorValue}</p>}
         </div>
         <div className="flex items-center mt-4">
           <Button

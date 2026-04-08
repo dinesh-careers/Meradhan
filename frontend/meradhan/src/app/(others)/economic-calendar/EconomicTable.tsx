@@ -32,16 +32,16 @@ export default function EconomicCalendarTable({
   if (dayKeys.length === 0) {
     return (
       <div className="flex justify-center items-center h-96">
-        <p className="text-gray-500 text-lg">No events available</p>
+        <p className="text-muted-foreground text-lg">No events available</p>
       </div>
     );
   }
 
   return (
     <>
-      <div className="w-auto overflow-hidden bg-white lg:block hidden">
+      <div className="w-auto overflow-hidden bg-background lg:block hidden">
         {/* Header */}
-        <div className="flex bg-gray-100 font-medium text-sm  rounded-md py-2.5 px-4 ">
+        <div className="flex bg-muted font-medium text-sm  rounded-md py-2.5 px-4 ">
           <div className="text-nowrap w-48">Time (IST)</div>
           <div className="w-48 items-center flex">Country</div>
           <div className="w-48 items-center flex">Imp.</div>
@@ -56,7 +56,7 @@ export default function EconomicCalendarTable({
             <>
               <div
                 key={date}
-                className="h-10 flex items-center justify-center w-full px-4 border-gray-100 border-b"
+                className="h-10 flex items-center justify-center w-full px-4 border-border border-b"
               >
                 <p className="text-sm font-semibold text-center ">
                   {dateTimeUtils.formatDateTime(date, "DD MMM YYYY")}
@@ -65,7 +65,7 @@ export default function EconomicCalendarTable({
               {daysData()[date]?.map((row, index) => (
                 <div
                   key={index}
-                  className="flex text-sm   border-b  border-gray-100 hover:bg-gray-50 cursor-pointer py-2.5 px-4 text-black"
+                  className="flex text-sm   border-b  border-border hover:bg-muted cursor-pointer py-2.5 px-4 text-foreground"
                 >
                   {/* Time */}
                   <div className="font-medium w-48 flex items-center">
@@ -116,14 +116,14 @@ export default function EconomicCalendarTable({
       <div className="lg:hidden  w-full">
         {dayKeys.map((date) => (
           <>
-            <div className="text-xs quicksand-bold bg-gray-100 w-full p-1.5 text-center flex justify-center items-center">
+            <div className="text-xs quicksand-bold bg-muted w-full p-1.5 text-center flex justify-center items-center">
               <p>{dateTimeUtils.formatDateTime(date, "DD MMM YYYY")}</p>
             </div>
             {daysData()[date]?.map((row, index) => (
               <>
                 <div
                   key={index}
-                  className="border-b border-gray-100 px-4 py-3 hover:bg-gray-50"
+                  className="border-b border-border px-4 py-3 hover:bg-muted"
                 >
                   <div className="flex justify-between items-center mb-2">
                     <div className="flex items-center gap-2">
@@ -155,19 +155,19 @@ export default function EconomicCalendarTable({
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-xs">
                     <div>
-                      <p className="text-gray-500 text-xs">Actual</p>
+                      <p className="text-muted-foreground text-xs">Actual</p>
                       <p className="font-medium">
                         {row.actual_val.toString() || "-"}
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-500 text-xs">Forecast</p>
+                      <p className="text-muted-foreground text-xs">Forecast</p>
                       <p className="font-medium">
                         {row.forecast_val.toString() || "-"}
                       </p>
                     </div>
                     <div>
-                      <p className="text-gray-500 text-xs">Previous</p>
+                      <p className="text-muted-foreground text-xs">Previous</p>
                       <p className="font-medium">
                         {row.previous_val.toString() || "-"}
                       </p>

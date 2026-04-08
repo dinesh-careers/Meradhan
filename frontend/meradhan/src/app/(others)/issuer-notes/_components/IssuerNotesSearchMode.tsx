@@ -35,7 +35,7 @@ function IssuerNotesSearchMode() {
     <div className="flex justify-between items-center gap-3 mt-5">
       <div className="relative w-full">
         <Input
-          className="peer pe-14 border border-gray-200 w-full py-5.5 px-5 placeholder:text-gray-500 "
+          className="peer pe-14 border border-border w-full py-5.5 px-5 placeholder:text-muted-foreground "
           placeholder="Search issuer notes"
           type="text"
           value={search}
@@ -64,12 +64,12 @@ function IssuerNotesSearchMode() {
       </div>
       <Tabs
         defaultValue={gridMode ? "grid" : "list"}
-        className="h-12 bg-white lg:flex hidden"
+        className="h-12 bg-background lg:flex hidden"
         onValueChange={(e) => {
           setGridMode(e === "grid" ? true : false);
         }}
       >
-        <TabsList className="h-12 bg-white border border-gray-200">
+        <TabsList className="h-12 bg-background border border-border">
           <TabsTrigger value="list" className="px-5">
             <List /> LIST
           </TabsTrigger>

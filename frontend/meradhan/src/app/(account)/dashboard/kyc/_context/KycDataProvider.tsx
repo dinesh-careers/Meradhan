@@ -1,10 +1,8 @@
 "use client";
 
 import { apiClientCaller } from "@/core/connection/apiClientCaller";
-import { useUserTracking } from "@/analytics/UserTrackingProvider";
-import useAppCookie from "@/hooks/useAppCookie.hook";
 import apiGateway from "@root/apiGateway";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import {
   ReactNode,
   createContext,
@@ -12,10 +10,12 @@ import {
   useEffect,
   useState,
 } from "react";
-import { BiLoaderCircle } from "react-icons/bi";
-import { useRouter } from "nextjs-toploader/app";
 import { useKycDataStorage } from "../_store/useKycDataStorage";
 import { useKycStepStore } from "../_store/useKycStepStore";
+import { BiLoaderCircle } from "react-icons/bi";
+import { useRouter } from "nextjs-toploader/app";
+import useAppCookie from "@/hooks/useAppCookie.hook";
+import { useUserTracking } from "@/analytics/UserTrackingProvider";
 
 type TCallBack = {
   exit?: boolean;
@@ -46,16 +46,6 @@ function KycDataProvider({ children }: { children: ReactNode }) {
   const kycDataStorage = useKycDataStorage();
   const kycStep = useKycStepStore();
   const { cookies } = useAppCookie();
-
-  const customerApi = new apiGateway.crm.customer.CrmCustomerApi(apiClientCaller);
-  const profileForKycTypeQuery = useQuery({
-    queryKey: ["getProfileDataForKycApplicationType", cookies.userId],
-    queryFn: async () => {
-      const response = await customerApi.customerInfoById(Number(cookies.userId));
-      return response.data.responseData;
-    },
-    enabled: Boolean(cookies.userId),
-  });
   const { addActivity } = useUserTracking();
 
   const api = new apiGateway.meradhan.customerKycApi.CustomerKycApi(
@@ -80,12 +70,7 @@ function KycDataProvider({ children }: { children: ReactNode }) {
     onSettled: () => setIsLoading(false),
     onSuccess: (data) => {
       if (data.responseData?.data) {
-        const incoming = data.responseData.data;
-        const prevAppType = useKycDataStorage.getState().state.kycApplicationType;
-        kycDataStorage.setState({
-          ...incoming,
-          kycApplicationType: incoming.kycApplicationType ?? prevAppType,
-        });
+        kycDataStorage.setState(data.responseData.data);
         kycStep.setStep(data.responseData.step);
         kycStep.setIsComplete(data.responseData.complete || false);
       }
@@ -170,16 +155,6 @@ function KycDataProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** PDF Application Type (New vs Update): persist once from profile when not already stored in KYC JSON */
-  useEffect(() => {
-    if (!profileForKycTypeQuery.isSuccess || !profileForKycTypeQuery.data) return;
-    const { state, setKycApplicationType } = useKycDataStorage.getState();
-    if (state.kycApplicationType) return;
-    setKycApplicationType(
-      profileForKycTypeQuery.data.kycStatus === "RE_KYC" ? "UPDATE" : "NEW",
-    );
-  }, [profileForKycTypeQuery.isSuccess, profileForKycTypeQuery.data]);
-
   return (
     <KycDataContext.Provider
       value={{
@@ -193,8 +168,9 @@ function KycDataProvider({ children }: { children: ReactNode }) {
     >
       {/* Loading Overlay */}
       {isLoading && (
-        <div className="top-0 right-0 z-[999] fixed flex justify-center items-center bg-black/10 w-full h-full">
-          <BiLoaderCircle className="text-primary animate-spin" size={40} />
+        <div className="top-0 right-0 z-[999] fixed flex justify-center items-center bg-black/10 w-full h-full" role="status" aria-live="polite" aria-busy="true">
+          <BiLoaderCircle className="text-primary animate-spin" size={40} aria-hidden="true" />
+          <span className="sr-only">Loading KYC data...</span>
         </div>
       )}
       {children}

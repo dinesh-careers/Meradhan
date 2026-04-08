@@ -52,7 +52,6 @@ interface RazorpayOptions {
 interface PayApiResponse {
   responseData: {
     orderId: number;
-    orderNumber?: string;
     paymentOrderId: string;
     amount: number;
     currency: string;
@@ -80,7 +79,7 @@ interface PaymentParams {
 ----------------------------------------------------- */
 
 export function useRazorpay() {
-  const { setStep, setMeradhanOrderNumber, meradhanOrderNumber } = useOrderState();
+  const { setStep } = useOrderState();
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const [orderReqData, setOrderReqData] = useState<PayApiResponse | undefined>(
@@ -128,12 +127,7 @@ export function useRazorpay() {
         currency,
         key,
         orderId: responseOrderId,
-        orderNumber: responseOrderNumber,
       } = response.data.responseData;
-
-      if (responseOrderNumber) {
-        setMeradhanOrderNumber(responseOrderNumber);
-      }
 
       // Use orderId from parameter or response, ensuring it's always a string
       const finalOrderId = orderId ?? String(responseOrderId);
@@ -239,21 +233,17 @@ export function useRazorpay() {
     }
   };
 
-  const cancelPayment = async (orderId: string, allowRedirect: boolean = true): Promise<void> => {
+  const cancelPayment = async (orderId: string): Promise<void> => {
     if (!orderReqData) {
       toast({ title: "Order Cancelled Successfully" });
-      if (allowRedirect) {
       window.location.reload();
-      }
       return;
     }
     try {
       setIsLoading(true);
       await apiClientCaller.post(`/customer/order/cancel/${orderId}`);
       toast({ title: "Order Cancelled Successfully" });
-      if (allowRedirect) {
-        window.location.reload();
-      }
+      window.location.reload();
     } catch {
       toast({
         title: "Cancellation Failed",
@@ -265,5 +255,5 @@ export function useRazorpay() {
     }
   };
 
-  return { makePayment, cancelPayment, isLoading ,meradhanOrderNumber};
+  return { makePayment, cancelPayment, isLoading };
 }

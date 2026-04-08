@@ -31,7 +31,7 @@ function page() {
             <div className="flex justify-center items-center bg-primary py-10 lg:py-10 w-full h-full">
               <Image
                 src={`/static/login.svg`}
-                alt="blog"
+                alt="Meradhan"
                 width={1200}
                 height={800}
                 className="w-72 md:w-80 h-auto object-cover"

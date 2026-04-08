@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center cursor-pointer gap-2 whitespace-nowrap rounded-md text-sm font-base transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center cursor-pointer gap-2 whitespace-nowrap rounded-md text-sm font-base transition-all disabled:pointer-events-none disabled:opacity-70 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
@@ -17,11 +17,11 @@ const buttonVariants = cva(
         outline:
           "border bg-background border-primary text-primary hover:bg-primary hover:text-white dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         outlineGray:
-          "border bg-background border-gray-300 text-gray-800  dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border bg-background border-border text-foreground  dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         outlineSecondary:
           "border  border-secondary text-secondary hover:bg-secondary hover:text-white  dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         outlineLight:
-          "border bg-transparent border-white text-white hover:bg-white hover:text-black dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border bg-transparent border-white text-white hover:bg-white hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
         secondary: "bg-secondary text-secondary-foreground hover:bg-primary",
         secondaryLight: "bg-accent text-secondary",
         ghost:

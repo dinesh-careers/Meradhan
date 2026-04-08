@@ -8,12 +8,12 @@ function TitleSection() {
             <>
               Talk to
               <span className="flex font-semibold text-secondary">
-                MeraDhan-GPT{" "}
+                DhanGPT{" "}
                 <Image
                   width={60}
                   height={60}
                   className="w-12 lg:w-14 h-12 lg:h-14"
-                  alt="dhangpt-border.svg"
+                  alt="Meradhan"
                   src={`/static/dhangpt-border.svg`}
                 />
               </span>

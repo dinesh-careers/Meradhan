@@ -9,7 +9,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { userSessionStore } from "@/core/auth/userSessionStore";
-import { useMounted } from "@/hooks/useMounted";
 import { ISessionResponse } from "@root/apiGateway";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,7 +34,7 @@ function AccountNavBar({
 
   return (
     <nav
-      className="top-0 right-0 left-0 z-50 sticky bg-white shadow shadow-black/10 w-full h-16 md:h-18"
+      className="top-0 right-0 left-0 z-50 sticky bg-background shadow shadow-foreground/10 w-full h-16 md:h-18"
       aria-label="Main Navigation Bar"
     >
       <div className="flex justify-between items-center px-4 md:px-6 h-full">
@@ -46,6 +45,7 @@ function AccountNavBar({
         >
           <SideBarCollapseButton />
           <MobSideBar />
+
           <Link
             href="/"
             aria-label="Go to homepage"
@@ -55,8 +55,8 @@ function AccountNavBar({
               src="/logo/mera-dhan-logo.svg"
               width={400}
               height={200}
-              alt="Mera Dhan Logo"
-              className="w-auto h-8 lg:h-10"
+              alt="Meradhan"
+              className="w-auto" style={{ height: "40px" }}
               priority
             />
           </Link>
@@ -68,7 +68,7 @@ function AccountNavBar({
           aria-label="User Actions Section"
         >
           {/* Action Buttons */}
-          <div className="right-0 bottom-0 z-40 fixed sm:relative flex justify-between sm:justify-end items-center gap-8 sm:gap-5 bg-white sm:bg-transparent shadow sm:shadow-none px-4 sm:px-0 py-2 lg:py-0 border-gray-100 sm:border-0 border-t w-full sm:w-auto">
+          <div className="right-0 bottom-0 z-40 fixed sm:relative flex justify-between sm:justify-end items-center gap-8 sm:gap-5 bg-background sm:bg-transparent shadow sm:shadow-none px-4 sm:px-0 py-2 lg:py-0 border-border sm:border-0 border-t w-full sm:w-auto">
             {/* KYC Button */}
             {session?.kycStatus == "PENDING" && (
               <Link href={`/dashboard/kyc`}>
@@ -88,21 +88,7 @@ function AccountNavBar({
                   variant="secondaryLight"
                   className="bg-yellow-100 text-yellow-800 hover:bg-yellow-200 gap-2"
                 >
-                  <BiSolidFileFind />{" "}
-                  {session?.isRekycUnderReview || session?.hasRekycExpiredFlow
-                    ? "Rekyc: In Review"
-                    : "KYC: In Review"}
-                </Button>
-              </Link>
-            )}
-
-            {session?.kycStatus == "RE_KYC" && (
-              <Link href={`/dashboard/kyc`}>
-                <Button
-                  variant="secondaryLight"
-                  className="gap-2"
-                >
-                  <FaUser /> Update KYC
+                  <BiSolidFileFind /> KYC: In Review
                 </Button>
               </Link>
             )}
@@ -157,30 +143,24 @@ export function ShowUserBadge(
     lastName: string;
   } | null
 ) {
-  const mounted = useMounted();
-
-  const triggerButton = (
-    <button
-      className="flex items-center gap-1 bg-white rounded-full focus:outline-none cursor-pointer"
-      aria-label="Open user menu"
-    >
-      <Avatar>
-        <AvatarFallback aria-hidden="true">
-          {session?.firstName?.charAt(0)}
-          {session?.lastName?.charAt(0)}
-        </AvatarFallback>
-      </Avatar>
-      <IoIosArrowDown />
-    </button>
-  );
-
-  if (!mounted) {
-    return triggerButton;
-  }
-
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
+        <button
+          className="flex items-center gap-1 bg-background rounded-full focus:outline-none cursor-pointer"
+          aria-label="Open user menu"
+        >
+          <Avatar>
+            {/* Add avatar image here if needed */}
+            {/* <AvatarImage src="https://github.com/shadcn.png" alt="User profile picture" /> */}
+            <AvatarFallback aria-hidden="true">
+              {session?.firstName.charAt(0)}
+              {session?.lastName.charAt(0)}
+            </AvatarFallback>
+          </Avatar>
+          <IoIosArrowDown />
+        </button>
+      </DropdownMenuTrigger>
 
       <DropdownMenuContent
         side="bottom"

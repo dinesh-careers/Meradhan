@@ -16,6 +16,7 @@ import ErrorBox from "../_components/ErrorBox";
 import PasswordInput from "../_components/PasswordInput";
 import VerifyOtpPopUp from "./_components/VerifyOtpPopUp";
 
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useSignUpAuthFlow } from "./_hooks/useSignUpAuthFlow";
 import { useSignUpFormDataState } from "./_hooks/useSignUpFormDataState";
@@ -128,9 +129,11 @@ function SignUpForm() {
         {/* --- Form Fields --- */}
         <section className="gap-4 grid lg:grid-cols-2">
           <Field error={signUpFormError.firstName}>
+            <Label htmlFor="firstName" className="mb-1 text-sm font-medium text-muted-foreground">First Name <span className="text-red-700">*</span></Label>
             <Input
-              placeholder="First Name*"
-              className="bg-muted py-4.5 border-none placeholder:text-[#7fabd2]"
+              id="firstName"
+              placeholder="Enter your first name"
+              className="bg-muted py-4.5 border-none placeholder:text-muted-foreground"
               value={signUpFormData.firstName}
               pattern="[A-Za-z\s.]+"
               onChange={(e) => {
@@ -141,9 +144,11 @@ function SignUpForm() {
           </Field>
 
           <Field error={signUpFormError.lastName}>
+            <Label htmlFor="lastName" className="mb-1 text-sm font-medium text-muted-foreground">Last Name <span className="text-red-700">*</span></Label>
             <Input
-              placeholder="Last Name*"
-              className="bg-muted py-4.5 border-none placeholder:text-[#7fabd2]"
+              id="lastName"
+              placeholder="Enter your last name"
+              className="bg-muted py-4.5 border-none placeholder:text-muted-foreground"
               value={signUpFormData.lastName}
               pattern="[A-Za-z\s.]+"
               onChange={(e) => {
@@ -154,9 +159,11 @@ function SignUpForm() {
           </Field>
 
           <Field error={signUpFormError.email} className="lg:col-span-2">
+            <Label htmlFor="email" className="mb-1 text-sm font-medium text-muted-foreground">Email ID <span className="text-red-700">*</span></Label>
             <Input
-              placeholder="Email ID*"
-              className="bg-muted py-4.5 border-none placeholder:text-[#7fabd2]"
+              id="email"
+              placeholder="Enter your email address"
+              className="bg-muted py-4.5 border-none placeholder:text-muted-foreground"
               type="email"
               value={signUpFormData.email}
               onChange={(e) =>
@@ -166,10 +173,12 @@ function SignUpForm() {
           </Field>
 
           <Field error={signUpFormError.mobile}>
+            <Label htmlFor="mobile" className="mb-1 text-sm font-medium text-muted-foreground">Mobile Number <span className="text-red-700">*</span></Label>
             <div className="relative">
               <Input
-                placeholder="Mobile No*"
-                className="peer bg-muted py-5 ps-11 pe-12 border-none placeholder:text-[#7fabd2]"
+                id="mobile"
+                placeholder="Enter 10-digit mobile number"
+                className="peer bg-muted py-5 ps-11 pe-12 border-none placeholder:text-muted-foreground"
                 type="text"
                 value={signUpFormData.mobile}
                 pattern="[5-9][0-9]{9}"
@@ -178,21 +187,22 @@ function SignUpForm() {
                   handleSignUpFormChange("mobile", value);
                 }}
               />
-              <span className="absolute inset-y-0 flex items-center ps-3 text-gray-800 text-sm pointer-events-none start-0">
+              <span className="absolute inset-y-0 flex items-center ps-3 text-foreground text-sm pointer-events-none start-0">
                 +91
               </span>
             </div>
           </Field>
 
           <Field error={signUpFormError.userType}>
+            <Label htmlFor="userType" className="mb-1 text-sm font-medium text-muted-foreground">User Type <span className="text-red-700">*</span></Label>
             <Select
               value={signUpFormData.userType}
               onValueChange={(value) =>
                 handleSignUpFormChange("userType", value)
               }
             >
-              <SelectTrigger className="bg-muted shadow-none py-5 border-none w-full">
-                <SelectValue placeholder="User Type" />
+              <SelectTrigger id="userType" aria-label="User Type" className="bg-muted shadow-none py-5 border-none w-full">
+                <SelectValue placeholder="Select user type" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="INDIVIDUAL">Individual</SelectItem>
@@ -211,9 +221,11 @@ function SignUpForm() {
           </Field>
 
           <Field error={signUpFormError.password}>
+            <Label htmlFor="password" className="mb-1 text-sm font-medium text-muted-foreground">Password <span className="text-red-700">*</span></Label>
             <PasswordInput
-              placeholder="Password*"
-              className="bg-muted py-4.5 border-none placeholder:text-[#7fabd2]"
+              id="password"
+              placeholder="Create a password"
+              className="bg-muted py-4.5 border-none placeholder:text-muted-foreground"
               value={signUpFormData.password}
               onChange={(e) =>
                 handleSignUpFormChange("password", e.target.value)
@@ -222,9 +234,11 @@ function SignUpForm() {
           </Field>
 
           <Field error={signUpFormError.confirmPassword}>
+            <Label htmlFor="confirmPassword" className="mb-1 text-sm font-medium text-muted-foreground">Confirm Password <span className="text-red-700">*</span></Label>
             <PasswordInput
-              placeholder="Confirm Password*"
-              className="bg-muted py-4.5 border-none placeholder:text-[#7fabd2]"
+              id="confirmPassword"
+              placeholder="Re-enter your password"
+              className="bg-muted py-4.5 border-none placeholder:text-muted-foreground"
               value={signUpFormData.confirmPassword}
               onChange={(e) =>
                 handleSignUpFormChange("confirmPassword", e.target.value)
@@ -234,7 +248,7 @@ function SignUpForm() {
         </section>
 
         {/* Password rules */}
-        <p className="text-gray-500 text-sm">
+        <p className="text-muted-foreground text-sm">
           *Password must be at least 8 characters and include one uppercase, one
           lowercase, one special character, and one number.
         </p>
@@ -252,12 +266,12 @@ function SignUpForm() {
                 )
               }
               className={cn(
-                "data-[state=checked]:bg-secondary mt-[2px] border border-gray-300 data-[state=checked]:border-secondary data-[state=checked]:text-white",
+                "data-[state=checked]:bg-secondary mt-[2px] border border-border data-[state=checked]:border-secondary data-[state=checked]:text-white",
                 signUpFormError.isAcceptedTerms && "border-red-500",
               )}
             />
             <span
-              className={signUpFormError.isAcceptedTerms ? "text-red-500" : ""}
+              className={signUpFormError.isAcceptedTerms ? "text-red-700" : ""}
             >
               By continuing, I certify that I am 18 years of age or older, and
               agree to the{" "}
@@ -290,7 +304,7 @@ function SignUpForm() {
                   !signUpFormData.isAcceptedWhatsapp,
                 )
               }
-              className="data-[state=checked]:bg-secondary mt-0.5 border border-gray-300 data-[state=checked]:border-secondary data-[state=checked]:text-white"
+              className="data-[state=checked]:bg-secondary mt-0.5 border border-border data-[state=checked]:border-secondary data-[state=checked]:text-white"
             />
             <span>I agree to receive communications via WhatsApp</span>
           </label>

@@ -2,9 +2,9 @@ import React from "react";
 
 const PrivacyPolicyContent = () => {
   return (
-    <section className="flex justify-center w-full bg-white">
+    <section className="flex justify-center w-full bg-background">
       <div className="container ">
-        <div className="py-12 px-5 text-gray-800 leading-relaxed space-y-6 text-[14px]">
+        <div className="py-12 px-5 text-foreground leading-relaxed space-y-6 text-[14px]">
           <p>
             Thank you for visiting our website, <strong>www.meradhan.co</strong>{" "}
             (&ldquo;Platform&rdquo;).
