@@ -1,16 +1,18 @@
-name: PR Version Tracker (Version Branch Only)
+name: Echo PR Info (Master Branch Only)
 
 on:
   pull_request:
     types: [closed]
+    branches:
+      - master
 
 jobs:
-  store-pr-details:
-    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'version'
+  echo-pr-info:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     steps:
-      - name: Extract PR details
+      - name: Extract PR Details
         run: |
           echo "PR_TITLE=${{ github.event.pull_request.title }}" >> $GITHUB_ENV
           echo "PR_BODY<<EOF" >> $GITHUB_ENV
@@ -19,27 +21,12 @@ jobs:
           echo "PR_NUMBER=${{ github.event.pull_request.number }}" >> $GITHUB_ENV
           echo "MERGED_BY=${{ github.event.pull_request.merged_by.login }}" >> $GITHUB_ENV
 
-      - name: Install MySQL Client
-        run: sudo apt-get update && sudo apt-get install -y mysql-client
-
-      - name: Insert into Database
-        env:
-          DB_HOST: ${{ secrets.DB_HOST }}
-          DB_USER: ${{ secrets.DB_USER }}
-          DB_PASS: ${{ secrets.DB_PASS }}
-          DB_NAME: ${{ secrets.DB_NAME }}
+      - name: Echo PR Info
         run: |
-          mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" <<EOF
-          INSERT INTO release_versions (
-            pr_number,
-            title,
-            description,
-            merged_by,
-            created_at
-          ) VALUES (
-            '${PR_NUMBER}',
-            '${PR_TITLE}',
-            '${PR_BODY}',
-            '${MERGED_BY}',
-            NOW()
-          );
+          echo "================================"
+          echo "PR Number  : #${PR_NUMBER}"
+          echo "PR Title   : ${PR_TITLE}"
+          echo "Merged By  : ${MERGED_BY}"
+          echo "PR Body    :"
+          echo "${PR_BODY}"
+          echo "================================"
