@@ -4,7 +4,8 @@ on:
   pull_request:
     types: [closed]
     branches:
-      - master
+      - version
+      
 
 jobs:
   echo-pr-info:
