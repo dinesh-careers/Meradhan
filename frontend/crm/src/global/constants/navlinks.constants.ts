@@ -86,6 +86,10 @@ export const NAV_ITEMS: NavItem[] = [
         label: "Templates",
         path: "/dashboard/notifications/templates",
       },
+      {
+        label: "Logs",
+        path: "/dashboard/notifications/logs",
+      },
     ],
   },
 
@@ -156,6 +160,12 @@ export const NAV_ITEMS: NavItem[] = [
             module: "rfq",
             allowOnly: ["view:rfq"],
           },
+          {
+            label: "NSE webhook notifications",
+            path: "/dashboard/rfqs/nse/webhook-notifications",
+            module: "rfq",
+            allowOnly: ["view:rfq"],
+          },
           // {
           //     label: 'Add Participant',
           //     path: '/dashboard/rfqs/nse/participants/create',
@@ -221,6 +231,33 @@ export const NAV_ITEMS: NavItem[] = [
     icon: FaMoneyBill,
     module: "bonds",
     allowOnly: ["view:bonds"],
+    children: [
+      {
+        label: "All Bonds",
+        path: "/dashboard/bonds",
+        module: "bonds",
+        allowOnly: ["view:bonds"],
+      },
+      {
+        label: "Consolidated Management",
+        path: "/dashboard/bonds/priced-list",
+        module: "bonds",
+        allowOnly: ["view:bonds"],
+      },
+      {
+        label: "Reference Data Management",
+        path: "/dashboard/bonds/reference-data",
+        module: "bonds",
+        allowOnly: ["view:bonds"],
+      },
+      {
+        label: "Margin Management",
+        path: "/dashboard/bonds/margins",
+        module: "bonds",
+        allowOnly: ["edit:bonds"],
+        roles: ["ADMIN", "SUPER_ADMIN"],
+      },
+    ],
   },
   {
     label: "Reports",
