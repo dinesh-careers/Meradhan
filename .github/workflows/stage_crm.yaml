@@ -3,7 +3,7 @@ name: stage crm deploy
 on:
   push:
     branches:
-      - staging
+      - restore-rbac
 jobs:
   deploy:
     runs-on: ubuntu-latest
